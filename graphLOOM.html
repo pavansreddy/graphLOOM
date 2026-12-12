@@ -465,8 +465,11 @@ const STOP = new Set(('a an the this that these those it its in on at by for fro
 const MONTHS = new Set('january february march april may june july august september october november december jan feb mar apr jun jul aug sep sept oct nov dec'.split(' '));
 const DAYS = new Set('monday tuesday wednesday thursday friday saturday sunday mon tue tues wed thu thur thurs fri sat sun'.split(' '));
 const HONOR = new Set('mr mrs ms mx miss dr prof professor doctor sir dame lord lady rev reverend hon judge justice capt captain col gen lt sgt rabbi imam'.split(' '));
-const ROLES = new Set('ceo cto cfo coo cio cmo cso cpo president vice chairman chairwoman chair chairperson founder co-founder cofounder director manager head engineer scientist officer vp evp svp secretary minister governor senator mayor professor analyst lead architect researcher developer designer consultant advisor intern chief executive treasurer spokesperson spokesman spokeswoman'.split(' '));
+const ROLES = new Set('ceo cto cfo coo cio cmo cso cpo president vice chairman chairwoman chair chairperson founder co-founder cofounder director manager head engineer scientist officer vp evp svp secretary minister governor senator mayor professor analyst lead architect researcher developer designer consultant advisor intern chief executive treasurer spokesperson spokesman spokeswoman inspector specialist auditor technician supervisor coordinator'.split(' '));
 const UNITS = new Set('W kW MW GW TW Wh kWh MWh GWh MWp kWp V kV mV A mA kA Hz kHz MHz GHz VA kVA MVA VAR kVAR MVAR Ohm dB dBm ms s min h km m cm mm kg g mg lb ft in mph kph psi bar Pa kPa MPa °C °F K pH ppm ppb'.split(' '));
+const SENT_STARTERS = new Set('due owing joint initial final total overall further following recent current primary secondary additional key general various certain several both each every early late major minor main next last first second third subsequent prior previous meanwhile moreover however therefore thus overall typical standard full partial'.split(' '));
+const DESC_HEAD = /^\s+(?:(?![a-z-]*(?:[^su]s|ed)\s)[a-z][a-z-]*\s+){0,3}(platform|drone|aircraft|vehicle|robot|system|battery|batteries|pack|firmware|software|device|sensor|sensors|engine|turbine|turbines|chip|processor|controller|module|app|application|tool|framework|library|language|model|satellite|rocket|reactor|airframe|prototype)\b/;
+const TITLE_MOD =/^(?:senior|sr|junior|jr|principal|staff|associate|assistant|deputy|acting|interim|executive|lead|chief|head|vice)$/i;
 const CONNECT = new Set(['of','the','for','de','la','von','van','der','du','&','del','da']);
 const ACR_STOP = new Set('I A OK USD EUR GBP INR JPY AM PM TBD FAQ ETA PS NB II III IV VI ID TODO NA N/A FYI ASAP EOD Q1 Q2 Q3 Q4 FY H1 H2'.split(' '));
 const KNOWN_ORG = new Set('nvidia google alphabet microsoft apple amazon aws meta facebook ibm intel amd arm qualcomm openai anthropic tesla oracle sap salesforce netflix uber lyft airbnb samsung sony lg huawei tencent alibaba baidu bytedance tiktok twitter x linkedin github gitlab neo4j databricks snowflake mongodb redis elastic cisco dell hp hpe lenovo adobe spotify stripe paypal visa mastercard nasa nato un unesco who wto imf fbi cia mit stanford harvard oxford cambridge caltech berkeley yale princeton deepmind hugging face mistral cohere accenture deloitte pwc kpmg ey mckinsey bcg jpmorgan goldman sachs morgan stanley blackrock walmart target costco boeing airbus siemens bosch toyota honda bmw volkswagen ford gm pfizer moderna novartis roche'.split(' '));
@@ -475,8 +478,8 @@ const PLACE_LIST = ['united states','united kingdom','south africa','new zealand
 PLACE_LIST.forEach(p => PLACES.add(p));
 const FIRST = new Set('james john robert michael william david richard joseph thomas charles christopher daniel matthew anthony mark donald steven paul andrew joshua kenneth kevin brian george timothy ronald edward jason jeffrey ryan jacob gary nicholas eric jonathan stephen larry justin scott brandon benjamin samuel gregory alexander frank patrick raymond jack dennis jerry tyler aaron jose adam nathan henry douglas zachary peter kyle noah ethan jeremy walter christian keith roger terry austin sean gerald carl harold dylan arthur lawrence jordan jesse bryan billy bruce gabriel joe logan alan juan albert willie elijah wayne randy vincent mary patricia jennifer linda elizabeth barbara susan jessica sarah karen lisa nancy betty margaret sandra ashley kimberly emily donna michelle carol amanda dorothy melissa deborah stephanie rebecca sharon laura cynthia kathleen amy angela shirley anna brenda pamela emma nicole helen samantha katherine christine debra rachel carolyn janet catherine maria heather diane ruth julie olivia joyce virginia victoria kelly lauren christina joan evelyn judith megan andrea cheryl hannah jacqueline martha gloria teresa ann sara madison frances kathryn janice jean abigail alice judy sophia grace denise amber doris marilyn danielle beverly isabella theresa diana natalie brittany charlotte marie kayla alexis lori maya priya omar lena diego sam samir ravi raj rahul arjun anil sunil amit vijay suresh ramesh pavan anita sunita neha pooja kavya deepa aisha fatima ahmed mohammed muhammad ali hassan yusuf ibrahim mustafa wei li ming jun hui yan xin jing chen hiroshi yuki kenji akira takashi sakura min ji seo hyun carlos luis jorge miguel pedro ana lucia sofia elena marco luca giulia francesco hans klaus jurgen lars sven ingrid olga ivan dmitri sergei natasha jensen satya sundar elon tim sam mark bill steve larry sergey jeff lisa ginni marissa sheryl reed'.split(' '));
 const RX = {
-  org: /\b(inc|corp|corporation|company|co|llc|ltd|plc|gmbh|ag|group|holdings|bank|bancorp|university|college|institute|school|academy|foundation|agency|department|ministry|association|society|council|committee|commission|authority|labs?|laboratory|laboratories|technologies|systems|solutions|partners|ventures|capital|airlines|airways|motors|pharma\w*|therapeutics|hospital|clinic|museum|federation|union|studios|media|networks|robotics|logistics|dynamics|semiconductors?|electronics|energy|aerospace|industries|enterprises|consulting|analytics|trust|farms|foods|bakery|bakeries|brewery|breweries|winery|wineries|pharmacy|pharmacies|insurance|bureau|office|organization|organisation|corps|alliance|consortium|coalition|fund|team|squad|crew|tribe|guild)\b/i,
-  loc: /\b(city|county|state|province|river|lake|mountains?|mount|island|islands|valley|street|st|avenue|ave|road|rd|boulevard|park|bay|ocean|sea|region|district|airport|harbor|harbour|coast|desert|peninsula|canyon|campus|square|plaza|village|town)\b$/i,
+  org: /\b(inc|corp|corporation|company|co|llc|ltd|plc|gmbh|ag|group|holdings|bank|bancorp|university|college|institute|school|academy|foundation|agency|department|ministry|association|society|council|committee|commission|authority|labs?|laboratory|laboratories|technologies|systems|solutions|partners|ventures|capital|airlines|airways|motors|pharma\w*|therapeutics|hospital|clinic|museum|federation|union|studios|media|networks|robotics|logistics|dynamics|semiconductors?|electronics|energy|aerospace|industries|enterprises|consulting|analytics|trust|farms|foods|bakery|bakeries|brewery|breweries|winery|wineries|pharmacy|pharmacies|insurance|bureau|office|administration|works|organization|organisation|corps|alliance|consortium|coalition|fund|team|squad|crew|tribe|guild)\b/i,
+  loc: /\b(city|county|state|province|river|lake|mountains?|mount|island|islands|valley|street|st|avenue|ave|road|rd|boulevard|park|bay|ocean|sea|region|district|airport|harbor|harbour|coast|desert|peninsula|canyon|campus|square|plaza|village|town|facility|test site|proving grounds?|spaceport|air base|naval base)\b$/i,
   event: /\b(conference|summit|festival|war|election|olympics|championship|expo|forum|meeting|symposium|workshop|webinar|hackathon|keynote|cup|games|convention|gala|ceremony|tournament|launch event|gtc|ces|re:invent)\b/i,
   doc: /\b(act|law|report|policy|paper|standard|agreement|treaty|contract|guidelines?|specification|spec|whitepaper|regulation|bill|charter|manual|handbook|rfc|iso|memo|proposal|thesis|article)\b/i,
   project: /\b(project|program|programme|initiative|mission|campaign|plan|strategy|roadmap|pilot)\b/i,
@@ -501,7 +504,8 @@ function classify(name, prevWord) {
   if (STD_RX.test(name)) return 'Standard';
   if (w.length >= 2 && ID_TOKEN.test(w[w.length - 1]) && /^[A-Z][a-z]+$/.test(w[w.length - 2])) { const tw = w[w.length - 2]; return classForWord(tw) || (ASSET_WORDS.test(tw) ? pascal(tw) : null); }
   if (/^[A-Z0-9]{1,6}(-[A-Z0-9]{1,6})+$/.test(name)) return null;
-  if (RX.product.test(name) || (/\d/.test(name) && /[a-z]/.test(name)) || /[a-z][A-Z]/.test(name)) return 'Product';
+  { const hm = name.match(/^([A-Z][a-z]+) #\d+$/); if (hm) return /^(incident|anomaly|issue|ticket|bug|defect|case|outage|event|alert|failure|accident|breach)$/i.test(hm[1]) ? 'Event' : (classForWord(hm[1]) || null); }
+  if (RX.product.test(name) || (/\d/.test(name) && /[a-z]/.test(name)) || (/[a-z][A-Z]/.test(name) && (w.length === 1 || /[a-z][A-Z]/.test(w[w.length - 1])))) return 'Product';
   if (w.length >= 2 && w.length <= 3 && FIRST.has(w[0].toLowerCase()) && w.every(x => /^[A-Z][a-z'’\-]+\.?$/.test(x))) return 'Person';
   return null;
 }
@@ -524,32 +528,35 @@ const RULES = [
   [/\b(hires|hired|employs|recruits|recruited|appoints|appointed|onboarded|onboards|contracts|contracted|retains|retained)\b/, 'WORKS_FOR', true],
   [/\bupstream (of|from)\b/, 'UPSTREAM_OF'],
   [/\bdownstream (of|from)\b/, 'DOWNSTREAM_OF'],
-  [/\b(fed|supplied|powered|energi[sz]ed) (by|from)\b/, 'FEEDS', true],
+  [/\b(fed|powered|energi[sz]ed) (by|from)\b/, 'FEEDS', true],
+  [/\b(supplied|provided|sourced|delivered)(?:\s+[a-z]+ly)? by\b|\b(sourced|procured|obtained|imported|bought|purchased) from\b|\b(buys?|bought|purchases?|purchased|sources?|sourced|procures?|procured|imports?|imported|orders?|ordered|gets?|got|obtains?|obtained)\s+(?:(?:its|their|his|her|the|all|most|some|raw)\s+)?(?:[a-z][a-z-]*\s+){1,3}from\b/, 'SUPPLIES', true],
   [/\b(feeds|supplies power to|energi[sz]es)\b/, 'FEEDS'],
   [/\b(connected|linked|tied|wired|attached) (to|with)\b|\bconnects to\b/, 'CONNECTED_TO'],
   [/\b(acquired|bought|purchased|taken over) by\b/, 'ACQUIRED', true],
   [/\b(acquires?|acquired|acquiring|bought|buys|purchased|took over|takes over|merged with|merges with)\b/, 'ACQUIRED'],
   [/\b(co-?)?founded by\b|\bestablished by\b|\bstarted by\b/, 'FOUNDED', true],
   [/\b(co-?)?found(ed|s)\b|\bestablished\b/, 'FOUNDED'],
-  [/\b(developed|built|designed|created|made|produced|engineered|invented) by\b/, 'DEVELOPED', true],
+  [/\b(developed|built|designed|created|made|produced|engineered|invented)(?:\s+(?:[a-z]+ly|in-house))? by\b/, 'DEVELOPED', true],
   [/\b(funded|backed|financed|sponsored) by\b/, 'INVESTED_IN', true],
   [/\b(headquartered|based|located|situated|hq'?d?|incorporated|registered|domiciled)\s+(in|at|near|out of)\b/, 'LOCATED_IN'],
   [/\b(expand\w*|operat\w*|offices?|opened|presence|facilit\w+|plant)\b.*\bin\s*$/, 'OPERATES_IN'],
   [/\bborn in\b/, 'BORN_IN'],
   [/\b(lives?|lived|resides?|resided|moved|relocated) (in|to)\b/, 'LIVES_IN'],
   [/\b(studied|graduated|alumn\w*|enrolled|degree|phd|mba)\b.*\b(at|from|of)\s*$/, 'STUDIED_AT'],
-  [/\b(subsidiary|division|unit|part|member|branch|arm|affiliate|chapter) of\b|\bbelongs? to\b|\bowned by\b|\bspun out of\b|\bspin-?off of\b/, 'PART_OF'],
+  [/\b(subsidiary|affiliate) of\b|\bspun out of\b|\bspin-?off of\b/, 'SUBSIDIARY_OF'],
+  [/\bowned by\b/, 'OWNS', true],
+  [/\b(division|unit|part|member|branch|arm|chapter) of\b|\bbelongs? to\b/, 'PART_OF'],
   [/\bowns?\b|\bowned\b/, 'OWNS'],
   [/\b(partner(s|ed|ing)?|collaborat\w*|team(s|ed)? up|alliance|joint venture|work(s|ed|ing)? (with|alongside))\b/, 'PARTNERS_WITH'],
   [/\b(compet\w*|rival\w*)\b/, 'COMPETES_WITH'],
   [/\b(invest(s|ed|ing|ment)?|funded|funds|backed|backs|financ\w+)\b/, 'INVESTED_IN'],
   [/\b(uses?|buys?|sources?|purchases?|orders?|procures?|licen[cs]es?)\b.*\bfrom\s*$/, 'SUPPLIED_BY'],
   [/\b(signed|agreement with|contract with|deal with|agreed)\b/, 'AGREEMENT_WITH'],
-  [/\b(suppl(y|ies|ied)|provid(es|ed)|sells?|sold|deliver(s|ed)?|ships?|shipped)\b/, 'SUPPLIES'],
+  [/\b(suppl(ies|ied)|provid(es|ed)|sells?|sold|deliver(s|ed)?|ships?|shipped)\b|(?<!\b(?:[a-z]+(?:s|ed|ing)|the|of|for|and|a|its|their|our|his|her)\s)\bsupply\b(?!\s+(?:chain|chains|base|line|lines|side|issues?|shortages?|of|for)\b)/, 'SUPPLIES'],
   [/\b(powered by|runs? on|ran on|built (on|with)|based on|uses?|using|used|utili[sz]\w*|leverag\w*|relies on|relied on|integrat\w* with|adopt(s|ed)|deploy(s|ed)|implement(s|ed))\b/, 'USES'],
   [/\b(depends? on|depended on|requires?|required|needs?)\b/, 'DEPENDS_ON'],
   [/\b(manag(es|ed|ing)|oversees?|oversaw|supervis\w+|leads|led|runs|ran|heads|headed|directs|directed|mentors|coaches)\b/, 'MANAGES'],
-  [/\b(manufactured|fabricated|made) by\b/, 'MANUFACTURES', true],
+  [/\b(manufactured|fabricated|made)(?:\s+[a-z]+ly)? by\b/, 'MANUFACTURES', true],
   [/\b(manufactur(es|ed|ing)?|fabricat(es|ed))\b/, 'MANUFACTURES'],
   [/\b(develop(s|ed|ing)?|buil[dt]s?|design(s|ed)|creat(es|ed|ing)|produc(es|ed)|engineer(s|ed)|invent(s|ed)|make|makes|made)\b/, 'DEVELOPED'],
   [/\b(launch(es|ed)?|releas(es|ed)|introduc(es|ed)|unveil(s|ed)|debut(s|ed)|rolled out|rolls out|ships)\b/, 'LAUNCHED'],
@@ -568,7 +575,7 @@ const RULES = [
   [/\b(replac\w+|succeed\w*|supersed\w+)\b/, 'REPLACES'],
   [/^\s*(is|was|are|were) (an?|the) (type|kind|form|class|example|instance) of\b|^\s*(is|was) an?\s*$/, 'IS_A']
 ];
-const ROLE_RX = /\b(ceo|cto|cfo|coo|cio|cmo|chief [a-z]+ officer|president|chair(man|woman|person)?|founder|co-?founder|director|manager|head|engineer|scientist|officer|vp|vice president|lead|architect|analyst|professor|minister|governor|mayor|researcher|developer|designer|consultant|advisor|adviser|intern|secretary|treasurer|spokes\w+|lecturer|teacher|instructor|fellow|technician|nurse|physician|clerk|coordinator|supervisor|editor|reporter|attorney|counsel|partner|associate|assistant)\b/;
+const ROLE_RX = /\b(ceo|cto|cfo|coo|cio|cmo|chief [a-z]+ officer|president|chair(man|woman|person)?|founder|co-?founder|director|manager|head|engineer|scientist|officer|vp|vice president|lead|architect|analyst|professor|minister|governor|mayor|researcher|developer|designer|consultant|advisor|adviser|intern|secretary|treasurer|spokes\w+|lecturer|teacher|instructor|fellow|technician|inspector|specialist|auditor|nurse|physician|clerk|coordinator|supervisor|editor|reporter|attorney|counsel|partner|associate|assistant)\b/;
 const ROLE_TO_REL = r => /founder/.test(r) ? 'FOUNDED' : /(ceo|president|chair|chief executive|head of|^head|governor|mayor|minister)/.test(r) ? 'LEADS' : 'WORKS_FOR';
 const SYMMETRIC = new Set(['PARTNERS_WITH','COMPETES_WITH','MARRIED_TO','RELATED_TO','AGREEMENT_WITH']);
 const WEAK = new Set(['RELATED_TO','MENTIONS']);
@@ -576,8 +583,8 @@ const REL_TYPE_HINT = {
   FOUNDED:['Person','Organization'], WORKS_FOR:['Person','Organization'], LEADS:['Person','Organization'], STUDIED_AT:['Person','Organization'],
   BORN_IN:['Person','Location'], LIVES_IN:['Person','Location'], LOCATED_IN:[null,'Location'], OPERATES_IN:['Organization','Location'],
   ACQUIRED:['Organization','Organization'], PARTNERS_WITH:['Organization','Organization'], COMPETES_WITH:['Organization','Organization'],
-  INVESTED_IN:[null,'Organization'], PART_OF:[null,'Organization'], REPORTS_TO:['Person','Person'], MARRIED_TO:['Person','Person'], AUTHORED:['Person',null],
-  SUPPLIED_BY:[null,'Organization'], DEVELOPED:[null,'Product'], MEMBER_OF:['Person','Department']
+  INVESTED_IN:[null,'Organization'], PART_OF:[null,'Organization'], SUBSIDIARY_OF:['Organization','Organization'], REPORTS_TO:['Person','Person'], MARRIED_TO:['Person','Person'], AUTHORED:['Person',null],
+  SUPPLIED_BY:[null,'Organization'], DEVELOPED:[null,'Product'], MEMBER_OF:['Person','Department'], MANUFACTURES:['Organization','Product'], SUPPLIES:['Organization',null]
 };
 const VERB_STOP = new Set('based called named used including related limited united advanced red need speed seed feed hundred bed listed noted detailed described shown expected reported estimated sized priced dated aged skilled experienced interested'.split(' '));
 const PREPS = new Set('in on at to with by for from of into onto over under about against'.split(' '));
@@ -590,7 +597,7 @@ const S = {
   view: 'taxonomy', hidden: new Set(), focus: null, layout: 'force', frozen: false,
   llm: null, viewData: null, edgeData: new Map(), engineUsed: 'heur', diag: newDiag(), nsOf: new Map(), dupDecisions: new Map(), terms: new Map()
 };
-function resetStore() { S.ents = new Map(); S.rels = new Map(); S.alias = new Map(); S.seq = 0; S.llm = null; S.declared = null; S.focus = null; S.rejected = null; S.idIndex = null; S.pendingRefs = []; S._scholars = []; S._pos = new Map(); S.alignParents = {}; S.schema = null; S.diag = newDiag(); }
+function resetStore() { S.ents = new Map(); S.rels = new Map(); S.alias = new Map(); S.seq = 0; S.llm = null; S.declared = null; S.focus = null; S.rejected = null; S.idIndex = null; S.pendingRefs = []; S._scholars = []; S._pos = new Map(); S.alignParents = {}; S.schema = null; S._sentMentions = null; S._tableRows = null; S.diag = newDiag(); }
 
 const TIER_RANK = { explicit: 3, derived: 2.5, inferred: 2, co_occurrence: 1 };
 const LABEL_RANK = { stated: 3, model: 2, guessed: 1 };
@@ -599,12 +606,12 @@ const P = {
   kv: { x: 'kv_record', t: 'explicit' }, kvSig: { x: 'kv_signature', t: 'inferred' },
   diagram: { x: 'diagram', t: 'explicit' }, refs: { x: 'references', t: 'explicit' }, refsType: { x: 'references', t: 'inferred' },
   rule: { x: 'text_rule', t: 'explicit' }, role: { x: 'text_role', t: 'explicit' }, guess: { x: 'text_verb_guess', t: 'explicit', c: 'guessed' },
-  typed: { x: 'type_inference', t: 'inferred' },
+  typed: { x: 'type_inference', t: 'inferred' }, descriptor: { x: 'descriptor_noun', t: 'inferred' },
   definition: { x: 'definition', t: 'explicit' }, pattern: { x: 'name_pattern', t: 'inferred' }, hint: { x: 'relation_hint', t: 'inferred', ctx: true },
   title: { x: 'title_to_department', t: 'derived' }, email: { x: 'email_domain', t: 'derived' }, chart: { x: 'chart_lines', t: 'explicit' },
   via: { x: 'table_via', t: 'derived' }, llm: { x: 'llm', t: 'inferred' }, llmRel: { x: 'llm', t: 'explicit', c: 'model' }, cooc: { x: 'co_occurrence', t: 'co_occurrence' },
   source: { x: 'source_file', t: 'explicit' }, mention: { x: 'mention', t: 'inferred' }, coref: { x: 'coreference', t: 'inferred' },
-  front: { x: 'front_matter', t: 'explicit' }, ner: { x: 'ner_model', t: 'inferred' }
+  front: { x: 'front_matter', t: 'explicit' }, ner: { x: 'ner_model', t: 'inferred' }, demonym: { x: 'demonym', t: 'explicit' }
 };
 const UNKNOWN_PROV = { x: 'unknown', t: 'inferred' };
 const tierMax = (a, b) => (TIER_RANK[b] || 0) > (TIER_RANK[a] || 0) ? b : a;
@@ -660,6 +667,9 @@ function typeOf(e) {
     else if (e.typeSrc?.Concept?.tier === 'explicit') return 'Concept';
     const fromContainer = t => { const x = e.typeSrc?.[t]?.x; return !!x && [...x].every(k => k === 'table_name' || k === 'kv_signature' || CTX_X.has(k)); };
     if (c.includes('Organization') && ORG_NAME_RX.test(e.name) && c.filter(t => t !== 'Organization').every(fromContainer)) return 'Organization';
+    const tbl = c.filter(t => t in DEFAULT_DESC && e.typeSrc?.[t]?.x?.has('table_name'));
+    const nameOnly = t => { const x = e.typeSrc?.[t]?.x; return !!x && [...x].every(k => k === 'name_pattern' || CTX_X.has(k)); };
+    if (tbl.length === 1 && c.filter(t => t !== tbl[0]).every(nameOnly)) return tbl[0];
   }
   return c.sort((a, b) => (e.types[b] - e.types[a]) || (a < b ? -1 : 1))[0];
 }
@@ -712,10 +722,15 @@ function finalizeIdentity() {
       : forms.sort((p, q) => (isCodeLike(p[0]) - isCodeLike(q[0])) || (q[1] - p[1]) || (q[0].length - p[0].length) || (p[0] < q[0] ? -1 : 1))[0][0];
     if (best !== e.name) { e.aliases.add(e.name); e.aliasWhy[e.name] ||= 'surface form'; e.aliases.delete(best); e.name = best; }
   }
+  for (const r of S.rels.values()) for (const k of ['via', 'other_end', 'through']) {
+    const v = r.props?.[k]; if (typeof v !== 'string') continue;
+    const docs = [...(r.docs || [])]; let id = null; for (const dn of docs.length ? docs : [undefined]) { id = S.alias.get(keyFor(v, dn)); if (id) break; }
+    const e = id && S.ents.get(R(id)); if (e && !e.isDoc && e.name !== v) r.props[k] = e.name;
+  }
   const base = e => {
     if (e.isDoc) return 'file__' + slug(e.props.path || e.name);
     if (e.fixedUid) return e.fixedUid;
-    const ns = ID_END.test(e.name) ? (S.nsOf?.get([...e.docs].sort()[0]) || '') : '';
+    const ns = ID_END.test(e.name) && !e.generated ? (S.nsOf?.get([...e.docs].sort()[0]) || '') : '';
     return (ns ? slug(ns) + '__' : '') + (slug(e.name) || 'entity');
   };
   const groups = new Map(); live.forEach(e => { const b = base(e); if (!groups.has(b)) groups.set(b, []); groups.get(b).push(e); });
@@ -729,6 +744,33 @@ const uidOf = e => e.uid || slug(e.name);
 
 const TEXT_EXT = new Set('txt md markdown rst log text adoc org csv tsv json jsonl ndjson html htm xhtml xml rss yaml yml ini cfg conf toml env properties py js mjs ts jsx tsx java c cc cpp h hpp cs go rb php rs swift kt kts scala sql sh bash zsh ps1 bat r m tex bib srt vtt eml'.split(' '));
 const SKIP_DIR = /(^|\/)(node_modules|\.git|\.svn|__pycache__|\.venv|venv|dist|build|\.next|\.idea|\.vscode)(\/|$)/;
+function headerMeta(text) {
+  const out = []; if (!text) return out;
+  let started = false;
+  for (const raw of text.split(/\r?\n/).slice(0, 25)) {
+    const l = raw.trim(); if (!l) { if (started) break; continue; }
+    if (!started && /^#{1,3}\s/.test(l)) continue;
+    const m = l.match(/^(?:[-*•]\s+)?(?:\*\*|__)?([A-Za-z][A-Za-z ]{1,24}?)(?:\*\*|__)?\s*:\s*(?:\*\*|__)?\s*(.+?)\s*$/);
+    if (m && /^(date|author|authors|owner|prepared by|written by|reviewed by|approved by|department|team|version|status|classification|project|client|confidentiality)$/i.test(m[1].trim())) { out.push([m[1].trim(), m[2].replace(/[*_]{2}/g, '').trim()]); started = true; }
+    else if (started) break; else if (!/^#/.test(l)) break;
+  }
+  return out;
+}
+function sniffDelimited(t) {
+  const lines = t.replace(/^﻿/, '').split(/\r?\n/).filter(l => l.trim()).slice(0, 60);
+  if (lines.length < 3 || /^\s*(#|\||[-*>]\s|```)/.test(lines[0])) return null;
+  for (const d of [',', '\t', ';']) {
+    const count = l => { let n = 0, q = false; for (const c of l) { if (c === '"') q = !q; else if (c === d && !q) n++; } return n; };
+    const h = count(lines[0]); if (h < 2) continue;
+    const head = lines[0].split(d).map(x => x.trim().replace(/^"|"$/g, ''));
+    if (head.some(x => !x || x.length > 40 || x.split(/\s+/).length > 4) || new Set(head.map(x => x.toLowerCase())).size < head.length) continue;
+    if (lines.filter(l => count(l) === h).length / lines.length < 0.9) continue;
+    const rest = lines.slice(1), prose = rest.filter(l => /[.!?]["')\]]?\s*$/.test(l) && !/\d\.\d*\s*$/.test(l) || /,\s+(and|or|but|then)\s/i.test(l)).length;
+    if (prose > rest.length * 0.3 || /[.!?]\s*$/.test(lines[0])) continue;
+    const rows = parseCSV(t, d); return rows.length >= 2 ? rows : null;
+  }
+  return null;
+}
 function parseCSV(t, d) {
   t = t.replace(/^﻿/, '');
   if (!d) { const first = t.slice(0, t.indexOf('\n') > 0 ? t.indexOf('\n') : t.length); d = [',',';','\t','|'].sort((a, b) => first.split(b).length - first.split(a).length)[0]; }
@@ -870,7 +912,7 @@ function pdfAssemble(pages) {
   }
   pages.forEach(p => { const edge = new Set([...p.lines.slice(0, 2), ...p.lines.slice(-2)]); p.lines = p.lines.filter(L => !(edge.has(L) && /^(?:page\s*)?[-–—]?\s*\d{1,4}\s*[-–—]?(?:\s*(?:of|\/)\s*\d{1,4})?$/i.test(L.text.trim()))); });
   const TITLE_SKIP = /^(?:(?:original|research|review|short|technical|brief)\s+)?(?:article|paper|communication|letter|note|report)?\s*(?:open\s+access)?$|\b(?:journal|issn|doi|vol\.?\s*\d|volume\s+\d|copyright|preprint|received|accepted|published|https?:|www\.)|©/i;
-  const tables = [], out = [], meta = {}; let title = null, titleH = 0;
+  const tables = [], out = [], meta = {}, equations = []; let title = null, titleH = 0;
   let title1 = null;
   const p1 = pages[0] ? pages[0].lines.filter(L => /[A-Za-z]{3}/.test(L.text) && L.text.length < 200 && !TITLE_SKIP.test(L.text.trim()) && !/\^\{/.test(L.text) && !/[.:]$/.test(L.text.trim())) : [];
   if (p1.length) {
@@ -904,7 +946,7 @@ function pdfAssemble(pages) {
         if (last && /,\s*$/.test(t)) pendingMeta = last;
         prevY = L.y; return;
       }
-      if (/[∑∫√≤≥≈∂]/.test(t) || (/=/.test(t) && (t.match(/[A-Za-z]/g) || []).length < t.replace(/\s/g, '').length * 0.6)) { prevY = L.y; return; }
+      if (/[∑∫√≤≥≈∂]/.test(t) || (/=/.test(t) && (t.match(/[A-Za-z]/g) || []).length < t.replace(/\s/g, '').length * 0.6)) { if (/[=≤≥≈]/.test(t) && t.length < 240) { const intro = [...out].reverse().find(x => x && x.trim() && !x.startsWith('## ')) || ''; equations.push({ expr: t, intro: intro.trim() }); } prevY = L.y; return; }
       if ((L.math >= 2 && (t.match(/[A-Za-z]{3,}/g) || []).length < 4) || (!/[A-Za-z]{2}/.test(t) && t.length < 40) || /^(?:\[\d+(?:[,–-]\s*\d+)*\]\s*)+[.,;]?$/.test(t) || /^(?:\^\{[^}]*\}\s*)+$/.test(t)) { prevY = L.y; return; }
       if (/^(received|accepted|revised|published|available online)\b[^.]{0,40}\b(19|20)\d\d\b/i.test(t) && t.length < 140) {
         for (const m of t.matchAll(/\b(received|accepted|revised|published|available online)\s*:?\s*(?:on\s+)?([^;|]+?(?:19|20)\d\d)/gi)) meta[m[1].toLowerCase().replace(/\s+/g, '_')] = m[2].trim();
@@ -938,7 +980,7 @@ function pdfAssemble(pages) {
     const ws = t.split(/\s+/), long = ws.filter(w => w.length > 3);
     return ws.length >= 2 && t.length < 120 && !/[.:;,!?\]]$/.test(t) && !/^\[?\d{1,3}[.\])]\s/.test(t) && !/\.\s/.test(t) && long.length && long.filter(w => /^[A-Z]/.test(w)).length >= long.length * 0.6 ? '## ' + t : t;
   });
-  return { text: paras.filter(Boolean).join('\n\n').trim(), tables, meta, title: title1 || title };
+  return { text: paras.filter(Boolean).join('\n\n').trim(), tables, meta, equations, title: title1 || title };
 }
 
 const withTimeout = (p, ms) => Promise.race([p, new Promise(res => setTimeout(() => res(null), ms))]);
@@ -1260,6 +1302,7 @@ async function parseFile(file, path) {
       const A = pdfAssemble(pages);
       doc.text = doc.baseText = dehyphenate(A.text);
       if (A.tables.length) doc.tables = A.tables;
+      if (A.equations?.length) doc.equations = A.equations;
       if (Object.keys(A.meta).length) doc.meta = A.meta;
       if (A.title) doc.title = A.title;
       doc.status = pdf.numPages + ' pages' + (A.tables.length ? ` · ${A.tables.length} table(s)` : '') + (doc.images.length ? ` · ${doc.images.length} scanned` : '');
@@ -1295,7 +1338,9 @@ async function parseFile(file, path) {
         const blockify = dom.body || dom.documentElement;
         doc.text = (blockify.innerText || blockify.textContent || '').replace(/\n{3,}/g, '\n\n');
       } else if (TEXT_EXT.has(ext) || (!t.slice(0, 2000).includes('\u0000') && /^[\x09\x0A\x0D\x20-\x7E -￿]*$/.test(t.slice(0, 2000)))) {
-        doc.text = t;
+        const sniff = sniffDelimited(t);
+        if (sniff) { doc.tables = [{ name: file.name.replace(/\.[^.]+$/, ''), rows: sniff }]; doc.status = sniff.length + ' rows · read as a table'; }
+        else doc.text = t;
       } else { doc.status = 'skipped · binary'; doc.skip = true; }
     }
     if (doc.text) { if (doc.text.length > 3e6) doc.text = doc.text.slice(0, 3e6); if (!doc.status) doc.status = fmt(Math.round(doc.text.length / 1000)) + 'k chars'; }
@@ -1683,7 +1728,7 @@ function markdownTables(text) {
   const lines = text.split('\n');
   for (let i = 0; i < lines.length; i++) {
     if (/^\s*\|.*\|\s*$/.test(lines[i]) && i + 1 < lines.length && /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$/.test(lines[i + 1])) {
-      const cells = l => l.trim().replace(/^\||\|$/g, '').split('|').map(c => c.replace(/[*_`]/g, '').trim());
+      const cells = l => l.trim().replace(/^\||\|$/g, '').split('|').map(c => c.replace(/[*`]/g, '').trim().replace(/^_+|_+$/g, '').trim());
       const head = cells(lines[i]); const rows = [];
       i += 2;
       while (i < lines.length && /^\s*\|.*\|\s*$/.test(lines[i])) { const c = cells(lines[i]); rows.push(Object.fromEntries(head.map((h, k) => [h || 'col' + (k + 1), c[k] ?? '']))); i++; }
@@ -1699,11 +1744,16 @@ function extractTextRecords(d) {
   if (nm) log(`  ${nm} diagram edge(s) from Mermaid in ${d.name}`);
   const md = markdownTables(text); text = md.rest;
   const recs = [], residual = [];
-  for (const rows of md.tables) for (const row of rows) {
+  for (const rows of md.tables) {
+    const lt = { name: d.name.replace(/\.[^.]+$/, '') + ' table', rows }, LC = longTableCols(lt);
+    if (LC) { ingestLongTable(lt, d, LC); continue; }
+    for (const row of rows) {
     const keys = Object.keys(row); const nk = keys.find(k => /^(name|full name|employee|person|title of|item|product|company|entity|label)$/i.test(k)) || keys.find(k => /\bname$/i.test(k)) || keys[0];
     const kv = {}; for (const k of keys) if (k !== nk && row[k] !== '') kv[k] = row[k];
     if (row[nk]) recs.push({ name: row[nk], kv, block: keys.map(k => `${k}: ${row[k]}`).join(' · '), heading: null });
+    }
   }
+  { const hm = new Set(headerMeta(text).map(([k]) => k.toLowerCase()).filter(k => /^(author|authors|prepared by|written by|reviewed by|approved by)$/.test(k))); if (hm.size) { const lines = text.split('\n'); text = lines.filter((l, i) => { const m = i < 25 && l.match(/^(?:[-*•]\s+)?(?:\*\*|__)?([A-Za-z][A-Za-z ]{1,24}?)(?:\*\*|__)?\s*:/); return !(m && hm.has(m[1].trim().toLowerCase())); }).join('\n'); } }
   text = text.replace(/\*\*|__|`/g, '');
   const blocks = text.split(/\n\s*\n/).flatMap(b => { const out = [], cur = []; for (const l of b.split('\n')) { if (/^\s*#{1,6}\s+\S/.test(l) || /^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(l)) { if (cur.length) out.push(cur.splice(0).join('\n')); out.push(l); } else cur.push(l); } if (cur.length) out.push(cur.join('\n')); return out; });
   let lastHeading = null;
@@ -1816,16 +1866,26 @@ function schemaCheck() {
     (by.get(r.type) || by.set(r.type, []).get(r.type)).push({ r, a, b, ta: typeOf(a), tb: typeOf(b) });
   }
   const top = arr => { const c = new Map(); arr.forEach(t => c.set(t, (c.get(t) || 0) + 1)); const b = [...c.entries()].sort((x, y) => y[1] - x[1])[0]; return b && arr.length >= 2 && b[1] / arr.length >= 0.6 ? b[0] : null; };
-  const fits = (t, want) => !want || t === 'Concept' || t === want || isA(t, want) || isA(want, t);
+  const parentOf = c => S.declared?.classes?.[c]?.parent || S.llm?.classes?.[c]?.parent || PARENT[c] || S.alignParents?.[c] || headParent(c) || null;
+  const ruleLike = c => /^(Rule|Equation)$|(Policy|Rule|Constraint|Procedure|Protocol|Equation|Formula)$/.test(c || '');
+  const fits = (t, want) => { if (!want || t === 'Concept' || t === want || isA(t, want) || isA(want, t) || (ruleLike(t) && ruleLike(want))) return true; const p = parentOf(t); return !!p && p === parentOf(want) && !/^(Concept|Thing)$/.test(p); };
+  const container = c => /^(Group|Site|Location|Organization|Department|Project|Event|Activity|Team)$/.test(c) || isA(c, 'Place') || isA(c, 'Occurrence') || isA(c, 'Group');
   const types = [], violations = []; let ok = 0, tot = 0;
   for (const [type, L] of by) {
-    if (L.length < 3) continue;
+    const decl = (S.declared?.relations || []).filter(d => d.name === type && (d.domain || d.range));
+    if (decl.length) {
+      const dfit = (t, c) => !c || t === 'Concept' || t === c || isA(t, c);
+      types.push({ type, domain: decl[0].domain, range: decl[0].range, n: L.length, declared: true });
+      for (const x of L) { tot++; if (decl.some(d => dfit(x.ta, d.domain) && dfit(x.tb, d.range))) ok++; else violations.push({ type, a: x.a.name, b: x.b.name, ta: x.ta, tb: x.tb, dom: decl[0].domain, rng: decl[0].range, declared: true }); }
+      continue;
+    }
+    if (L.length < 3) { types.push({ type, domain: null, range: null, n: L.length, checked: false, reason: 'fewer than 3 links: too few to infer a usual domain → range' }); continue; }
     const dom = top(L.map(x => x.ta).filter(t => t !== 'Concept')), rng = top(L.map(x => x.tb).filter(t => t !== 'Concept'));
     types.push({ type, domain: dom, range: rng, n: L.length });
     const nests = /^(LOCATED_IN|PART_OF|REPORTS_TO|SUBCLASS_OF|MEMBER_OF|SUBSIDIARY_OF|CHILD_OF|BELONGS_TO)$/.test(type);
-    for (const x of L) { tot++; if ((fits(x.ta, dom) || (nests && fits(x.ta, rng))) && fits(x.tb, rng)) ok++; else violations.push({ type, a: x.a.name, b: x.b.name, ta: x.ta, tb: x.tb, dom, rng }); }
+    for (const x of L) { tot++; if ((fits(x.ta, dom) || (nests && fits(x.ta, rng))) && (fits(x.tb, rng) || (nests && container(x.tb) && container(rng)))) ok++; else violations.push({ type, a: x.a.name, b: x.b.name, ta: x.ta, tb: x.tb, dom, rng }); }
   }
-  S.schema = { types, violations, consistency_pct: tot ? Math.round(100 * ok / tot) : 100, checked: tot };
+  S.schema = { types, violations, consistency_pct: tot ? Math.round(100 * ok / tot) : 100, checked: tot, unchecked: types.filter(t => t.checked === false).reduce((a, t) => a + t.n, 0) };
 }
 function extractDeclared(docs) {
   const D = { classes: {}, relations: [] };
@@ -1836,7 +1896,14 @@ function extractDeclared(docs) {
       const m = p.match(/^((?:[A-Z][a-z0-9]+(?:[A-Z][a-z0-9]*)+)(?:\s*(?:&|and|\/|,)\s*[A-Z][a-z0-9]+(?:[A-Z][a-z0-9]*)+)*)\s*(?:\(([A-Z][A-Za-z]{1,8})\))?\s*:\s+(.{8,})$/);
       if (!m) continue;
       const heads = m[1].split(/\s*(?:&|\band\b|\/|,)\s*/).map(singularCamel).filter(Boolean);
-      heads.forEach(h => { D.classes[h] ||= { name: h }; if (!D.classes[h].description) D.classes[h].description = trunc(m[3], 240); if (heads.length === 1 && m[2]) D.classes[h].abbr = m[2]; });
+      let shares = null;
+      if (heads.length > 1) {
+        const parts = []; let depth = 0, last = 0; const txt = m[3].replace(/\.\s*$/, '');
+        for (let k = 0; k < txt.length; k++) { const ch = txt[k]; if (ch === '(') depth++; else if (ch === ')') depth--; else if (!depth) { const mm = txt.slice(k).match(/^(?:,\s*and|\s+and|;)\s+/); if (mm) { parts.push(txt.slice(last, k)); last = k + mm[0].length; k = last - 1; } } }
+        parts.push(txt.slice(last));
+        if (parts.length === heads.length && parts.every(x => x.trim().split(/\s+/).length >= 2)) shares = parts.map(x => x.trim().replace(/^./, c => c.toUpperCase()) + '.');
+      }
+      heads.forEach((h, hi) => { D.classes[h] ||= { name: h }; if (!D.classes[h].description) D.classes[h].description = shares ? shares[hi] : heads.length > 1 ? trunc(`(described together with ${heads.filter(x => x !== h).join(', ')}) ${m[3]}`, 240) : trunc(m[3], 240); if (heads.length === 1 && m[2]) D.classes[h].abbr = m[2]; });
       if (heads.length !== 1) continue;
       const def = m[3].replace(/\([^()]*\)/g, ' ');
       const listPart = (def.match(/(?:including|such as|e\.g\.,?|like|namely|comprising|consisting of)\s+(.+)$/i) || [null, def])[1];
@@ -1881,7 +1948,8 @@ function alignRel(fromCls, toCls, header) {
     if (open) return { type: open.name, declared: true };
     const stem = w => String(w || '').toLowerCase().replace(/(ing|ed|es|s)$/, '');
     const h0 = stem((header.match(/[A-Za-z]+/) || [''])[0]);
-    const byHead = h0 && D.relations.find(r => stem(camelParts(r.verb.replace(/^[a-z]+/, x => x[0].toUpperCase() + x.slice(1)))[0]) === h0);
+    const domOk = r => !r.domain || !fromCls || !D.classes[fromCls] || isA(fromCls, r.domain);
+    const byHead = h0 && D.relations.find(r => domOk(r) && stem(camelParts(r.verb.replace(/^[a-z]+/, x => x[0].toUpperCase() + x.slice(1)))[0]) === h0);
     if (byHead) return { type: byHead.name, declared: true };
   }
   const w = (header.match(/[A-Za-z]+/) || ['linked'])[0];
@@ -1904,6 +1972,24 @@ function quantities(v) {
   for (const m of s.matchAll(/(-?\d+(?:\.\d+)?)\s*(MWh|MWp|MW|kWh|kWp|kW|GWh|GW|kVA|MVA|kV|V|A|Hz|ms|%|°C|km|m²|m2)\b/g)) { const k = m[2].replace('²', '2'); if (q[k] == null) q[k] = +m[1]; }
   const t = s.match(/\b(?:priority\s+)?tier\s*(\d+)\b/i); if (t) q.priority_tier = +t[1];
   return q;
+}
+const ABLE_STOP = /^(table|cable|able|capable|vegetable|timetable|deliverable|deliverables|constable|fable|syllable|turntable|receivable|payable|variable|notable|comparable|probable|stable|enable|disable|unable)$/;
+const traitSlug = x => x.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+function traitsOf(v, col = '') {
+  const out = {}, s = String(v); if (s.length > 240 || !/[a-z]/i.test(s)) return out;
+  for (const raw of s.split(/\s*[;,]\s*|\s+\/\s+/)) {
+    let c = raw.trim(), lc = c.toLowerCase(); if (!c) continue;
+    const cut = m => { lc = lc.replace(m, ' ').replace(/\s+/g, ' ').trim(); };
+    const ns = lc.match(/^(?:normally|usually|by default)\s+(open|closed|energi[sz]ed|de-energi[sz]ed|on|off|enabled|disabled)\b/); if (ns) { out.normal_state = ns[1]; cut(ns[0]); }
+    for (const m of [...lc.matchAll(/\b((?:[a-z][a-z0-9]*-)*[a-z][a-z0-9]*)[- ]capable\b/g)]) { out[traitSlug(m[1]) + '_capable'] = true; cut(m[0]); }
+    for (const m of [...lc.matchAll(/\bwith\s+([a-z][\w-]*(?:\s+[a-z][\w-]*)?)\s+(support|capability|control|protection|backup|monitoring|redundancy)\b/g)]) { out[traitSlug(m[1] + ' ' + m[2])] = true; cut(m[0]); }
+    for (const m of [...lc.matchAll(/\b([a-z]{2,}-[a-z]{2,}(?:ing|ed))\b/g)]) { out[traitSlug(m[1])] = true; cut(m[1]); }
+    const ab = lc.match(/\b([a-z]{4,}able)\b(?!\s+(?:for|to|of|on|with|by|from|at|as)\b)(?:\s+(during|when|while|under|if)\s+([a-z][a-z\s-]{2,40}))?/);
+    if (ab && !ABLE_STOP.test(ab[1])) { out[traitSlug(ab[1])] = true; if (ab[3]) out[traitSlug(ab[1]) + '_when'] = ab[3].trim(); cut(ab[0]); }
+    const en = lc.match(/\benables?\s+([a-z][^;,.]{2,50})/); if (en) { out.enables = en[1].trim(); cut(en[0]); }
+    if (/\b(role|function|purpose|duty|duties|use|usage)\b/i.test(col) && !/^\s*(role|function|purpose|duty|duties|use|usage)s?\s*$/i.test(col) && lc && /[a-z]{3}/.test(lc) && !/\d/.test(lc) && lc.split(' ').length <= 6) (out.role ||= []).push(lc);
+  }
+  return out;
 }
 
 const FREEMAIL = /^(gmail|googlemail|yahoo|ymail|outlook|hotmail|live|msn|icloud|me|mac|aol|proton|protonmail|gmx|mail|yandex|zoho|qq|163|126|example)$/i;
@@ -2240,6 +2326,65 @@ function inferOrgStructure() {
   }
   if (nInherit + nHead + nNest + nOrg + nLead) log(`  org structure: ${nHead} department head(s), ${nNest} nested + ${nOrg} top-level department(s), ${nInherit} department(s) inherited, ${nLead} leader(s)`, 'ok');
 }
+const LT_NORM = c => String(c).toLowerCase().replace(/[_\s-]+/g, ' ').trim();
+function longTableCols(t) {
+  const cols = Object.keys((t.rows || [])[0] || {}), f = rx => cols.find(c => rx.test(LT_NORM(c)));
+  const C = { id: f(/^(entity|subject|source|node|item|from)? ?id$/), name: f(/^(entity|subject|source|node|item)? ?name$|^(entity|subject)$/), type: f(/^(entity|subject|source|node|item)? ?(type|class|label|category|kind)$/),
+    key: f(/^(attribute|property|field|attr|prop)( key| name)?$|^key$/), val: f(/^(attribute|property|field|attr|prop)? ?value$/),
+    rel: f(/^(related|target|object|to|other|linked)( to| entity| node| item)?( id| name)?$|^(relates|linked|connected) to$|^(target|object|destination|dest)( entity)?$/), rtype: f(/^(relationship|relation|rel|predicate|edge|link)( type| name)?$/),
+    src: f(/^(source|reference|source reference|source ref|provenance|citation)$/) };
+  return (C.id || C.name) && ((C.key && C.val) || (C.rel && C.rtype)) ? C : null;
+}
+const LT_REL = { EMPLOYED_BY: ['WORKS_FOR', 0], WORKS_AT: ['WORKS_FOR', 0], EMPLOYEE_OF: ['WORKS_FOR', 0], EMPLOYS: ['WORKS_FOR', 1], DEVELOPS: ['DEVELOPED', 0], DESIGNED: ['DEVELOPED', 0], DESIGNS: ['DEVELOPED', 0], BUILT: ['DEVELOPED', 0], BUILDS: ['DEVELOPED', 0],
+  MAKES: ['MANUFACTURES', 0], MANUFACTURED_BY: ['MANUFACTURES', 1], SUPPLIED_BY: ['SUPPLIES', 1], SUPPLIES_TO: ['SUPPLIES', 0], HAS_CLIENT: ['HAS_CUSTOMER', 0], CLIENT_OF: ['HAS_CUSTOMER', 1], CUSTOMER_OF: ['HAS_CUSTOMER', 1],
+  BASED_IN: ['LOCATED_IN', 0], LOCATED_AT: ['LOCATED_IN', 0], HEADQUARTERED_IN: ['LOCATED_IN', 0], REQUIRES: ['DEPENDS_ON', 0], REQUIRES_MATERIAL: ['DEPENDS_ON', 0], REQUIRES_COMPONENT: ['DEPENDS_ON', 0],
+  PARTNERED_WITH: ['PARTNERS_WITH', 0], PARTNER_OF: ['PARTNERS_WITH', 0], SUBSIDIARY_OF: ['SUBSIDIARY_OF', 0], BELONGS_TO: ['PART_OF', 0] };
+function ingestLongTable(t, d, C) {
+  const tname = t.name || d.name, byId = new Map(), honor = /^(dr|mr|mrs|ms|mx|prof|professor|sir|dame|rev)\.?\s+/i;
+  const entOf = r => {
+    const id = C.id ? String(r[C.id] ?? '').trim() : '';
+    if (id && byId.has(id)) return byId.get(id);
+    let nm = String((C.name ? r[C.name] : id) ?? '').trim(); if (!nm) return null;
+    const h = nm.match(honor); if (h && nm.slice(h[0].length).includes(' ')) nm = nm.slice(h[0].length);
+    const ty = C.type ? String(r[C.type] ?? '').trim() : '';
+    const e = getEnt(nm, ty ? pascal(singular(ty)) : null, d.name, 2, ty ? P.classCol : P.table); if (!e) return null;
+    e.structured = true; if (h) { setMulti(e.props, 'honorific', h[0].trim()); addAlias(e, String(r[C.name]).trim(), d.name, 'with honorific'); }
+    if (id) { setMulti(e.props, LT_NORM(C.id).replace(/ /g, '_'), id); byId.set(id, e); }
+    return e;
+  };
+  for (const r of t.rows) entOf(r);
+  let nAttr = 0, nRel = 0; const dangling = [];
+  for (const r of t.rows) {
+    const e0 = entOf(r); if (!e0) continue; const e = S.ents.get(R(e0.id));
+    const src = C.src ? String(r[C.src] ?? '').trim() : '', ev = s => `${tname}: ${s}${src ? ' (source: ' + src + ')' : ''}`;
+    if (C.key && C.val) {
+      const k = String(r[C.key] ?? '').trim(), v = String(r[C.val] ?? '').trim(), lk = LT_NORM(k);
+      if (k && v) {
+        nAttr++;
+        if (/^(headquarters|hq|head office|location|based in|city|address|office|site)$/.test(lk)) {
+          const parts = v.split(/\s*,\s*/).filter(Boolean).slice(0, 3).map(p => getEnt(p, 'Location', d.name, 2, P.table)).filter(Boolean);
+          if (parts.length) { addRel(e, parts[0], 'LOCATED_IN', d.name, ev(`${e.name} ${k}: ${v}`), { stated_as: k }, P.table); for (let i = 0; i + 1 < parts.length; i++) addRel(parts[i], parts[i + 1], 'LOCATED_IN', d.name, ev(v), null, P.typed); }
+        } else if (/^(abbreviation|acronym|alias|aka|also known as|short name|ticker)$/.test(lk)) addAlias(e, v, d.name, `${k} in ${tname}`);
+        else if (/^((previous|former|past) )?(employer|company|organi[sz]ation)$/.test(lk)) { const o = getEnt(v, 'Organization', d.name, 1, P.table); if (o) addRel(e, o, 'WORKS_FOR', d.name, ev(`${e.name} ${k}: ${v}`), /^(previous|former|past)/.test(lk) ? { temporal_context: 'historical', stated_as: k } : { stated_as: k }, P.table); }
+        else setMulti(e.props, lk.replace(/ /g, '_'), v);
+      }
+    }
+    if (C.rel && C.rtype) {
+      const rid = String(r[C.rel] ?? '').trim(), rt0 = String(r[C.rtype] ?? '').trim(); if (!rid || !rt0) continue;
+      const o = byId.get(rid) || (C.id && /^[A-Z]{0,6}[-_]?\d+$/i.test(rid) ? null : getEnt(rid, null, d.name, 1, P.table));
+      if (!o) { dangling.push(rid); continue; }
+      if (R(o.id) === R(e.id)) continue;
+      const up = upperSnake(rt0);
+      if (/^(SAME_AS|ALIAS_OF|ALSO_KNOWN_AS|AKA|DUPLICATE_OF|EQUIVALENT_TO|IDENTICAL_TO)$/.test(up)) { const keep = o, drop = e; keep.preferredName = o.name; addAlias(keep, drop.name, d.name, `${rt0} in ${tname}`); mergeEnt(R(drop.id), R(keep.id), `${rt0} in a table`); byId.forEach((v, k) => { if (v === drop) byId.set(k, keep); }); nRel++; continue; }
+      const m = LT_REL[up] || (/_BY$/.test(up) ? [up.replace(/_BY$/, ''), 1] : [up, 0]);
+      const [a, b] = m[1] ? [o, e] : [e, o];
+      addRel(a, b, m[0], d.name, ev(`${e.name} ${rt0} ${o.name}`), { stated_as: rt0 !== m[0] ? rt0 : undefined, source_reference: src || undefined }, P.table); nRel++;
+    }
+  }
+  S.diag.records += byId.size || t.rows.length;
+  log(`  ${tname}: entity/attribute/relationship table — ${byId.size} entities, ${nAttr} attributes, ${nRel} links`);
+  if (dangling.length) { S.diag.danglingIds = (S.diag.danglingIds || 0) + dangling.length; log(`  ${tname}: ${dangling.length} link(s) point to an ID that is not in the table (${[...new Set(dangling)].slice(0, 5).join(', ')}) — skipped`); }
+}
 function ingestRecords(rows, rtype, doc, parent, parentRel, opts = {}) {
   rows = rows.filter(r => r && typeof r === 'object' && !Array.isArray(r));
   if (!rows.length) return;
@@ -2326,11 +2471,14 @@ function ingestRecords(rows, rtype, doc, parent, parentRel, opts = {}) {
       if (dept) { const de = getEnt(dept, 'Department', doc.name, 1.5, P.title); if (de) { de.structured = true; addRel(e, de, 'MEMBER_OF', doc.name, ev, null, P.title); } }
     }
     const sub = { cellProv, rowTypeProv: () => P.tableName };
+    const ties = [];
+    if (!parent) { if (!S._tableRows) S._tableRows = []; let tr = S._tableRows.find(x => x.doc === doc.name && x.table === (opts.tableName || '')); if (!tr) S._tableRows.push(tr = { doc: doc.name, table: opts.tableName || '', ents: [] }); tr.ents.push(e); }
     for (const c in plan) {
       const v = r[c]; if (v === '' || v == null) continue;
       const p = plan[c];
-      if (p.kind === 'prop') { setMulti(e.props, c, typeof v === 'string' ? trunc(v, 200) : v); if (typeof v === 'string') for (const [k, q] of Object.entries(quantities(v))) setMulti(e.props, k, q); }
-      else if (p.kind === 'text') { setMulti(e.props, c, trunc(String(v), 200)); doc._extraText = (doc._extraText || '') + '\n' + String(v); }
+      const addTraits = () => { if (typeof v !== 'string' || isUrlEmail(v) || idCols.includes(c) || /(^|[ _-])(id|uid|uuid|code|sku|phone|tel|fax|e-?mail|url|website|name)([ _-]|$)/i.test(c.trim())) return; for (const [k, q] of Object.entries(traitsOf(v, c))) { if (k === 'role') e.props.role = [...new Set([].concat(e.props.role ?? [], q))]; else if (e.props[k] == null) setMulti(e.props, k, q); } };
+      if (p.kind === 'prop') { setMulti(e.props, c, typeof v === 'string' ? trunc(v, 200) : v); if (typeof v === 'string') for (const [k, q] of Object.entries(quantities(v))) setMulti(e.props, k, q); addTraits(); }
+      else if (p.kind === 'text') { setMulti(e.props, c, trunc(String(v), 200)); doc._extraText = (doc._extraText || '') + '\n' + String(v); addTraits(); }
       else if (p.kind === 'fk') {
         for (const one of (Array.isArray(v) ? v : String(v).split(p.byName ? /\s*[;|]\s*/ : /\s*[;|,]\s*/))) { const val = String(one).trim(); if (val && !/^(unknown|n\/?a|none|null|nil|tbd|vacant|self|-+|—|\?)$/i.test(val)) S.pendingRefs.push({ from: e.id, value: val, doc: doc.name, rel: p.rel, type: p.type, col: c, ev, prov: cellProv }); }
       }
@@ -2351,12 +2499,15 @@ function ingestRecords(rows, rtype, doc, parent, parentRel, opts = {}) {
           const A = made[k - 1], B = made[k], al = alignRel(B.tcls, A.tcls, '');
           if (al.declared) { if (al.reverse) addRel(A.te, B.te, al.type, doc.name, ev, null, P.via); else addRel(B.te, A.te, al.type, doc.name, ev, null, P.via); viaLinked.add(k); }
         }
+        const between = made.length === 2 && /^\s*between\b/i.test(String(v));
+        if (between) ties.push([made[0].te, made[1].te, c, String(v)]);
         for (let k = 0; k < made.length; k++) {
           const { rf, te, tcls, quant } = made[k];
           const al = alignRel(rowCls, tcls, c);
-          if (viaLinked.has(k) && !al.strong) continue;
-          const qual = rf.paren && !quant ? rf.paren : rf.via ? 'via' : null;
+          if (viaLinked.has(k) && !al.strong) { addRel(e, te, 'CONNECTED_VIA', doc.name, ev, { through: made[k - 1].te.name }, P.via); continue; }
+          const qual = rf.paren && !quant ? rf.paren : rf.via ? 'via' : between ? 'between' : null;
           const props = qual ? { qualifier: qual } : null;
+          if (between) props.other_end = made[1 - k].te.name;
           if (al.reverse) addRel(te, e, al.type, doc.name, ev, props, cellProv); else addRel(e, te, al.type, doc.name, ev, props, cellProv);
         }
       }
@@ -2373,7 +2524,13 @@ function ingestRecords(rows, rtype, doc, parent, parentRel, opts = {}) {
         } else ingestRecords([v], classFromWord(c), doc, e, 'HAS_' + upperSnake(c), { ...sub, tableName: c });
       }
     }
+    for (const [a, b, c, raw] of ties) {
+      const props = { via: e.name }, ns = e.props.normal_state ? first(e.props.normal_state) : null; if (ns) props.normal_state = ns;
+      addRel(a, b, 'TIED_TO', doc.name, `${e.name}: ${c} = ${raw}`, props, P.via);
+      if (ns) for (const r of S.rels.values()) if (R(r.from) === e.id && (R(r.to) === R(a.id) || R(r.to) === R(b.id)) && first(r.props?.qualifier) === 'between') r.props.normal_state = ns;
+    }
   });
+  if (!parent && opts.cellProv !== P.kv) S.diag.records += rows.length;
 }
 function ingestJSON(doc) {
   const j = doc.json;
@@ -2406,14 +2563,14 @@ function splitSentences(text) {
     block = block.replace(/^\s*(?:[-*•#>]+|\d+[.)])\s+/gm, '').replace(/\s+/g, ' ').trim();
     if (!block) continue;
     const prot = block.replace(ABBR, m => m.slice(0, -1) + '∯').replace(/\b([A-Z])\.(?=[A-Z]\.)/g, '$1∯').replace(/\b([A-Z])\. (?=[A-Z][a-z])/g, '$1∯ ');
-    for (let s of prot.split(/(?<=[.!?])\s+(?=["“(\[]?[A-Z0-9])/)) {
+    for (let s of prot.split(/(?<=[.!?])\s+(?=["“(\[]?[\p{Lu}0-9])/u)) {
       s = s.replace(/∯/g, '.').trim();
       if (s.length > 2) out.push(s.length > 1200 ? s.slice(0, 1200) : s);
     }
   }
   return out;
 }
-const CAP_RX = /(?<![\w&'’.\-+])(?:[A-Z][\w&'’.\-]*(?:\+[A-Z][\w&'’.\-]*)*|\d+[A-Za-z][\w\-]*)(?:(?:\s+(?:of|the|for|de|la|von|van|der|du|del|da|&))*\s+(?:[A-Z][\w&'’.\-]*(?:\+[A-Z][\w&'’.\-]*)*|(?!(?:19|20)\d\d\b)\d[\w.\-]*))*/g;
+const CAP_RX = /(?<![\p{L}\p{N}_&'’.\-+])(?:\p{Lu}[\p{L}\p{N}_&'’.\-]*(?:\+\p{Lu}[\p{L}\p{N}_&'’.\-]*)*|\d+\p{L}[\p{L}\p{N}_\-]*)(?:(?:\s+(?:of|the|for|de|la|von|van|der|du|del|da|&))*\s+(?:\p{Lu}[\p{L}\p{N}_&'’.\-]*(?:\+\p{Lu}[\p{L}\p{N}_&'’.\-]*)*|(?!(?:19|20)\d\d\b)\d[\p{L}\p{N}_.\-]*))*/gu;
 function findCandidates(s, vocab) {
   const out = [];
   CAP_RX.lastIndex = 0; let m;
@@ -2433,19 +2590,35 @@ function findCandidates(s, vocab) {
     }
     let k = words.findIndex((w, i) => i > 0 && ROLES.has(w.toLowerCase()) && i < words.length - 1);
     const pieces = [];
+    const titled = hadRole || TITLE_MOD.test(words[0] || '');
+    if (titled && words.length <= 4 && ROLES.has((words[words.length - 1] || '').replace(/[.,]$/, '').toLowerCase())) continue;
+    if (titled && k > 0) {
+      let j = k + 1, rs = start + words.slice(0, k + 1).join(' ').length + 1;
+      const lead = words[j] && CONNECT.has(words[j].toLowerCase());
+      while (j < words.length - 1 && CONNECT.has(words[j].toLowerCase())) { rs += words[j].length + 1; j++; }
+      if (j < words.length) { const title = s.slice(m.index, rs).replace(/\s+(?:of|for|the|at)(?:\s+the)?\s*$/i, '').trim(); words = words.slice(j); start = rs; k = -1; if (!lead) role = title; else { role = null; hadRole = false; } }
+    }
     const pj = words.findIndex((w, i) => i < words.length - 1 && /^[A-Z].*['’]s$/.test(w));
     if (pj >= 0) { pieces.push({ words: words.slice(0, pj + 1), start }); pieces.push({ words: words.slice(pj + 1), start: start + words.slice(0, pj + 1).join(' ').length + 1 }); }
     else if (k > 0) { pieces.push({ words: words.slice(0, k), start }); const rs = start + words.slice(0, k + 1).join(' ').length + 1; pieces.push({ words: words.slice(k + 1), start: rs, role: words[k], roleLinkPrev: true }); }
     else pieces.push({ words, start, role });
     for (const p of pieces) {
       let w = p.words.slice();
-      while (w.length && (CONNECT.has(w[w.length - 1].toLowerCase()) || ROLES.has(w[w.length - 1].toLowerCase()))) w.pop();
+      let poppedRole = false;
+      while (w.length && (CONNECT.has(w[w.length - 1].toLowerCase()) || ROLES.has(w[w.length - 1].toLowerCase()))) { if (ROLES.has(w[w.length - 1].toLowerCase())) poppedRole = true; w.pop(); }
       if (!w.length) continue;
+      if (poppedRole && w.length <= 2 && /\(\s*$/.test(s.slice(0, p.start)) && !/^[A-Z]{2,}$/.test(w[0])) continue;
       let name = w.join(' ').replace(/['’]s$/, '').replace(/['’]$/, '').replace(/[.,:;\-]+$/, '');
+      const pre = s.slice(0, p.start), atStart = /^[\s*_>#-]*$/.test(pre) || /^[\s*_]*[A-Z][\w &/-]{0,40}:[\s*_]*$/.test(pre);
+      if (atStart && /^[\s*_]*:/.test(s.slice(p.start + name.length)) && /^[\s*_>#-]*$/.test(pre) && w.length <= 3) continue;
+      if (atStart && w.length === 1 && SENT_STARTERS.has(name.toLowerCase())) continue;
+      if (w.length === 1 && /^[A-Z][a-z]+$/.test(name) && atStart) { const cm = s.slice(p.start + name.length).match(/^ ([a-z]+-[a-z]+)\b/); if (cm) name += ' ' + cm[1]; }
+      if (w.length === 1 && /^[A-Z][a-z]+$/.test(name)) { const hm = s.slice(p.start + name.length).match(/^ (#\d+)\b/); if (hm) name += ' ' + hm[1]; }
       if (name.length < 2 || name.length > 70 || w.length > 6) continue;
       const lname = name.toLowerCase();
       if (/^\d+$/.test(name) || ROLES.has(lname) || STOP.has(lname) || MONTHS.has(lname) || DAYS.has(lname) || ACR_STOP.has(name)) continue;
       if (/_/.test(name) || UNITS.has(name)) continue;
+      if (/^\d[\d.,]*\s*(?:k|m|mm|mn|b|bn|t|tn|million|billion|trillion)?$/i.test(name) && /[$€£¥₹]\s*$|\b(?:usd|eur|gbp|inr|us\$)\s*$/i.test(s.slice(0, p.start))) continue;
       if (/^[A-Z]{2}\s+\d{4,6}(?:-\d{4})?$/.test(name)) continue;
       if (w.length === 1 && /^[A-Z][a-z]+(ing|ed)$/.test(name)) continue;
       if (S.declared) {
@@ -2623,7 +2796,7 @@ async function heuristicExtract(textDocs) {
   const kps = keyphrases(perDoc.flatMap(x => x.sents));
   if (kps.length) log(`  key concepts: ${kps.slice(0, 6).map(k => k.name).join(', ')}${kps.length > 6 ? '…' : ''}`);
   const nerMap = aiOn() ? await nerAnnotate(perDoc) : null;
-  const sentMentions = [], nSents = perDoc.reduce((a, x) => a + x.sents.length, 0); let kS = 0;
+  const sentMentions = [], nSents = perDoc.reduce((a, x) => a + x.sents.length, 0); let kS = 0; S._sentMentions = sentMentions;
   for (const { d, sents } of perDoc) {
     const recent = []; let prevSubj = null;
     for (const s of sents) {
@@ -2663,6 +2836,8 @@ async function heuristicExtract(textDocs) {
         if (m.ner) vote(e, m.ner, 1.2, P.ner);
         m.id = e.id; addEvidence(e.evidence, d.name, s);
         if (m.role && !e.props.role) e.props.role = m.role;
+        { const vm = s.slice(m.end, m.end + 14).match(/^[*_]*\s+(v\d+(?:\.\d+){0,3})\b/i); if (vm) setMulti(e.props, 'versions', vm[1]); }
+        if (/^(Concept|Thing|Product)$/.test(typeOf(e))) { const dh = s.slice(m.end, m.end + 70).replace(/^[*_]+/, '').match(DESC_HEAD); if (dh) vote(e, /^(language)$/.test(dh[1]) ? 'ProgrammingLanguage' : /^(framework|library)$/.test(dh[1]) ? 'SoftwareLibrary' : 'Product', /^(language|framework|library)$/.test(dh[1]) ? 3 : 1.5, P.descriptor); }
         const cls = classFromDefinition(s.slice(m.end, m.end + 90));
         if (cls && AMBIG_ROLE.test(cls.toLowerCase())) { if (!e.props.role && looksLikePersonName(e.name) && typeOf(e) === 'Person') e.props.role = cls.toLowerCase(); }
         else if (cls) {
@@ -2671,16 +2846,26 @@ async function heuristicExtract(textDocs) {
         }
       }
       for (const m of ms) if (m.id && !m.coref) { const id = R(m.id); const p = recent.indexOf(id); if (p >= 0) recent.splice(p, 1); recent.push(id); if (recent.length > 40) recent.shift(); }
-      { const f = ms.filter(m => m.id).sort((a, b) => a.start - b.start)[0]; prevSubj = f && !s.slice(0, f.start).replace(/^\s*(?:the|a|an)\s+/i, '').trim() && /^\s*(?:,[^,]{0,80},\s*)?(?:[a-z]+ly\s+)?(?:is|was|are|were|has|had|have|will|would|can|could|[a-z]{3,}(?:s|ed))\b/i.test(s.slice(f.end)) ? f.id : null; }
+      { const f = ms.filter(m => m.id).sort((a, b) => a.start - b.start)[0]; prevSubj = f && !s.slice(0, f.start).replace(/^\s*(?:the|a|an)\s+/i, '').replace(/^\s*(?:dr|mr|mrs|ms|mx|prof|professor|sir|dame)\.?\s*$/i, '').trim() && /^\s*(?:,[^,]{0,80},\s*)?(?:[a-z]+ly\s+)?(?:is|was|are|were|has|had|have|will|would|can|could|[a-z]{3,}(?:s|ed))\b/i.test(s.slice(f.end)) ? f.id : null; }
       sentMentions.push({ d, s, ms: ms.filter(m => m.id) });
     }
   }
   const lastMap = new Map();
   for (const e of S.ents.values()) { if (e.merged) continue; const w = e.name.split(' '); if (w.length >= 2 && typeOf(e) === 'Person') { const l = w[w.length - 1].toLowerCase(); lastMap.set(l, lastMap.has(l) ? null : e.id); } }
   for (const e of [...S.ents.values()]) { if (e.merged || e.structured || e.name.includes(' ')) continue; const t = lastMap.get(e.name.toLowerCase()); if (t) mergeEnt(e.id, t, 'surname of a unique full name'); }
-  let typed = 0, co = 0, kR = 0;
+  let typed = 0, co = 0, kR = 0, pend = null;
+  const linesOf = new Map(), isItem = (d, s) => { if (!linesOf.has(d)) linesOf.set(d, body(d).split(/\r?\n/)); const k = s.slice(0, 30); const ln = linesOf.get(d).find(l => l.replace(/[*_]/g, '').includes(k.replace(/[*_]/g, ''))); return !!ln && /^\s*(?:[-*•+]|\d+[.)])\s/.test(ln); };
   for (const { d, s, ms } of sentMentions) {
     await breathe('Linking entities…', ++kR, sentMentions.length);
+    if (pend && pend.d === d && isItem(d, s)) {
+      const tm = ms.find(m => m.id && R(m.id) !== R(pend.subj.id)), te = tm && S.ents.get(R(tm.id));
+      if (te && typeOf(te) !== 'Location') { const [x, y] = pend.rev ? [te, pend.subj] : [pend.subj, te]; addRel(x, y, pend.type, d.name, pend.s + ' … ' + s, null, P.rule); typed++; }
+    } else pend = null;
+    if (/:\s*[*_]*\s*$/.test(s) && ms.length) {
+      const f = ms.filter(m => m.id).sort((a, b) => a.start - b.start)[0], ph = f ? s.slice(f.end).replace(/[*_:]/g, ' ').toLowerCase() : '';
+      const hit = f && ph.split(/\s+/).length <= 10 && RULES.find(([rx]) => rx.test(ph));
+      pend = hit ? { d, s, subj: S.ents.get(R(f.id)), type: hit[1], rev: !!hit[2] } : null;
+    }
     const date = (s.match(DATE_RX) || [])[0], amount = (s.match(MONEY_RX) || [])[0], pct = (s.match(PCT_RX) || [])[0];
     for (let i = 0; i < ms.length - 1; i++) {
       const a = ms[i], b = ms[i + 1];
@@ -2705,10 +2890,19 @@ async function heuristicExtract(textDocs) {
     const gap = (x, y) => { let t = ''; let p = x; for (const [c0, c1] of cuts) if (c0 >= x && c1 <= y) { t += s.slice(p, c0) + ' '; p = c1; } t += s.slice(p, y); return t.replace(/\([^()]{0,60}\)/g, ' ').replace(/\s+/g, ' '); };
     const isConj = t => /^\s*(,|and|or|, and|, or|&|as well as|plus)\s*$/i.test(t);
     const hasAnd = t => /\b(and|or|as well as|plus)\b|&/i.test(t);
+    const placeList = i => {
+      let lo = i, hi = i + 1;
+      while (lo > 0 && isConj(gap(list[lo - 1].end, list[lo].start))) lo--;
+      while (hi + 1 < list.length && isConj(gap(list[hi].end, list[hi + 1].start))) hi++;
+      if (hi - lo > 2) return true;
+      for (let k = i; k < hi; k++) if (hasAnd(gap(list[k].end, list[k + 1].start))) return true;
+      if (/^\s*(?:,\s*(?:the\s+)?[A-Z]|,?\s*(?:and|or|&|etc)\b)/.test(s.slice(list[hi].end))) return true;
+      return /(?:,|\b(?:such as|including|like|namely|countries|nations|states|cities|regions|places|territories))\s*(?:the\s+)?$/i.test(s.slice(0, list[lo].start));
+    };
     const relAhead = k => { if (k + 1 >= list.length) return false; const g = gap(list[k].end, list[k + 1].start).toLowerCase(); if (isConj(g)) return false; return RULES.some(([rx]) => rx.test(g)) || /^\s*(?:,\s*)?[a-z]+(?:ed|es|s)\b/.test(g); };
     const objIdx = new Set();
     let clauseSubj = null;
-    const skip = new Set();
+    const skip = new Set(), subjAt = new Map();
     const cpos = s.search(/[A-Za-z)]\s*:\s+\S/), colon = cpos >= 0 ? s.indexOf(':', cpos) : -1;
     if (colon > 0) {
       const items = [];
@@ -2743,8 +2937,14 @@ async function heuristicExtract(textDocs) {
       const ea = S.ents.get(R(a.id)), eb = S.ents.get(R(b.id));
       if (!ea || !eb || ea === eb) continue;
       const par = rawBetween.match(/^\s*\(([^()]{2,40})\)/); if (par && ROLE_RX.test(par[1].toLowerCase()) && !ea.props.title) { ea.props.title = par[1].trim(); vote(ea, 'Person', 1, P.hint); }
+      const appo = rawBetween.match(/^[*_]*\s*\(\s*(?:a|an|the|one)\s+((?:[a-z-]+\s+)?[a-z-]+)\s+(of|for|to|from)\s+(?:the\s+)?[*_]*$/i);
+      if (appo && /^[*_]*\s*\)/.test(s.slice(b.end)) && !ROLE_RX.test(appo[1].toLowerCase())) { addRel(ea, eb, upperSnake(appo[1] + ' ' + appo[2]), d.name, s, null, P.rule); typed++; continue; }
       if (isConj(between)) {
-        if (/^\s*,\s*$/.test(between)) { const f = matchRel(between, lb, ea, eb, a); if (f && (f.type === 'LOCATED_IN' || f.type === 'PART_OF')) { addRel(ea, eb, f.type, d.name, s, null, f.prov || P.typed); typed++; } }
+        if (/^\s*,\s*$/.test(between)) {
+          const f = matchRel(between, lb, ea, eb, a);
+          if (f && (f.type === 'LOCATED_IN' || f.type === 'PART_OF')) { addRel(ea, eb, f.type, d.name, s, null, f.prov || P.typed); typed++; if (f.type === 'LOCATED_IN' && typeOf(eb) === 'Location' && /^(Concept|Thing)$/.test(typeOf(ea)) && !placeList(i)) vote(ea, 'Location', 2, P.typed); }
+          else if (!f && typeOf(ea) === 'Location' && typeOf(eb) === 'Location' && !placeList(i)) { addRel(ea, eb, 'LOCATED_IN', d.name, s, null, P.typed); typed++; }
+        }
         continue;
       }
       const nWords = lb.trim() ? lb.trim().split(/\s+/).length : 0;
@@ -2760,9 +2960,16 @@ async function heuristicExtract(textDocs) {
           if (/^\s*,\s*(?:(?:a|an|the|which|who|whose|its|one of)\b|[a-z]+(?:ed|en|wn)\s+(?:in|at|on|near|from|by|out of|outside)\b)[^,]*$/i.test(prevBetween)) { const ep = S.ents.get(R(list[i - 1].id)); if (ep && ep !== eb) { subj = ep; coordOk = false; } }
         }
         if (clauseSubj && clauseSubj !== eb && objIdx.has(i) && /^\s*,?\s*(and|but|then|while|yet)\s+(?:also\s+|then\s+|later\s+|now\s+)?[a-z]{3,}/.test(lb)) { subj = clauseSubj; coordOk = false; }
-        clauseSubj = subj;
+        if (/^\s*\)\s*,?\s*(?:and|but|then|which|who)\s+[a-z]/i.test(rawBetween)) {
+          const op = s.lastIndexOf('(', a.start); let j = -1;
+          for (let q = i; q >= 0; q--) if (list[q].end <= op) { j = q; break; }
+          if (j >= 0) { const sj = subjAt.get(j) || S.ents.get(R(list[j].id)); if (sj && sj !== eb) { subj = sj; coordOk = false; } }
+        }
+        clauseSubj = subj; subjAt.set(i + 1, subj);
         const [from, to] = found.reverse ? [eb, subj] : [subj, eb];
-        const props = { date, amount, percent: pct };
+        if (typeOf(from) === 'Location' && /^(DEVELOPED|FOUNDED|AUTHORED|MANAGES|WORKS_FOR)$/.test(found.type)) continue;
+        const placeRel = /^(LOCATED_IN|OPERATES_IN|BORN_IN|LIVES_IN|PART_OF)$/.test(found.type);
+        const props = { date, amount: placeRel ? undefined : amount, percent: placeRel ? undefined : pct };
         if (found.role) { props.role = found.role; if (!from.props.role) from.props.role = found.role; }
         const asrt = assertionOf((lead.split(/[.;:]/).pop() || '') + ' ' + lb.replace(/\s+(?:of|at|for|in|to|with|by)(?:\s+the)?\s*$/, ''), lb);
         const modal = found.modality || (asrt.status === 'speculative' ? asrt.modal : null);
@@ -2790,6 +2997,28 @@ async function heuristicExtract(textDocs) {
         addRel(ea, eb, 'RELATED_TO', d.name, s, null, P.cooc); co++;
       }
     }
+    for (const h of demonymsIn(s)) {
+      let inside = all.find(m => m.start <= h.start && m.end >= h.end), tgt = null;
+      const ce = () => { const c = getEnt(h.country, 'Location', d.name, 1.5, P.demonym); addAlias(c, h.word, d.name, 'demonym'); return c; };
+      if (inside && inside.start === h.start && inside.end === h.end) { const x = S.ents.get(R(inside.id)); if (x && /^(Concept|Location)$/.test(typeOf(x))) { const c = ce(); if (c && c !== x) mergeEnt(x.id, c.id, 'demonym'); } inside = null; }
+      const nounsAfter = s.slice(h.end).match(/^\s+((?:[a-z][a-z-]*\s+){0,4}[a-z][a-z-]*)(?=[\s,.;:)]|$)/), headOfNp = nounsAfter ? (() => { const ws = []; for (const w of nounsAfter[1].split(/\s+/)) { if (PREPS.has(w) || SW.has(w)) break; ws.push(w); } return ws.length ? singular(ws[ws.length - 1]) : null; })() : null;
+      if (inside) { if (inside.start === h.start && inside.end > h.end) tgt = inside; }
+      else {
+        const nx = all.find(m => m.start >= h.end), pv = [...all].reverse().find(m => m.end <= h.start);
+        const g1 = nx ? s.slice(h.end, nx.start) : '';
+        if (nx && /^\s+(?:[a-z][a-z-]*\s+){1,4}$/.test(g1) && !g1.trim().split(/\s+/).some(w => PREPS.has(w) || SW.has(w))) tgt = nx;
+        else if (pv && headOfNp && /^\s*(?:,\s*(?:a|an|the)|(?:,\s*)?(?:is|was|are|were|became|becomes|remains|remained)\s+(?:a|an|the|one of the))\s+$/i.test(gap(pv.end, h.start))) tgt = pv;
+      }
+      if (!tgt) continue;
+      const te = S.ents.get(R(tgt.id)); if (!te) continue;
+      const hm = headOfNp && HEAD_MAP.find(([rx]) => rx.test(headOfNp));
+      if (hm && (hm[1] === 'Person' || hm[1] === 'Organization') && typeOf(te) === 'Concept') vote(te, hm[1], 1, P.hint);
+      const tt = typeOf(te), rel = tt === 'Person' ? 'NATIONALITY' : tt === 'Organization' ? 'LOCATED_IN' : null;
+      if (!rel || (tgt === inside && tt !== 'Organization')) continue;
+      const c = ce(); if (!c || c === te) continue;
+      addRel(te, c, rel, d.name, s, { via: h.word }, P.demonym); typed++;
+      for (const [k, r] of S.rels) if (r.type === 'IS_A' && R(r.from) === R(te.id) && R(r.to) === R(c.id)) S.rels.delete(k);
+    }
   }
   log(`  ${fmt(sentMentions.length)} sentences with entities · ${fmt(typed)} typed + ${fmt(co)} co-occurrence links`);
 }
@@ -2800,6 +3029,598 @@ const HEAD_MAP = [
   [/^(conference|summit|festival|event|competition|tournament|election|war|battle|exhibition|expo|meeting|workshop|webinar|hackathon|ceremony)$/, 'Event'],
   [/^(platform|tool|framework|library|product|device|app|application|software|service|engine|chip|processor|gpu|cpu|smartphone|phone|laptop|vehicle|car|robot|drone|sensor|system|suite|toolkit|sdk|api|os)$/, 'Product']
 ];
+const DEMONYM_IRREG = { American: 'United States', British: 'United Kingdom', English: 'England', French: 'France', Dutch: 'Netherlands', Swiss: 'Switzerland', Welsh: 'Wales', Scottish: 'Scotland', Irish: 'Ireland', Greek: 'Greece', Spanish: 'Spain', Swedish: 'Sweden', Danish: 'Denmark', Finnish: 'Finland', Polish: 'Poland', Turkish: 'Turkey', Portuguese: 'Portugal', Filipino: 'Philippines', Thai: 'Thailand', Soviet: 'Soviet Union', Norwegian: 'Norway', Peruvian: 'Peru', Argentine: 'Argentina', Argentinian: 'Argentina', Icelandic: 'Iceland', Czech: 'Czechia', Slovak: 'Slovakia', Saudi: 'Saudi Arabia', Emirati: 'United Arab Emirates', Malagasy: 'Madagascar', Monegasque: 'Monaco', Afghan: 'Afghanistan', 'North Korean': 'North Korea', 'South Korean': 'South Korea' };
+const DEMONYM_STOP = /^(Roman|Christian|Latin|Victorian|Julian|Adrian|Fabian|Damian|Sebastian|Brian|Ian|Germanic)$/;
+let _countries = null;
+function countryNames() {
+  if (_countries) return _countries;
+  const out = new Set();
+  try {
+    const dn = new Intl.DisplayNames(['en'], { type: 'region' });
+    for (let a = 65; a < 91; a++) for (let b = 65; b < 91; b++) {
+      const c = String.fromCharCode(a, b); if (/^(EU|EZ|UN|QO|XA|XB|ZZ|AQ)$/.test(c)) continue;
+      let n; try { n = dn.of(c); } catch { continue; }
+      if (n && n !== c && !/unknown|pseudo|outlying/i.test(n)) out.add(n.replace(/\s*\(.*\)$/, '').replace(/\s+-\s+.*$/, '').replace(/\s+SAR China$/, ''));
+    }
+  } catch {}
+  return _countries = [...out];
+}
+const _dem = new Map();
+function demonymCountry(w) {
+  if (_dem.has(w)) return _dem.get(w);
+  let r = DEMONYM_IRREG[w] || null;
+  if (!r && !DEMONYM_STOP.test(w) && /(?:n|i|ic|ese|ish)$/.test(w)) {
+    const cs = countryNames();
+    if (!cs.includes(w)) for (const suf of ['n', 'i', 'an', 'ic', 'ian', 'ean', 'ese', 'ish']) {
+      if (!w.endsWith(suf)) continue; const st = w.slice(0, -suf.length); if (st.length < 4) continue;
+      const c = cs.filter(c => c === st || (c.startsWith(st) && c.length - st.length <= 3 && !/\s/.test(c.slice(st.length)))).sort((a, b) => a.length - b.length)[0];
+      if (c) { r = c; break; }
+    }
+  }
+  _dem.set(w, r); return r;
+}
+function demonymsIn(s) {
+  const out = [], toks = [...s.matchAll(/\b[A-Z][a-z]+\b/g)];
+  for (let k = 0; k < toks.length; k++) {
+    const t = toks[k], nx = toks[k + 1];
+    if (nx && s.slice(t.index + t[0].length, nx.index) === ' ') { const two = t[0] + ' ' + nx[0], c2 = demonymCountry(two); if (c2) { out.push({ start: t.index, end: nx.index + nx[0].length, word: two, country: c2 }); k++; continue; } }
+    const c = demonymCountry(t[0]); if (c) out.push({ start: t.index, end: t.index + t[0].length, word: t[0], country: c });
+  }
+  return out;
+}
+function dropPlaceMisfits() {
+  let n = 0;
+  for (const [k, r] of [...S.rels]) {
+    if (r.tier !== 'explicit' || !/^(MANAGES|DEVELOPED|MANUFACTURES|USES|DEPENDS_ON|SUPPORTS|AUTHORED)$/.test(r.type)) continue;
+    const a = S.ents.get(R(r.from)), b = S.ents.get(R(r.to)); if (!a || !b) continue;
+    if (typeOf(b) === 'Location' && typeOf(a) !== 'Location') { S.rels.delete(k); n++; }
+  }
+  if (n) log(`  ${n} link(s) dropped: a place used as a modifier ("the Mojave trials") is not what was managed, built or used`);
+  let m = 0; const esc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  for (const [k, r] of [...S.rels]) {
+    if (r.type !== 'RELATED_TO') continue;
+    let a = S.ents.get(R(r.from)), b = S.ents.get(R(r.to)); if (a && b && typeOf(a) === 'Location') [a, b] = [b, a];
+    if (a && b && typeOf(b) === 'Organization' && typeOf(a) === 'Concept') [a, b] = [b, a];
+    if (!a || !b || !/^(Organization|Department|Person)$/.test(typeOf(a))) continue;
+    const loose = typeOf(b) === 'Concept' && /^\p{Lu}[\p{Ll}'’-]+(?: \p{Lu}[\p{Ll}'’-]+)?$/u.test(b.name) && !Object.keys(b.typeSrc).some(t => t !== 'Concept' && b.typeSrc[t].tier === 'explicit')
+      && !/^(sales|marketing|finance|engineering|operations|legal|research|support|procurement|security|design|product|hr|it|accounting|logistics|manufacturing|production|quality|compliance|admin|administration|q[1-4]|spring|summer|autumn|fall|winter|january|february|march|april|may|june|july|august|september|october|november|december)$/i.test(b.name)
+      && ![...S.rels.values()].some(x => x !== r && !/^(MENTIONS|RELATED_TO)$/.test(x.type) && (R(x.from) === b.id || R(x.to) === b.id));
+    if (typeOf(b) !== 'Location' && !loose) continue;
+    const ev = (r.evidence || []).find(x => new RegExp(esc(a.name) + '[*_]*\\s+(?:in|at|near|outside)\\s+(?:the\\s+)?[*_]*' + esc(b.name) + (loose ? '[*_]*(?=\\s*(?:[.;!?]|,\\s|\\s+(?:and|but|where|which|since|until|on|in|during|for)\\b|$))' : '(?![\\p{L}\\p{N}])'), 'u').test(String(x.text || '').replace(/\s+/g, ' ')));
+    if (!ev) continue;
+    if (loose) vote(b, 'Location', 1.5, P.typed);
+    S.rels.delete(k); addRel(a, b, 'LOCATED_IN', ev.doc || [...(r.docs || a.docs)][0], ev.text, null, P.typed); m++;
+  }
+  if (m) log(`  ${m} co-mention(s) of the form "X in <place>" read as LOCATED_IN once the place was typed`);
+}
+function locateViaUnits() {
+  const SM = S._sentMentions; if (!SM || !SM.length) return;
+  const UNIT = '(?:team|teams|group|groups|office|offices|lab|labs|laboratory|division|department|unit|branch|branches|plant|plants|factory|factories|site|sites|campus|studio|clinic|facility|facilities|centre|center|hub|headquarters|hq|bureau|desk|chapter|operations?|workshop|warehouse|store|outpost|station|squad|crew|cell|practice|subsidiary)';
+  const PVERB = '(?:leads|led|heads|headed|runs|ran|manages|managed|directs|directed|oversees|oversaw|supervises|supervised|coordinates|coordinated|joined|joins|works (?:in|at|for|with|on)|worked (?:in|at|for|with|on)|(?:is|was) (?:part of|on|in|with)|belongs to|belonged to|sits (?:on|in)|serves (?:on|in)|served (?:on|in)|(?:is|was) (?:based|stationed|posted) (?:at|with))';
+  const OVERB = '(?:opened|opens|operates|operated|maintains|maintained|built|builds|owns|owned|launched|launches|established|establishes|set up|sets up|has|had|acquired)';
+  const DET = '(?:the|a|an|its|their|his|her|our|one|two|three|four|several|new|a new|a second|another)';
+  const PREP = '(?:in|at|based in|located in|out of|near|outside)';
+  const tail = new RegExp(`^[\\s,]*(?:[a-z]+ly\\s+)?(${PVERB}|${OVERB})\\s+${DET}\\s+((?:[^.;:!?]{0,60}?\\s)?${UNIT})\\s+${PREP}\\s+(?:the\\s+)?$`, 'iu');
+  const pre = new RegExp(`^[\\s,]*(?:[a-z]+ly\\s+)?(${PVERB}|${OVERB})\\s+${DET}\\s+((?:[\\p{L}-]+\\s+){0,2})$`, 'iu');
+  const post = new RegExp(`^((?:\\s+[\\p{Ll}-]+){0,2}\\s+${UNIT})\\b`, 'u');
+  const AGENT = /^(Person|Organization|Department)$/;
+  const leadRx = /^[\s,]*(?:[a-z]+ly\s+)?(leads|led|heads|headed|runs|ran|directs|directed|manages|managed|oversees|oversaw)\s+(?:the|a|an|its|their|his|her)\s+$/i;
+  const leadTail = /^((?:\s+[\p{Ll}-]+){0,2}\s+(?:team|group|division|squad|crew|unit|program|programme|project|effort|workstream|department|lab))\b/u;
+  let nLoc = 0, nLead = 0, nDrop = 0;
+  const DEPT_WORDS = /^(sales|marketing|finance|engineering|operations|legal|research|support|procurement|security|design|product|hr|it|accounting|logistics|manufacturing|production|quality|compliance|admin|administration|data|platform|infrastructure|growth|strategy|communications|policy)$/i;
+  const PLACE_UNIT = /\b(office|offices|branch|branches|plant|plants|factory|factories|site|sites|campus|studio|clinic|store|warehouse|station|hub|headquarters|hq|outpost|facility|facilities|centre|center|bureau|depot|mine|port|base|lab|labs|laboratory)$/i;
+  for (const { d, s: s0, ms } of SM) {
+    const s = s0.replace(/[*_]{2}/g, m => '  ');
+    const M = ms.map(m => ({ ...m, e: S.ents.get(R(m.id)) })).filter(m => m.e).sort((x, y) => x.start - y.start);
+    for (let i = 0; i < M.length; i++) {
+      const a = M[i], ta0 = typeOf(a.e), ta = /^(Concept|Thing)$/.test(ta0) && (looksLikePersonName(a.e.name) || (/^\p{Lu}[\p{Ll}'’-]+(?: \p{Lu}[\p{Ll}'’-]+){1,2}$/u.test(a.e.name) && !RX.org.test(a.e.name))) ? 'Person' : ta0; if (!AGENT.test(ta)) continue;
+      const weak = e => !Object.values(e.typeSrc || {}).some(v => v.tier === 'explicit') && !(e.extractors || new Set()).has('table') && !(e.extractors || new Set()).has('kv_record');
+      for (let j = i + 1; j < M.length; j++) {
+        const p = M[j]; if (p.e === a.e) continue;
+        if (M.slice(i + 1, j).some(x => /^(Person|Organization)$/.test(typeOf(x.e)) && x.e !== a.e)) break;
+        const between = s.slice(a.end, p.start).replace(/\s+/g, ' ');
+        if (/[;:]|\b(who|which|that|whose|but|while|whereas|although)\b/i.test(between) && !/^\s*,?\s*(?:who|which)\s+(?:is|was)\s/i.test(between)) break;
+        const tp = typeOf(p.e), oneWord = /^\p{Lu}[\p{Ll}'’-]+(?: \p{Lu}[\p{Ll}'’-]+)?$/u.test(p.e.name) && !RX.org.test(p.e.name) && !looksLikePersonName(p.e.name);
+        const proper = (/^(Concept|Thing)$/.test(tp) || (/^(Organization|Department)$/.test(tp) && weak(p.e))) && oneWord && !DEPT_WORDS.test(p.e.name) && weak(p.e);
+        if (j === i + 1 && ta === 'Person' && leadRx.test(between) && tp !== 'Location' && (tp !== 'Person' || (weak(p.e) && !looksLikePersonName(p.e.name)))) {
+          const lt = s.slice(p.end).match(leadTail);
+          if (lt) {
+            if (tp === 'Person') { delete p.e.types.Person; delete p.e.typeSrc.Person; }
+            const via = (p.e.name + lt[1]).replace(/\s+/g, ' ').trim();
+            for (const [k, r] of [...S.rels]) if (R(r.from) === a.e.id && R(r.to) === p.e.id && /^(MANAGES|SUPPORTS|WORKS_WITH|WORKS_FOR)$/.test(r.type)) { S.rels.delete(k); nLead++; }
+            if (!(tp === 'Organization' && !weak(p.e))) { addRel(a.e, p.e, 'LEADS', d.name, s0, { via }, P.rule); nLead++; }
+            for (const [k, r] of [...S.rels]) if (R(r.from) === p.e.id && (r.evidence || []).some(x => x.text === s0) && /^(REPORTS_TO|WORKS_FOR|MANAGES|MEMBER_OF)$/.test(r.type)) { const to = S.ents.get(R(r.to)); S.rels.delete(k); if (to && to !== a.e) addRel(a.e, to, r.type, d.name, s0, r.props, P.rule); nDrop++; }
+          }
+        }
+        const modM = /\b(?:the|a|an|its|their|his|her|our|my|your)\s+$/i.test(s.slice(0, p.start)) && s.slice(p.end).match(post);
+        if (modM && (!/^(Person|Organization)$/.test(tp) || weak(p.e))) for (const [k, r] of [...S.rels]) if (R(r.from) === a.e.id && R(r.to) === p.e.id && !/^(LOCATED_IN|OPERATES_IN|MENTIONS|RELATED_TO|LEADS)$/.test(r.type) && !(r.extractors || new Set()).has('table') && (r.evidence || []).some(x => x.text === s0)) { S.rels.delete(k); nDrop++; }
+        if (tp === 'Location' || proper) {
+          let m = between.match(tail), unit = m && m[2], verb = m && m[1];
+          if (!m) { const m2 = between.match(pre), m3 = m2 && s.slice(p.end).match(post); if (m2 && m3 && (tp === 'Location' || PLACE_UNIT.test(m3[1]))) { verb = m2[1]; unit = (m2[2] + p.e.name + m3[1]).trim(); } }
+          if (!verb) continue;
+          const org = ta === 'Organization', personVerb = new RegExp('^' + PVERB + '$', 'i').test(verb);
+          if (!org && !personVerb) continue;
+          if (proper) { if (tp !== 'Concept' && tp !== 'Thing') { delete p.e.types[tp]; delete p.e.typeSrc[tp]; } vote(p.e, 'Location', 2, P.typed); for (const [k, r] of [...S.rels]) if (R(r.from) === a.e.id && R(r.to) === p.e.id && /^(MANAGES|WORKS_FOR|MEMBER_OF|SUPPORTS|USES)$/.test(r.type) && !(r.extractors || new Set()).has('table')) { S.rels.delete(k); nDrop++; } }
+          const type = org && !personVerb ? 'OPERATES_IN' : org && /^(runs|ran|operates|operated)$/i.test(verb) ? 'OPERATES_IN' : 'LOCATED_IN';
+          const has = [...S.rels.values()].some(r => R(r.from) === a.e.id && R(r.to) === p.e.id && /^(LOCATED_IN|OPERATES_IN)$/.test(r.type));
+          if (!has) { addRel(a.e, p.e, type, d.name, s0, { via: unit.replace(/\s+/g, ' ').trim() }, P.typed); nLoc++; }
+          break;
+        }
+      }
+    }
+  }
+  if (nLoc) log(`  ${nLoc} place link(s) read through a team / office / site ("X leads the … team in P")`);
+  if (nLead) log(`  ${nLead} "leads the X team" link(s) recorded as LEADS with the team named`);
+  if (nDrop) log(`  ${nDrop} link(s) dropped: a name used to describe a team / office / plant ("the Paris team") is not what the verb acts on`);
+}
+const ACT_NOUN = '(?:audit|audits|review|reviews|inspection|inspections|investigation|investigations|inquiry|enquiry|probe|test|tests|testing|trial|trials|clearance|approval|sign-off|certification|accreditation|assessment|assessments|evaluation|analysis|study|survey|launch|rollout|roll-out|migration|deployment|upgrade|integration|negotiation|negotiations|recall|hearing|workshop|training|exercise|drill|campaign|pilot|evacuation|shutdown|restart|handover|commissioning|decommissioning|retrofit|overhaul|repair|repairs|maintenance|consultation|interview|interviews|appraisal|walkthrough|demonstration|demo|briefing|tender|bid)';
+const ACT_VERBS = [
+  [/^(?:oversaw|oversees|oversee|overseeing|supervised|supervises|monitored|monitors|chaired|chairs|presided over)$/i, 'OVERSAW'],
+  [/^(?:led|leads|headed|heads|ran|runs|conducted|conducts|performed|performs|carried out|carries out|completed|completes|undertook|undertakes|coordinated|coordinates|organized|organised|organizes|organises|managed|manages|did|does|executed|executes|ran point on|delivered|delivers)$/i, 'CONDUCTED'],
+  [/^(?:signed off on|signs off on|signed off|approved|approves|granted|grants|issued|issues|authorized|authorised|authorizes|authorises|certified|certifies|cleared|clears|ratified|ratifies|endorsed|endorses)$/i, 'APPROVED'],
+  [/^(?:requested|requests|ordered|orders|commissioned|commissions|initiated|initiates|launched|launches|started|starts|called for|calls for|triggered|triggers|opened|opens)$/i, 'INITIATED'],
+  [/^(?:attended|attends|joined|joins|took part in|takes part in|participated in|participates in|failed|fails|passed|passes|underwent|undergoes|completed)$/i, 'PARTICIPATED_IN']
+];
+function extractActivities() {
+  const SM = S._sentMentions; if (!SM || !SM.length) return;
+  const VERB_ALT = '(?:oversaw|oversees|oversee|supervised|supervises|monitored|monitors|chaired|chairs|presided over|led|leads|headed|heads|ran point on|ran|runs|conducted|conducts|performed|performs|carried out|carries out|completed|completes|undertook|undertakes|coordinated|coordinates|organi[sz]ed|organi[sz]es|managed|manages|executed|executes|delivered|delivers|signed off on|signs off on|signed off|approved|approves|granted|grants|issued|issues|authori[sz]ed|authori[sz]es|certified|certifies|cleared|clears|ratified|ratifies|endorsed|endorses|requested|requests|ordered|orders|commissioned|commissions|initiated|initiates|launched|launches|started|starts|called for|calls for|triggered|triggers|opened|opens|attended|attends|took part in|takes part in|participated in|participates in|failed|fails|passed|passes|underwent|undergoes)';
+  const DET = '(?:the|a|an|its|their|his|her|our|this|that|these|those|a new|the new|the final|the first|the second)';
+  const MOD = '(?:[\\p{Ll}][\\p{Ll}-]*\\s+){0,3}';
+  const active = new RegExp(`^(?:\\s*,[^,.;]{1,120},)?\\s*(?:[a-z]+ly\\s+)?(?:(?:has|had|have|will|would|then|also|later|personally|jointly)\\s+)*(?:been\\s+)?(${VERB_ALT})\\s+${DET}\\s+(${MOD}${ACT_NOUN})\\b`, 'iu');
+  const passive = new RegExp(`(?:^|[\\s(])((?:\\p{L}[\\p{Ll}-]*\\s+){0,3}${ACT_NOUN})\\s+(?:was\\s+|were\\s+)?(?:(?:conducted|carried out|led|performed|run|overseen|approved|signed off|initiated|ordered|requested)\\s+)?by\\s+(?:the\\s+)?(?:(?:Dr|Mr|Ms|Mrs|Mx|Prof)\\.?\\s+)?$`, 'iu');
+  const AG = e => { const t = typeOf(e); return /^(Person|Organization|Department)$/.test(t) || (/^(Concept|Thing)$/.test(t) && looksLikePersonName(e.name)); };
+  const DATE_RX = /\b((?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},\s+\d{4}|\d{1,2}\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{4}|\d{4}-\d{2}-\d{2})\b/;
+  const relOf = v => (ACT_VERBS.find(([rx]) => rx.test(v.replace(/\s+/g, ' '))) || [])[1] || 'CONDUCTED';
+  const tidy = x => x.toLowerCase().replace(/\s+/g, ' ').trim().replace(/^(?:the|a|an|this|that|its|their|his|her|our)\s+/, '');
+  let nAct = 0, nLink = 0;
+  const makeAct = (d, phrase, s0) => {
+    const name = tidy(phrase);
+    if (name.split(' ').length < 2 && !/^(audit|inspection|investigation|inquiry|enquiry|review|clearance|certification|evacuation|recall)s?$/.test(name)) return null;
+    const ex = [...S.ents.values()].find(e => !e.merged && typeOf(e) === 'Activity' && e.name.toLowerCase() === name && e.docs.has(d.name));
+    const act = ex || getEnt(name, 'Activity', d.name, 3, P.typed); if (!act) return null; act.generated = true;
+    if (!ex) nAct++;
+    addEvidence(act.evidence, d.name, s0);
+    return act;
+  };
+  const qualify = (act, d, s, s0, from, M) => {
+    const q = s.slice(from).match(/^\s+(for|of|on|into|at|in|regarding|covering|concerning)\s+(?:the\s+)?([^,.;]{1,70}?)(?=[,.;]|\s+(?:and|which|that|after|before|during|three|two|on\s+\p{Lu})\b|$)/u);
+    if (q && !DATE_RX.test(q[2]) && !/^\s*(?:\d|(?:the\s+)?(?:morning|evening|week|weekend|day|month|year|quarter|summer|winter|spring|autumn|fall)\b)/i.test(q[2])) {
+      const about = q[2].replace(/[*_]/g, '').replace(/^(?:its|their|his|her|our|my|your)\s+/i, '').replace(/\s+(?:in|on|during|from|since|by)\s+(?:early\s+|late\s+|mid-?)?(?:(?:January|February|March|April|May|June|July|August|September|October|November|December)\b.*|\d{4}\b.*|Q[1-4]\b.*)$/, '').trim();
+      if (!act.props.about && about) act.props.about = about;
+      const qs = from + q[0].indexOf(q[2]), qe = qs + q[2].length, placePrep = /^(at|in)$/i.test(q[1]);
+      for (const m of M) if (m.start >= qs && m.end <= qe && m.e !== act) {
+        const tm = typeOf(m.e), unitAfter = /^\s+(?:[\p{Ll}-]+\s+){0,2}?(?:office|branch|plant|factory|site|campus|yard|shipyard|port|base|depot|mine|facility|centre|center|warehouse|terminal|airport|station|hospital|clinic|school|lab|laboratory|field|range)\b/u.test(s.slice(m.end, qe + 30));
+        if (tm === 'Location' || (placePrep && /^(Concept|Thing)$/.test(tm) && unitAfter && /^\p{Lu}[\p{Ll}'’-]+$/u.test(m.e.name))) { if (tm !== 'Location') vote(m.e, 'Location', 1.5, P.typed); addRel(act, m.e, 'OCCURRED_IN', d.name, s0, null, P.typed); }
+        else addRel(act, m.e, 'CONCERNS', d.name, s0, null, P.typed);
+        nLink++;
+      }
+    }
+    const rv = s.slice(from).match(/\b(revealed|found|identified|uncovered|showed|traced|confirmed|detected)\b/i);
+    if (rv) { const at = from + rv.index; const t = M.find(m => m.start > at && !AG(m.e) && typeOf(m.e) !== 'Location' && m.e !== act); if (t) { addRel(act, t.e, 'CONCERNS', d.name, s0, null, P.typed); nLink++; } }
+    const dt = s0.match(DATE_RX); if (dt && !act.props.date) act.props.date = dt[1];
+  };
+  for (const { d, s: s0, ms } of SM) {
+    const s = s0.replace(/[*_]{2}/g, '  ');
+    const M = ms.map(m => ({ ...m, e: S.ents.get(R(m.id)) })).filter(m => m.e).sort((x, y) => x.start - y.start);
+    for (let i = 0; i < M.length; i++) {
+      const a = M[i]; if (!AG(a.e)) continue;
+      const nextAgent = M.slice(i + 1).find(x => AG(x.e) && x.e !== a.e && x.start - a.end > 2);
+      const after = s.slice(a.end, nextAgent && !s.slice(a.end, nextAgent.start).includes(',') ? nextAgent.start : s.length);
+      const m = after.match(active);
+      if (m) {
+        const act = makeAct(d, m[2], s0); if (!act) continue;
+        addRel(a.e, act, relOf(m[1]), d.name, s0, null, P.typed); nLink++;
+        qualify(act, d, s, s0, a.end + m.index + m[0].length, M);
+      }
+    }
+    const firstAgent = M.find(x => AG(x.e));
+    if (firstAgent) {
+      const pm = s.slice(0, firstAgent.start).match(passive);
+      if (pm) {
+        const act = makeAct(d, pm[1], s0);
+        if (act) {
+          let k = M.indexOf(firstAgent), last = firstAgent;
+          const agents = [firstAgent];
+          while (++k < M.length && /^\s*(?:,|,?\s*and|&)\s*(?:Dr\.?\s+|Mr\.?\s+|Ms\.?\s+|Mrs\.?\s+|Prof\.?\s+)?$/i.test(s.slice(last.end, M[k].start).replace(/[*_]/g, '')) && AG(M[k].e)) { agents.push(M[k]); last = M[k]; }
+          for (const g of agents) { addRel(g.e, act, 'CONDUCTED', d.name, s0, null, P.typed); nLink++; }
+          qualify(act, d, s, s0, last.end, M);
+        }
+      }
+    }
+  }
+  if (nAct) log(`  ${nAct} activit${nAct === 1 ? 'y' : 'ies'} (audits, reviews, clearances, tests…) with ${nLink} link(s) to who did them, what they concern, where and when`);
+}
+function linkLanguages() {
+  let n = 0; const sentOf = r => (r.evidence || []).map(x => String(x.text || ''));
+  for (const [k, r] of [...S.rels]) {
+    if (!/^(USES|DEPENDS_ON|RELATED_TO)$/.test(r.type)) continue;
+    let a = S.ents.get(R(r.from)), z = S.ents.get(R(r.to)); if (!a || !z) continue;
+    if (typeOf(a) === 'ProgrammingLanguage' && typeOf(z) !== 'ProgrammingLanguage') [a, z] = [z, a];
+    if (typeOf(z) !== 'ProgrammingLanguage') continue;
+    let target = /^(Product|Software|Component|SoftwareLibrary)$/.test(typeOf(a)) ? a : null;
+    if (!target) { const ev = new Set(sentOf(r)); const dev = [...S.rels.values()].find(x => x.type === 'DEVELOPED' && R(x.from) === a.id && sentOf(x).some(t => ev.has(t))); if (dev) target = S.ents.get(R(dev.to)); }
+    if (!target || target === z) { if (r.type === 'RELATED_TO') continue; S.rels.delete(k); addRel(a, z, 'USES_LANGUAGE', [...(r.docs || a.docs)][0], sentOf(r)[0] || '', null, P.typed); n++; continue; }
+    S.rels.delete(k); addRel(target, z, 'WRITTEN_IN', [...(r.docs || target.docs)][0], sentOf(r)[0] || '', null, P.typed); n++;
+  }
+  if (n) log(`  ${n} link(s) to a programming language turned into WRITTEN_IN / USES_LANGUAGE`);
+}
+function linkSectionEvents(docs) {
+  for (const d of docs) for (const m of String(d.text || '').replace(/\*\*|__/g, '').matchAll(/^#{1,6}\s+.*?\b((?:Incident|Anomaly|Fault|Issue|Ticket|Bug|Outage|Failure|Defect|Accident|Breach|Alarm|Alert|Problem|Case|Event|Deviation|Nonconformance|Near[- ]miss)\s*#\s?\d+)\b.*$/gim)) {
+    const num = m[1].match(/\d+/)[0];
+    if (![...S.ents.values()].some(e => !e.merged && typeOf(e) === 'Event' && [e.name, ...e.aliases].some(x => new RegExp('#\\s?' + num + '\\b').test(x)))) { const e = getEnt(m[1].replace(/\s*#\s?/, ' #'), 'Event', d.name, 2, P.typed); if (e) addEvidence(e.evidence, d.name, m[0].replace(/^#+\s*/, '')); }
+  }
+  const events = [...S.ents.values()].filter(e => !e.merged && !e.isDoc && typeOf(e) === 'Event'); if (!events.length) return;
+  const cand = [...S.ents.values()].filter(e => !e.merged && !e.isDoc && e.name.length >= 2 && typeOf(e) !== 'Event').sort((a, b) => b.name.length - a.name.length).slice(0, 3000);
+  const esc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); let n = 0;
+  const numOf = s => (String(s).match(/\p{L}\s*#\s?(\d+)\b/u) || [])[1];
+  for (const d of docs) {
+    const text = String(d.text || '').replace(/\*\*|__/g, ''); if (!text || text.length > 300000) continue;
+    const parts = text.split(/^(#{1,6}\s+.+)$/m);
+    for (let i = 1; i < parts.length; i += 2) {
+      const head = parts[i], body = parts[i + 1] || '', hn = numOf(head);
+      const ev = events.find(e => (hn && [e.name, ...e.aliases].some(x => numOf(x) === hn)) || head.toLowerCase().includes(e.name.toLowerCase())); if (!ev) continue;
+      const hm = head.match(/\b([A-Z][a-z]+)\s*#\s?\d+/); if (hm && ![ev.name, ...ev.aliases].some(x => x.startsWith(hm[1]))) addAlias(ev, hm[0], d.name, 'same number in a heading');
+      const first = (body.trim().split(/(?<=[.!?])\s+(?=[\p{Lu}*])/u)[0] || '').replace(/\s+/g, ' ');
+      if (!first) continue;
+      const found = []; let rest = first;
+      for (const e of cand) { const rx = new RegExp('(?<![\\p{L}\\p{N}])' + esc(e.name) + '(?![\\p{L}\\p{N}])', 'u'); const m = rest.match(rx); if (m) { found.push({ e, at: first.indexOf(e.name) }); rest = rest.replace(rx, ' '.repeat(e.name.length)); } }
+      found.sort((a, b) => a.at - b.at);
+      const place = found.find(f => typeOf(f.e) === 'Location' && /\b(in|at|near)\s+(?:the\s+)?$/.test(first.slice(0, f.at)));
+      const actor = found.find(f => !/^(Location|Date|Time)$/.test(typeOf(f.e)) && /^[^.;]*?\b(experienced|suffered|had|reported|caused|triggered|failed|crashed|overheated)\b/.test(first.slice(f.at + f.e.name.length).replace(/\([^()]*\)/g, '').slice(0, 30)));
+      if (actor) { addRel(ev, actor.e, 'INVOLVES', d.name, first, null, P.typed); n++; }
+      if (place) { addRel(ev, place.e, 'OCCURRED_IN', d.name, first, null, P.typed); n++; }
+      const dt = first.match(/\b(?:on\s+)?((?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},\s+\d{4}|\d{4}-\d{2}-\d{2})/);
+      if (dt && (actor || place) && !ev.props.date) ev.props.date = dt[1];
+      const flat = body.replace(/\s+/g, ' ');
+      for (const act of [...S.ents.values()].filter(e => !e.merged && typeOf(e) === 'Activity' && e.docs.has(d.name)))
+        if ((act.evidence || []).some(x => x.doc === d.name && flat.includes(String(x.text || '').replace(/[*_]{2}/g, '').replace(/\s+/g, ' ').trim().slice(0, 80)))) { addRel(act, ev, 'PART_OF', d.name, `${act.name} is described under "${head.replace(/^#+\s*/, '')}"`, null, P.typed); n++; }
+    }
+  }
+  if (n) log(`  ${n} link(s) from an incident heading to what its section says happened`);
+}
+const EV_HEAD = '(?:fault|outage|overload|failure|short[- ]circuit|trip|fire|leak|spill|breach|collision|derailment|explosion|blackout|brown-?out|surge|disturbance|malfunction|crash|attack|cyber-?attack|intrusion|flood|storm|earthquake|contamination|shutdown|stoppage|power loss|loss of power|accident|anomaly|defect|failover|cave-in|landslide|wildfire|heatwave|cold snap|ransomware attack|data breach|spoofing attack|burst|rupture|collapse|breakdown|blockage|outbreak|overflow|overheating|shortage|power cut|cyber incident|stall|evacuation|lockdown)';
+const GROUP_HEAD = '(?:sub-?network|network|island|microgrid|cluster|group|zone|segment|section|pool|consortium|coalition|alliance|team|task ?force|committee|panel|working group|joint venture|bundle|ring|loop|cohort|syndicate|partnership)';
+function declaredClassFor(words, fallback) {
+  const D = S.declared; if (!D) return fallback;
+  const names = Object.keys(D.classes), ws = String(words).toLowerCase().split(/[\s-]+/).map(w => singular(w) || w);
+  const hit = names.filter(n => camelParts(n).some(p => ws.includes(p.toLowerCase())));
+  if (hit.length) return hit.sort((a, b) => camelParts(a).length - camelParts(b).length)[0];
+  return fallback;
+}
+function extractSituations(docs = []) {
+  const SM0 = S._sentMentions; if (!SM0 || !SM0.length) return;
+  const seen = new Set(SM0.map(x => x.d.name + '\u0001' + x.s)), SM = [...SM0];
+  const norm1 = x => x.replace(/[*_]{2}/g, '').replace(/\s+/g, ' ').trim();
+  const seenN = new Set(SM0.map(x => x.d.name + '\u0001' + norm1(x.s)));
+  for (const d of docs) { const tx = String(d._clean || d.text || ''); if (!tx || tx.length > 300000) continue; for (const s of tx.split(/\n\s*\n|^#{1,6}\s.*$|^\s*\|.*$/m).filter(p => p && p.trim() && !/^\s*#/.test(p)).flatMap(p => p.replace(/\s+/g, ' ').trim().split(/(?<=[.!?])\s+(?=["“(\[]?[\p{Lu}0-9])/u))) if (!seenN.has(d.name + '\u0001' + norm1(s)) && ![...seenN].some(k => k.startsWith(d.name + '\u0001') && k.includes(norm1(s).slice(0, 80))) &&s.length < 600 && /\b(must|should|shall|only|before|never|until|unless)\b/i.test(s) && !seen.has(d.name + '\u0001' + s)) SM.push({ d, s, ms: [] }); }
+  const D = S.declared, classNames = D ? Object.keys(D.classes) : [];
+  const evClass = h => { const c = declaredClassFor(h, null); if (c) return c; const evs = classNames.filter(n => /(Event|Incident)$/.test(n)); return evs.length === 1 ? evs[0] : 'Event'; };
+  const relFrom = (cls, dflt) => (D?.relations || []).find(r => r.domain && isA(cls, r.domain) && !r.range)?.name || (D?.relations || []).find(r => r.domain && isA(cls, r.domain))?.name || dflt;
+  const policyClass = () => classNames.find(n => /Policy$/.test(n)) || classNames.find(n => /(Rule|Constraint|Procedure|Protocol)$/.test(n)) || 'Rule';
+  const evBefore = new RegExp(`\\b(an?|any)\\s+((?:[\\p{Ll}-]+\\s+){0,2}?${EV_HEAD})\\s+(?:(?:occurs?|occurred|happens?|happened|develops?|developed|is detected|was detected|is reported|was reported|broke out|breaks out|took place|takes place|is found|was found)\\s+)?(?:(on|at|in|across|along|within|inside|affecting|hit|hits|struck|strikes|affected|affects|disrupted|disrupts|knocked out|knocks out|damaged|damages|took down|takes down)\\s+)(?:the\\s+|an?\\s+)?$`, 'iu');
+  const grpBefore = new RegExp(`\\b(?:an?|the)\\s+((?:[\\p{Ll}-]+\\s+){0,2}?${GROUP_HEAD})\\s+(?:containing|comprising|including|consisting of|made up of|formed by|formed of|that contains|which contains|that includes|which includes|of)\\s+(?:the\\s+)?$`, 'iu');
+  const listSep = /^\s*(?:,|,?\s*and|&|\/)\s*(?:the\s+)?$/i;
+  const condHead = c => { let w = String(c).replace(/\s+(?:is|are|has been|have been|was|were)\s+\S+$/i, '').replace(/^(?:the|a|an|all)\s+/i, '').trim().split(/\s+/); if (w.length > 3) w = w.filter(x => !/^(and|or|of|the|a|an)$/i.test(x) && !/-/.test(x)).slice(-2); return w.join(' '); };
+  const esc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  let nEv = 0, nGrp = 0, nRule = 0, nLink = 0;
+  const findByName = (d, tok) => { const id = S.alias.get(keyFor(tok, d.name)); const e = id && S.ents.get(R(id)); return e && !e.merged && !e.isDoc ? e : null; };
+  for (const { d, s: s0, ms } of SM) {
+    const s = s0.replace(/[*_]{2}/g, '  ');
+    const M = ms.map(m => ({ ...m, e: S.ents.get(R(m.id)) })).filter(m => m.e && !m.e.isDoc).sort((x, y) => x.start - y.start);
+    const scenario = /^\s*(?:when|whenever|if|should|suppose|in case|in the event)\b/i.test(s);
+    const dt = (s.match(/\b((?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},\s+\d{4}|\d{1,2}\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{4}|\d{4}-\d{2}-\d{2})\b/) || [])[1];
+    for (let i = 0; i < M.length; i++) {
+      const m = M[i], pre = s.slice(Math.max(0, m.start - 90), m.start), em = pre.match(evBefore);
+      if (em) {
+        const head = em[2].toLowerCase().replace(/\s+/g, ' '), cls = evClass(head);
+        const name = `${head} ${/^(on|at|in|across|along|within|inside)$/i.test(em[3]) ? em[3].toLowerCase() : 'at'} ${s.slice(m.start, m.end).trim() || m.e.name}`;
+        const ev = getEnt(name, cls, d.name, 3, P.typed); if (!ev) continue;
+        ev.generated = true; if (ev.mentions === 1) nEv++;
+        addEvidence(ev.evidence, d.name, s0); ev.props.kind ||= head; if (scenario) ev.props.status = 'scenario'; if (dt && !ev.props.date) ev.props.date = dt;
+        const lp = q => scenario ? { ...q, modality: 'scenario' } : q;
+        const t0 = typeOf(m.e), placeLike = /^(Concept|Thing)$/.test(t0) && /^(at|in)$/i.test(em[3]) && /^\p{Lu}[\p{Ll}'’-]+$/u.test(m.e.name) && /^\s+(?:[\p{Ll}-]+\s+){0,2}?(?:office|branch|plant|factory|site|campus|yard|shipyard|port|base|depot|mine|facility|centre|center|warehouse|terminal|airport|station|hospital|clinic|school|lab|laboratory|field|range|substation|refinery|mill|smelter|works)\b/u.test(s.slice(m.end, m.end + 50));
+        if (placeLike) vote(m.e, 'Location', 1.5, P.typed);
+        const t = placeLike ? 'Location' : t0, rel = t === 'Location' ? 'OCCURRED_IN' : relFrom(cls, 'AFFECTS');
+        addRel(ev, m.e, rel, d.name, s0, lp({ qualifier: 'where it occurs' }), P.typed); nLink++;
+        const tail = s.slice(m.end).match(/^\s*(?:\([^()]*\)\s*)?(upstream|downstream|ahead|behind|north|south|east|west|near|next to|beside)\s+of\s+(?:the\s+)?/i);
+        if (tail) { const n2 = M.find(x => x.start >= m.end + tail.index + tail[0].length - 1 && x.start <= m.end + tail[0].length + 2); if (n2) { ev.props.position = `${tail[1].toLowerCase()} of ${s.slice(n2.start, n2.end).trim() || n2.e.name}`; if (/^upstream$/i.test(tail[1])) { addRel(ev, n2.e, rel === 'OCCURRED_IN' ? 'AFFECTS' : rel, d.name, s0, lp({ qualifier: 'downstream of the event' }), P.typed); nLink++; } } }
+      }
+    }
+    for (let i = 0; i < M.length; i++) {
+      const gm = s.slice(Math.max(0, M[i].start - 90), M[i].start).match(grpBefore); if (!gm) continue;
+      const mem = [M[i]]; let k = i;
+      while (++k < M.length && listSep.test(s.slice(mem[mem.length - 1].end, M[k].start))) mem.push(M[k]);
+      if (mem.length < 2) continue;
+      const head = gm[1].toLowerCase().replace(/\s+/g, ' ');
+      const cls = declaredClassFor(head, 'Group');
+      const nm = mem.map(x => x.e.name), list = nm.length > 2 ? nm.slice(0, -1).join(', ') + ' and ' + nm[nm.length - 1] : nm.join(' and ');
+      const g = getEnt(`${head} of ${list}`, cls, d.name, 3, P.typed); if (!g) continue;
+      g.generated = true; g.props.members_as_written = s.slice(mem[0].start, mem[mem.length - 1].end).replace(/\s+/g, ' ').trim(); nGrp++; addEvidence(g.evidence, d.name, s0); g.props.kind ||= head;
+      for (const x of mem) { addRel(x.e, g, /team|committee|panel|task ?force|working group|cohort|consortium|coalition|alliance|syndicate|partnership/.test(head) ? 'MEMBER_OF' : 'PART_OF', d.name, s0, null, P.typed); nLink++; }
+      i = k - 1;
+    }
+    if (!/\b(must|should|shall|only|always|never|first|allow\w*|requir\w*|permit\w*|need(?:s|ed)? to|ha(?:s|ve) to|may not|cannot|can not|do not|does not)\b/i.test(s)) continue;
+    const pats = [
+      [/\b(?:to|must|should|shall|will|first|always|then)\s+([a-z]+)\s+(.+?)\s+before\s+([a-z]+ing)\s+(.+?)(?=[,.;]|\s+(?:so|in order|when|if|unless|because)\b|$)/, x => ({ text: `${x[1]} ${x[2]} before ${x[3]} ${x[4]}`, short: `${x[1]} ${x[2]} before ${x[4]}`, parts: [x[2], x[4]], kind: 'sequence', first: `${x[1]} ${x[2]}`, then: `${x[3]} ${x[4]}` })],
+      [/(?:^|[,;]\s*|\b(?:and|then)\s+)([A-Za-z]+ing)\s+(.+?)\s+only\s+(after|once|when|if|until)\s+(.+?)(?=\s+(?:prevents?|avoids?|ensures?|keeps?|protects?|guarantees?|reduces?|limits?|stops?|is|are|will|can|must|should)\b|[,.;]|$)(?:\s+((?:prevents?|avoids?|ensures?|keeps?|protects?|guarantees?|reduces?|limits?|stops?)\s+[^,.;]+))?/, x => ({ text: `${x[1].toLowerCase()} ${x[2]} only ${x[3]} ${x[4]}`, short: `${x[1].toLowerCase()} ${x[2]} ${x[3]} ${condHead(x[4])}`, parts: [x[2], x[4]], kind: 'precondition', condition: `${x[3]} ${x[4]}`, purpose: x[5] })],
+      [/\b(?:must|should|shall|may)\s+(?:not|never)\s+(?:be\s+)?([a-z]+)\s+(.+?)\s+(?:until|unless|before|without)\s+(.+?)(?=[,.;]|$)/, x => ({ text: `do not ${x[1]} ${x[2]} until ${x[3]}`, short: `do not ${x[1]} ${x[2]} until ${condHead(x[3])}`, parts: [x[2], x[3]], kind: 'precondition', condition: x[3] })],
+      [/\b(?:never|do not|don't)\s+([a-z]+)\s+(.+?)\s+(?:until|unless|without)\s+(.+?)(?=[,.;]|$)/i, x => ({ text: `do not ${x[1]} ${x[2]} until ${x[3]}`, short: `do not ${x[1]} ${x[2]} until ${condHead(x[3])}`, parts: [x[2], x[3]], kind: 'precondition', condition: x[3] })]
+    ];
+    const plain = s.replace(/\s*\([^()]*\)/g, '');
+    for (const [rx, mk] of pats) {
+      const x = plain.match(rx); if (!x) continue;
+      const info = mk(x), targets = [];
+      info.parts.forEach((part, pi) => {
+        for (const tok of part.match(/[\p{L}\p{N}][\p{L}\p{N}.&'’-]*(?:\s+[\p{Lu}\p{N}][\p{L}\p{N}.&'’-]*)*/gu) || []) {
+          const e = findByName(d, tok) || (ID_TOKEN.test(tok) ? findByName(d, tok.match(ID_TOKEN)[1]) : null);
+          if (e) { targets.push({ e, step: pi + 1 }); continue; }
+          const cn = classNames.find(n => n === tok || n === singularCamel(tok));
+          if (cn) for (const inst of [...S.ents.values()].filter(z => !z.merged && !z.isDoc && isA(typeOf(z), cn)).slice(0, 25)) targets.push({ e: inst, step: pi + 1, cls: cn });
+        }
+        for (const mm of M) if (part.includes(mm.e.name) && !targets.some(t => t.e === mm.e)) targets.push({ e: mm.e, step: pi + 1 });
+      });
+      if (!targets.length) continue;
+      const name = (info.short || info.text).replace(/\s+/g, ' ').trim().replace(/^./, c => c.toLowerCase()).slice(0, 80);
+      const rule = getEnt(name, policyClass(), d.name, 3, P.typed); if (!rule) continue;
+      rule.generated = true; nRule++; addEvidence(rule.evidence, d.name, s0); rule.props.kind = info.kind; rule.props.statement = info.text.replace(/\s+/g, ' ').trim();
+      for (const k of ['first', 'then', 'condition', 'purpose']) if (info[k]) rule.props[k] = info[k].trim();
+      const cls = [...new Set(targets.filter(t => t.cls).map(t => t.cls))]; if (cls.length) rule.props.applies_to_classes = cls;
+      for (const t of targets) { addRel(rule, t.e, 'APPLIES_TO', d.name, s0, info.kind === 'sequence' ? { step: t.step } : null, P.typed); nLink++; }
+    }
+  }
+  if (nEv || nGrp || nRule) log(`  ${nEv} unnamed event(s), ${nGrp} group(s) and ${nRule} rule(s) read from sentences, with ${nLink} link(s)`);
+}
+function extractEquations(docs) {
+  let n = 0, nl = 0; const D = S.declared;
+  const cls = (D && Object.keys(D.classes).find(c => /(Equation|Formula|Constraint)$/.test(c))) || 'Equation';
+  for (const d of docs) {
+    const tx = String(d.text || ''); if (!tx || tx.length > 300000) continue;
+    const list = [...(d.equations || [])];
+    if (!d.equations) {
+      const lines = tx.split('\n'); let fence = false;
+      lines.forEach((l, i) => {
+        if (/^\s*(```|~~~)/.test(l)) { fence = !fence; return; } if (fence) return;
+        const t = l.trim(), m = t.match(/^\$\$?\s*(.+?)\s*\$\$?$/), expr = m ? m[1] : t;
+        if (/[;{}]\s*$|\b(const|let|var|def|return|int|float)\b/.test(t)) return;
+        if (!/[=≤≥≈]/.test(expr) || expr.length > 200 || /\||^#|^[-*]\s|^[\w ]{1,30}:\s|https?:/.test(t)) return;
+        const words = (expr.match(/\b[a-z]{4,}\b/g) || []).length, sym = (expr.match(/[A-Za-z]\w*_\w+|\b[A-Za-z]\b|[∑∫√^×·÷±]|\(t\)/g) || []).length;
+        if (!m && (words > 2 || sym < 2)) return;
+        const intro = lines.slice(0, i).reverse().find(x => x.trim()) || '';
+        list.push({ expr, intro: intro.trim() });
+      });
+    }
+    const flat = tx.replace(/\s+/g, ' ');
+    for (const q of list) {
+      const key = q.intro.replace(/\s+/g, ' ').slice(-50), at = key ? flat.indexOf(key) : -1;
+      const introSent = at >= 0 ? flat.slice(Math.max(0, flat.lastIndexOf('. ', at) + 2), at + key.length) : q.intro;
+      const after = (at >= 0 ? flat.slice(at + key.length, at + key.length + 900) : '').replace(/^\s*\$\$[^$]*\$\$/, '').replace(new RegExp('^\\s*\\$?\\$?\\s*' + q.expr.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*\\$?\\$?'), '');
+      const nm = (introSent.match(/(?:^|,\s*|\b(?:the|a|an)\s+)([a-z][\w-]*(?:\s+[a-z][\w-]*){0,3}?)\s+(?:can be|could be|may be|is|are|is then)\s+(?:expressed|written|given|defined|computed|calculated|modell?ed|formulated|stated|approximated)\s+(?:as|by)\s*:?\s*$/i) || [])[1];
+      const eq = getEnt(nm ? nm.toLowerCase() + ' equation' : 'equation ' + q.expr.slice(0, 40).trim(), cls, d.name, 3, P.typed); if (!eq) continue;
+      eq.generated = true; n++; eq.props.expression = q.expr; addEvidence(eq.evidence, d.name, trunc(introSent + ' ' + q.expr, 300));
+      const where = after.match(/^\s*where\s+(.{5,500}?)(?:\.\s|$)/i);
+      if (where) {
+        const vars = [];
+        for (const m of where[1].matchAll(/([a-z][a-z -]{2,40}?)\s+([A-Za-z]{1,6}_[A-Za-z0-9,{}]+)(?=[,;\s]|$)/g)) vars.push(`${m[2].replace(/,+$/, '')}: ${m[1].replace(/^(?:,?\s*and|the)\s+/i, '').trim()}`);
+        for (const m of where[1].matchAll(/\b([A-Za-z](?:_\w+)?)\s+(?:is|denotes|represents|stands for)\s+(?:the\s+)?([a-z][a-z -]{2,40})/g)) vars.push(`${m[1]}: ${m[2].trim()}`);
+        if (vars.length) eq.props.variables = [...new Set(vars)];
+        const cond = where[1].match(/\b(must|should|shall)\s+(match|equal|balance|not exceed|exceed|stay|remain)\b\s*([^,;]{0,80})/i); if (cond) eq.props.condition = `${cond[1]} ${cond[2]} ${cond[3]}`.trim();
+      }
+      const grp = [...S.ents.values()].find(g => !g.merged && typeOf(g) === 'Group' && g.docs.has(d.name) && (g.evidence || []).some(x => String(x.text).replace(/\s+/g, ' ').includes(introSent.slice(0, 40))));
+      if (grp) { addRel(eq, grp, 'APPLIES_TO', d.name, introSent, null, P.typed); nl++; }
+      else for (const tok of introSent.match(new RegExp(ID_TOKEN.source, 'g')) || []) { const id = S.alias.get(keyFor(tok, d.name)), e = id && S.ents.get(R(id)); if (e && !e.isDoc && e !== eq) { addRel(eq, e, 'APPLIES_TO', d.name, introSent, null, P.typed); nl++; } }
+    }
+  }
+  if (n) log(`  ${n} equation(s) kept as nodes with their variables and ${nl} link(s) to what they govern`);
+}
+function linkSectionScenarios(docs) {
+  let n = 0; const flat = x => String(x || '').replace(/[*_]{2}/g, '').replace(/\s+/g, ' ').trim();
+  const isEv = e => /(Event|Incident)$/.test(typeOf(e)) || isA(typeOf(e), 'Occurrence') && typeOf(e) !== 'Activity';
+  const kindOf = e => typeOf(e) === 'Group' || isA(typeOf(e), 'Group') ? 'FORMED_DURING' : /Equation|Formula/.test(typeOf(e)) ? 'APPLIES_DURING' : /(Rule|Policy|Constraint|Procedure|Protocol)$/.test(typeOf(e)) ? 'RESPONDS_TO' : null;
+  for (const d of docs) {
+    const text = String(d.text || ''); if (!text || text.length > 300000) continue;
+    const gen = [...S.ents.values()].filter(e => !e.merged && e.generated && e.docs.has(d.name));
+    if (gen.length < 2) continue;
+    const parts = text.split(/^(#{1,6}\s+.+)$/m);
+    const sections = parts.length > 1 ? parts.filter((_, i) => i === 0 || i % 2 === 0).map(flat) : [flat(text)];
+    for (const body of sections) {
+      const posOf = e => { let best = -1; for (const ev of e.evidence || []) { if (ev.doc !== d.name) continue; const p = body.indexOf(flat(ev.text).slice(0, 60)); if (p >= 0 && (best < 0 || p < best)) best = p; } return best; };
+      const here = gen.map(e => ({ e, p: posOf(e) })).filter(x => x.p >= 0);
+      const evs = here.filter(x => isEv(x.e)); if (evs.length !== 1) continue;
+      const ev = evs[0];
+      for (const x of here) {
+        if (x === ev || x.p < ev.p) continue;
+        const t = kindOf(x.e); if (!t) continue;
+        const props = { basis: 'described after it in the same section' }; if (ev.e.props.status) props.event_status = ev.e.props.status;
+        addRel(x.e, ev.e, t, d.name, `${x.e.name} follows "${ev.e.name}" in the same section`, props, P.typed); n++;
+      }
+    }
+  }
+  if (n) log(`  ${n} group / rule / equation link(s) to the event their section describes`);
+}
+function mergeScopedIds(docs) {
+  const codeRx = /(?:^|\s)([A-Z]{1,6}-[A-Z0-9]{1,6}(?:-[A-Z0-9]{1,6})?|[A-Z]{1,4}\d{2,5}[A-Z]?)$/;
+  const nsOf = e => S.nsOf?.get([...e.docs].sort()[0]) || '';
+  const byNs = new Map();
+  for (const e of S.ents.values()) {
+    if (e.merged || e.isDoc || e.generated || e.docs.size !== 1) continue;
+    const codes = new Set([e.name, ...e.aliases].map(x => (String(x).match(codeRx) || [])[1]).filter(Boolean)); if (!codes.size) continue;
+    const ns = nsOf(e); if (!byNs.has(ns)) byNs.set(ns, new Map());
+    for (const c of codes) { const m = byNs.get(ns); if (!m.has(c)) m.set(c, []); m.get(c).push(e); }
+  }
+  const nss = [...byNs.keys()]; if (nss.length < 2) return;
+  const textOf = ns => docs.filter(d => (S.nsOf?.get(d.name) || '') === ns).map(d => String(d.text || '') + ' ' + d.name).join(' ');
+  let n = 0;
+  for (const A of nss) for (const B of nss) {
+    if (A === B) continue;
+    const a = byNs.get(A), b = byNs.get(B);
+    const shared = [...b.keys()].filter(c => a.has(c) && a.get(c).length === 1 && b.get(c).length === 1 && nss.filter(x => byNs.get(x).has(c)).length === 2);
+    const named = A && textOf(B).includes(A);
+    if (!(shared.length >= 2 || (named && shared.length))) continue;
+    const aStruct = shared.filter(c => a.get(c)[0].structured).length, bStruct = shared.filter(c => b.get(c)[0].structured).length;
+    if (aStruct < bStruct || (aStruct === bStruct && A > B)) continue;
+    for (const c of shared) {
+      const ea = a.get(c)[0], eb = b.get(c)[0]; if (ea.merged || eb.merged || R(ea.id) === R(eb.id)) continue;
+      const ta = typeOf(ea), tb = typeOf(eb);
+      if (!(ta === tb || ta === 'Concept' || tb === 'Concept' || isA(ta, tb) || isA(tb, ta))) continue;
+      mergeEnt(eb.id, ea.id, 'same identifier in another source'); n++;
+    }
+  }
+  if (n) log(`  ${n} identifier(s) linked across sources (the same IDs appear together in both, or the source names the other's document code)`);
+}
+function deriveDeclaredLinks() {
+  const D = S.declared; if (!D) return;
+  const dn = new Set(D.relations.map(r => r.name)); let n = 0;
+  const live = [...S.ents.values()].filter(e => !e.merged && !e.isDoc);
+  const rels = [...S.rels.values()].filter(r => r.type !== 'MENTIONS' && r.type !== 'RELATED_TO');
+  for (const dr of D.relations) {
+    if (!dr.domain || !dr.range) continue;
+    for (const e of live) {
+      if (!isA(typeOf(e), dr.domain) || rels.some(r => r.type === dr.name && R(r.from) === e.id)) continue;
+      for (const r of rels.filter(r => R(r.from) === e.id && r.tier !== 'co_occurrence')) {
+        const x = S.ents.get(R(r.to)); if (!x || x.isDoc || isA(typeOf(x), dr.range)) continue;
+        const ys = [...new Set(rels.filter(q => dn.has(q.type) && (R(q.from) === x.id || R(q.to) === x.id)).map(q => S.ents.get(R(R(q.from) === x.id ? q.to : q.from))).filter(y => y && y !== e && !y.isDoc && isA(typeOf(y), dr.range)))];
+        if (!ys.length || ys.length > 2) continue;
+        for (const y of ys) { const props = { via: x.name }; if (r.props?.qualifier) props.qualifier = first(r.props.qualifier); addRel(e, y, dr.name, [...e.docs][0], `${e.name} → ${x.name} → ${y.name} (${dr.name} inferred from topology)`, props, P.typed); n++; }
+      }
+    }
+  }
+  if (n) log(`  ${n} declared link(s) inferred through an intermediate node (marked inferred, with the node in "via")`);
+}
+function scopeTables(docs) {
+  if (!S._tableRows || !S._sentMentions) return; let n = 0;
+  const CUE = /\b(inventory|register|registry|testbed|test bed|site|district|plant|facility|fleet|portfolio|network|system|campus|estate|microgrid|grid|installation|park|farm|depot|warehouse|programme|program|project|roster|catalog(?:ue)?|line-?up|collection|line|store|branch|region|zone)\b/i;
+  for (const tr of S._tableRows) {
+    const tn = (tr.table.match(/^(Table|Tbl\.?|Exhibit|Schedule)\s*([A-Z]?\d+[a-z]?)\b/i) || []);
+    const alone = S._tableRows.filter(x => x.doc === tr.doc).length === 1;
+    if (!tn[0] && !alone) continue;
+    const rx = tn[0] ? new RegExp('\\b' + tn[1].replace('.', '\\.') + '\\s*' + tn[2] + '\\b', 'i') : /\b(?:Table|Exhibit|Schedule)\s*[A-Z]?\d+\b/i, rowSet = new Set(tr.ents.map(e => R(e.id)));
+    const sm = S._sentMentions.find(x => x.d.name === tr.doc && rx.test(x.s) && CUE.test(x.s)); if (!sm) continue;
+    const cands = sm.ms.map(m => S.ents.get(R(m.id))).filter(e => e && !e.merged && !e.isDoc && !rowSet.has(e.id) && !/^(Person|Date|Time|Standard|Publication)$/.test(typeOf(e)));
+    const scope = cands[0]; if (!scope) continue;
+    for (const e of tr.ents) { if (e.merged) continue; addRel(e, scope, 'PART_OF', tr.doc, trunc(sm.s, 300), tr.table ? { qualifier: tr.table } : null, P.typed); n++; }
+    if (tr.table) scope.props.listed_in ||= tr.table;
+    if (/^(Concept|Thing)$/.test(typeOf(scope))) { const cue = (sm.s.match(/\b(testbed|test bed|site|district|plant|facility|campus|estate|microgrid|installation|park|farm|depot|warehouse|region|zone|branch|store)\b/i) || [])[1]; if (cue) { vote(scope, 'Site', 2, P.typed); scope.props.kind ||= cue.toLowerCase(); } }
+  }
+  if (n) log(`  ${n} table row(s) placed under what the table's caption says they belong to`);
+}
+function normalizeIdNames() {
+  const live = [...S.ents.values()].filter(e => !e.merged && !e.isDoc); let n = 0;
+  const bare = new RegExp('^' + ID_TOKEN.source.replace(/^\\b|\\b$/g, '') + '$');
+  const wordOf = nm => (String(nm).match(new RegExp('^([A-Z][a-z]+) ' + ID_TOKEN.source.replace(/^\\b|\\b$/g, '') + '$')) || [])[1];
+  const byCls = new Map(); live.forEach(e => { const t = typeOf(e); if (!byCls.has(t)) byCls.set(t, []); byCls.get(t).push(e); });
+  for (const L of byCls.values()) {
+    const words = new Set(L.flatMap(e => [e.preferredName || e.name, ...e.aliases].map(wordOf)).filter(Boolean)); if (!words.size) continue;
+    for (const e of L) {
+      const nm = e.preferredName || e.name; if (!bare.test(nm)) continue;
+      const alt = [...e.aliases].find(a => words.has(wordOf(a)) && a.endsWith(' ' + nm)); if (!alt) continue;
+      e.aliases.add(nm); e.aliasWhy[nm] ||= 'identifier form'; e.aliases.delete(alt); e.name = e.preferredName = alt; e.surface[alt] = (e.surface[alt] || 0) + 1; n++;
+    }
+  }
+  if (n) log(`  ${n} identifier name(s) written the same way as the rest of their class ("Word ID")`);
+}
+function dropModifierAcronyms(docs) {
+  const linked = new Set(); for (const r of S.rels.values()) if (r.type !== 'MENTIONS') { linked.add(R(r.from)); linked.add(R(r.to)); }
+  const text = docs.map(d => String(d.text || '')).join('\n'); const gone = [];
+  for (const e of S.ents.values()) {
+    if (e.merged || e.isDoc || e.structured || linked.has(e.id) || typeOf(e) !== 'Concept' || !/^[A-Z]{2,6}s?$/.test(e.name) || e.aliases.size) continue;
+    const occ = [...text.matchAll(new RegExp('(.{0,3})(?<![\\p{L}\\p{N}])' + e.name + '(?![\\p{L}\\p{N}])[\\s-]*(\\p{L}*)', 'gu'))]; if (!occ.length) continue;
+    if (!occ.every(m => /^\p{Ll}/u.test(m[2]) && !/^(is|are|was|were|has|have|had|can|could|will|would|should|may|might|must|does|did|[a-z]+s|[a-z]+ed)$/.test(m[2]) && !/(^|[.!?:]\s*|\n\s*)$/.test(m[1])) || new RegExp('\\(\\s*' + e.name + '\\s*\\)').test(text)) continue;
+    for (const [k, v] of [...S.alias]) if (v === e.id) S.alias.delete(k);
+    e.merged = '__pruned__'; gone.push(e.name);
+  }
+  if (gone.length) log(`  not made entities (abbreviations only ever used to describe something else, e.g. "SCADA point lists"): ${gone.join(', ')}`);
+}
+function autoLayout() {
+  if (S.layoutUser) return;
+  const typed = [...S.rels.values()].filter(r => !/^(MENTIONS|RELATED_TO)$/.test(r.type)), rep = typed.filter(r => r.type === 'REPORTS_TO').length;
+  const want = rep >= 4 && rep >= 0.2 * typed.length ? 'hier' : 'force';
+  if (want !== S.layout) { S.layout = want; $('#tLayout').textContent = 'Layout: ' + (want === 'force' ? 'force' : 'hierarchy'); if (want === 'hier') log('  mostly reporting lines — opened in the hierarchy layout (switch with Layout)'); }
+}
+function pruneLoneTitleUnits() {
+  const byDept = new Map();
+  for (const r of S.rels.values()) { if (r.type !== 'MEMBER_OF') continue; const d = S.ents.get(R(r.to)); if (!d || d.merged || typeOf(d) !== 'Department') continue; if (!byDept.has(d.id)) byDept.set(d.id, []); byDept.get(d.id).push(r); }
+  const gone = [];
+  for (const [id, rs] of byDept) {
+    const d = S.ents.get(id);
+    if (rs.length !== 1 || ![...d.extractors].every(x => x === 'title_to_department')) continue;
+    if ([...S.rels.values()].some(r => r.type !== 'MEMBER_OF' && r.type !== 'MENTIONS' && (R(r.from) === id || R(r.to) === id))) continue;
+    const t = String(first(S.ents.get(R(rs[0].from))?.props.title || '')).trim();
+    if (!/\b(?:supervisor|lead|coordinator)$/i.test(t)) continue;
+    for (const [k, r] of [...S.rels]) if (R(r.from) === id || R(r.to) === id) S.rels.delete(k);
+    for (const [k, v] of [...S.alias]) if (v === id) S.alias.delete(k);
+    d.merged = '__pruned__'; gone.push(d.name);
+  }
+  if (gone.length) log(`  not made a department (only one person, named only in a "supervisor/lead" title): ${gone.join(', ')}`);
+}
+const shapeOf = v => String(v).trim().replace(/\d/g, '9').replace(/[A-Za-z]/g, 'a');
+function checkFieldShapes() {
+  const byClass = new Map();
+  for (const e of S.ents.values()) { if (e.merged || e.isDoc) continue; const t = typeOf(e); if (!byClass.has(t)) byClass.set(t, []); byClass.get(t).push(e); }
+  let n = 0;
+  for (const ents of byClass.values()) {
+    if (ents.length < 4) continue;
+    const keys = new Set(ents.flatMap(e => Object.keys(e.props)));
+    for (const k of keys) {
+      if (/^(needs_review|title|role|name|email|level|direct_reports|is_a)$/i.test(k)) continue;
+      const vals = ents.map(e => [e, first(e.props[k])]).filter(([, v]) => v != null && typeof v !== 'object' && /\d/.test(String(v)) && String(v).length <= 30);
+      if (vals.length < 4) continue;
+      const cnt = new Map(); vals.forEach(([, v]) => cnt.set(shapeOf(v), (cnt.get(shapeOf(v)) || 0) + 1));
+      const [top, c] = [...cnt].sort((a, b) => b[1] - a[1])[0];
+      if (c < 3 || c / vals.length < 0.6 || !/9/.test(top)) continue;
+      if (/^9+$/.test(top) && !/(?:^|[_ ])(?:id|code|no|num|number|zip|postal|sku|account)$|^id$/i.test(k) && !vals.some(([, v]) => /^0\d/.test(String(v)))) continue;
+      for (const [e, v] of vals) if (shapeOf(v) !== top) { setMulti(e.props, 'needs_review', `${k} "${v}" does not match the usual format ${top}`); n++; }
+    }
+  }
+  if (n) log(`  ${n} field value(s) do not match the format of the same field on similar records — marked needs_review`, 'w');
+}
+function tidyShoutedNames() {
+  for (const e of S.ents.values()) {
+    if (e.merged || e.isDoc || typeOf(e) !== 'Organization' || !e.props.email_domain) continue;
+    const nm = e.name, dom = String(first(e.props.email_domain));
+    if (!/^[A-Z]{5,}$/.test(nm) || nm.toLowerCase() !== dom.toLowerCase() || (nm.match(/[AEIOUY]/g) || []).length < 2) continue;
+    if (Object.keys(e.surface).some(s => s !== nm && s.toLowerCase() === nm.toLowerCase())) continue;
+    e.aliases.add(nm); e.aliasWhy[nm] = 'written in capitals'; e.name = e.preferredName = nm[0] + nm.slice(1).toLowerCase();
+  }
+}
+const P_PLACE = { x: 'place_chain', t: 'derived' };
+function inferPlaces() {
+  const isLoc = e => e && !e.merged && !e.isDoc && typeOf(e) === 'Location';
+  let nOf = 0, nChain = 0;
+  for (const e of [...S.ents.values()]) {
+    if (e.merged || e.isDoc || typeOf(e) !== 'Organization') continue;
+    const m = e.name.match(/\bof\s+(?:the\s+)?([A-Z][\p{L}.'-]*(?:\s+[A-Z][\p{L}.'-]*){0,3})$/u); if (!m) continue;
+    const doc = [...e.docs][0], id = S.alias.get(keyFor(m[1], doc));
+    let p = id ? S.ents.get(R(id)) : null;
+    if (!p && countryNames().includes(m[1])) p = getEnt(m[1], 'Location', doc, 1, P.typed);
+    if (!isLoc(p) || p === e) continue;
+    addRel(e, p, 'LOCATED_IN', doc, `The name "${e.name}" places it in ${p.name}`, { derived_from: 'name' }, P_PLACE); nOf++;
+  }
+  const up = new Map();
+  for (const r of S.rels.values()) {
+    if (r.type !== 'LOCATED_IN' || relAssertion(r) !== 'asserted') continue;
+    const a = S.ents.get(R(r.from)), b = S.ents.get(R(r.to));
+    if (!a || !b || a === b || !isLoc(b) || typeOf(a) === 'Person') continue;
+    if (!up.has(a.id)) up.set(a.id, new Set()); up.get(a.id).add(b.id);
+  }
+  for (const [a, ps] of [...up]) {
+    const ea = S.ents.get(a), seen = new Set([a, ...ps]);
+    let frontier = [...ps].map(p => [p, [p]]);
+    for (let hop = 0; hop < 3 && frontier.length; hop++) {
+      const next = [];
+      for (const [p, path] of frontier) {
+        const gp = up.get(p); if (!gp || gp.size > 2) continue;
+        for (const g of gp) {
+          if (seen.has(g)) continue; seen.add(g);
+          const eg = S.ents.get(g), chain = [ea, ...path.map(x => S.ents.get(x)), eg].map(x => x.name);
+          addRel(ea, eg, 'LOCATED_IN', [...ea.docs][0], chain.slice(0, -1).map((n, k) => `${n} is in ${chain[k + 1]}`).join('; '), { derived_from: 'place chain' }, P_PLACE);
+          nChain++; next.push([g, [...path, g]]);
+        }
+      }
+      frontier = next;
+    }
+  }
+  if (nOf + nChain) log(`  places: ${nOf} from organisation names, ${nChain} by chaining (A in B, B in C)`, 'ok');
+}
 const HEAD_GENERIC = new Set('one part number lot kind type way set member leader example variety range series form piece thing area field place term name word version result source point side half group couple pair bit sort class category matter case example majority minority subset collection list member'.split(' '));
 function classFromDefinition(after) {
   const m = after.match(/^\s*(?:,\s*(?:a|an)\s+|\s*(?:is|was|are|were|remains|became|is considered|was considered)\s+(?:a|an|the|one of the)\s+)([a-z][a-z-]*(?:\s+[a-z][a-z-]*){0,4})/);
@@ -2932,7 +3753,7 @@ const PRED_CUES = {
   REPORTS_TO: ['report', 'supervis', 'manager', 'boss', 'under'],
   LOCATED_IN: ['locat', 'based', 'situat', 'headquarter', 'hq', 'office', 'site', 'plant', 'campus', 'in'], BASED_IN: ['based', 'locat', 'headquarter', 'office', 'in'], HEADQUARTERED_IN: ['headquarter', 'hq', 'based'],
   FOUNDED: ['found', 'establish', 'start', 'launch', 'creat'], FOUNDED_BY: ['found', 'establish', 'start'],
-  PART_OF: ['part of', 'component', 'belong', 'subsidiar', 'division', 'unit', 'within'], MEMBER_OF: ['member', 'belong', 'join', 'team', 'in the'],
+  PART_OF: ['part of', 'component', 'belong', 'division', 'unit', 'within'], SUBSIDIARY_OF: ['subsidiar', 'affiliate', 'spun out', 'spin-off', 'spinoff', 'parent'], MEMBER_OF: ['member', 'belong', 'join', 'team', 'in the'],
   PARTNERS_WITH: ['partner', 'collaborat', 'alliance', 'teamed', 'joint'], PARTNERED_WITH: ['partner', 'collaborat', 'alliance'],
   INVESTED_IN: ['invest', 'fund', 'financ', 'backed', 'stake'],
   PRODUCES: ['produc', 'manufactur', 'make', 'made', 'build', 'built'], MANUFACTURES: ['manufactur', 'produc', 'make', 'made', 'build'],
@@ -3119,6 +3940,7 @@ async function rebuildNow(opt = {}) {
     await breathe('Reading tables…', i, docs.length);
     if (d.tables) for (const t of d.tables) {
       if (symbolTable(t)) { log(`  ${t.name} in ${d.name} is a symbol / nomenclature list — not read as entities`); continue; }
+      { const LC = longTableCols(t); if (LC) { ingestLongTable(t, d, LC); await breathe('Reading tables…', i, docs.length); continue; } }
       ingestRecords(t.rows, t.rowType || rowTypeFrom(t.name), d, null, null, { tableName: t.name });
       await breathe('Reading tables…', i, docs.length);
     }
@@ -3148,6 +3970,7 @@ async function rebuildNow(opt = {}) {
     } else { log('Engine: built-in extractor'); await heuristicExtract(textDocs); }
   }
   mergePluralVariants();
+  mergeScopedIds(docs);
   linkEmailDomains();
   for (const d of docs) {
     if (!d.imgLayout) continue;
@@ -3157,15 +3980,40 @@ async function rebuildNow(opt = {}) {
     }
   }
   typePersonNames();
+  dropPlaceMisfits();
   typeByUsage();
   normalizeHierarchy();
+  pruneLoneTitleUnits();
   inferOrgStructure();
+  inferPlaces();
+  locateViaUnits();
+  extractActivities();
+  extractSituations(docs);
+  extractEquations(docs);
+  linkSectionScenarios(docs);
+  linkLanguages();
+  linkSectionEvents(docs);
+  deriveDeclaredLinks();
+  scopeTables(docs);
+  normalizeIdNames();
+  dropModifierAcronyms(docs);
+  tidyShoutedNames();
+  checkFieldShapes();
   applyRejections();
   for (const d of docs) {
     const de = getEnt('📄 ' + d.path, null, d.name, 1, P.source); if (!de) continue;
     de.isDoc = true; de.props.path = d.path; de.props.size_kb = Math.round(d.size / 1024); de.props.format = d.ext; de.mentions = 0;
     if (d.title) de.props.title = d.title;
     if (d.meta) for (const [k, v] of Object.entries(d.meta)) if (de.props[k] == null) de.props[k] = v;
+    for (const [k, v] of headerMeta(d.text)) {
+      const key = k.toLowerCase().replace(/[^a-z0-9]+/g, '_'); if (de.props[key] == null) de.props[key] = v;
+      if (/^(author|authors|owner|prepared by|written by|reviewed by|approved by)$/i.test(k)) for (const part of v.split(/\s*(?:;|,(?![^()]*\))|\band\b)\s*/)) {
+        const role = (part.match(/\(([^()]{2,60})\)/) || [])[1], nm = part.replace(/\([^()]*\)/g, '').replace(/^(dr|mr|mrs|ms|mx|prof|professor|sir|dame)\.?\s+/i, '').trim();
+        const id = nm && S.alias.get(keyFor(nm, d.name)), pe = id && S.ents.get(R(id)); if (!pe || pe.isDoc) continue;
+        if (role && !pe.props.title && !pe.props.role) pe.props.title = role;
+        addRel(pe, de, /review/i.test(k) ? 'REVIEWED' : /approv/i.test(k) ? 'APPROVED' : 'AUTHORED', d.name, `${k}: ${v}`, null, P.front);
+      }
+    }
     if (d.imgVia && d.imgVia.length) de.props.text_from = d.imgVia.includes('vision') ? 'NIM vision' : d.imgVia.includes('ocr') ? 'OCR' : 'none';
   }
   for (const e of S.ents.values()) {
@@ -3188,6 +4036,7 @@ async function rebuildNow(opt = {}) {
   if (opt.silent) return;
   $('#rerun').disabled = false; $('#clearBtn').disabled = false;
   S.hidden.clear();
+  autoLayout();
   render();
   updateNames();
   renderDiagnostics();
@@ -3313,7 +4162,7 @@ function computeView() {
   const ontoEnts = o.hideIso ? ents.filter(e => e.isDoc || e.structured || typedIds.has(e.id) || (deg.get(e.id) && e.mentions >= 2)) : ents;
   return { full: { ents, rels }, onto: { ents: ontoEnts, rels }, kg: { ents: kE, rels: kR }, deg, truncated: Math.max(0, preCap - kE.length), isoHidden };
 }
-const PARENT = { Person: 'Agent', Organization: 'Agent', Department: 'Organization', Location: 'Place', Product: 'Artifact', Project: 'Artifact', Document: 'Artifact', Event: 'Occurrence', Category: 'Concept' };
+const PARENT = { Person: 'Agent', Organization: 'Agent', Department: 'Agent', Location: 'Place', Product: 'Artifact', Software: 'Product', Component: 'Product', ProgrammingLanguage: 'Concept', SoftwareLibrary: 'Artifact', Activity: 'Occurrence', Project: 'Activity', Standard: 'Publication', Rule: 'Concept', Group: 'Concept', Site: 'Place', Equation: 'Concept', Document: 'Artifact', Event: 'Occurrence', Category: 'Concept' };
 function buildOntology(full) {
   const classes = new Map();
   const DC = S.declared?.classes || {};
@@ -3334,6 +4183,8 @@ function buildOntology(full) {
     const k = a + '|' + r.type + '|' + b;
     if (!rmap.has(k)) rmap.set(k, { domain: a, type: r.type, range: b, count: 0, samples: [], ...termFields('R', r.type, S.llm?.relations?.find(x => x.name === r.type)?.description || '') });
     const x = rmap.get(k); x.count++; x.support = (x.support || 0) + (r.weight || 1); if (x.samples.length < 10) x.samples.push(r);
+    const ra = relAssertion(r), ev = x.ev ||= { stated: 0, derived: 0, possible: 0, inferred: 0 };
+    ev[ra === 'speculative' ? 'possible' : r.tier === 'derived' ? 'derived' : r.tier === 'explicit' ? 'stated' : 'inferred']++;
   }
   for (const dr of S.declared?.relations || []) {
     if (!dr.range || S.hidden.has(dr.domain) || S.hidden.has(dr.range)) continue;
@@ -3341,7 +4192,7 @@ function buildOntology(full) {
     const inst = [...rmap.values()].filter(x => x.type === dr.name && isA(x.domain, dr.domain) && isA(x.range, dr.range) && !(x.domain === dr.domain && x.range === dr.range));
     if (!rmap.has(k)) rmap.set(k, { domain: dr.domain, type: dr.name, range: dr.range, count: 0, samples: [], ...termFields('R', dr.name, `declared: “${dr.evidence}”`), declared: true });
     const x = rmap.get(k); x.declared = true; x.desc0 ||= `declared: “${dr.evidence}”`; x.desc ||= x.desc0;
-    if (inst.length) x.viaSub = inst.reduce((a, y) => a + y.count, 0);
+    if (inst.length) { x.viaSub = inst.reduce((a, y) => a + y.count, 0); inst.forEach(y => { y.declared = true; y.declaredAs = `${dr.domain} → ${dr.range}`; }); }
   }
   return { classes, rels: [...rmap.values()] };
 }
@@ -3453,11 +4304,12 @@ function edgeFont() { return { size: 10, color: css('--text-2'), strokeWidth: 4,
 function assignCurves(edges) {
   const groups = new Map();
   edges.forEach(e => { const k = [e.from, e.to].sort().join('~'); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(e); });
-  for (const g of groups.values()) if (g.length > 1) g.forEach((e, i) => { const flip = e.from > e.to; e.smooth = { enabled: true, type: (i % 2 === 0) !== flip ? 'curvedCW' : 'curvedCCW', roundness: 0.12 + 0.14 * Math.floor(i / 2) + (g.length % 2 === 1 && i === 0 ? -0.12 : 0) }; });
+  for (const g of groups.values()) if (g[0].from === g[0].to) { const n = Math.max(g.length, 3); g.forEach((e, i) => { e.selfReference = { size: 32 + 8 * Math.floor(i / n), angle: -Math.PI / 2 + i * 2 * Math.PI / n, renderBehindTheNode: true }; }); }
+  else if (g.length > 1) g.forEach((e, i) => { const flip = e.from > e.to; e.smooth = { enabled: true, type: (i % 2 === 0) !== flip ? 'curvedCW' : 'curvedCCW', roundness: 0.12 + 0.14 * Math.floor(i / 2) + (g.length % 2 === 1 && i === 0 ? -0.12 : 0) }; });
 }
-function setPhysics(kind, n) {
+function setPhysics(kind, n, tree) {
   const big = n > 400;
-  if (S.layout === 'hier') network.setOptions({ layout: { hierarchical: { enabled: true, direction: 'UD', levelSeparation: kind === 'onto' ? 170 : 130, nodeSpacing: kind === 'onto' ? 200 : 110, treeSpacing: kind === 'onto' ? 200 : 140, blockShifting: true, edgeMinimization: true, parentCentralization: true } } });
+  if (S.layout === 'hier') network.setOptions({ layout: { hierarchical: { enabled: !tree, direction: 'UD', levelSeparation: kind === 'onto' ? 170 : 130, nodeSpacing: kind === 'onto' ? 200 : 110, treeSpacing: kind === 'onto' ? 200 : 140, blockShifting: true, edgeMinimization: true, parentCentralization: true } } });
   network.setOptions({
     physics: S.layout === 'hier'
       ? { enabled: !S.frozen, solver: 'hierarchicalRepulsion', hierarchicalRepulsion: { nodeDistance: kind === 'onto' ? 200 : 120, avoidOverlap: 0.8 } }
@@ -3581,10 +4433,13 @@ function renderOntology(seeds) {
     const id = 'S:' + i;
     S.edgeData.set(id, { kind: 'schema', r });
     const schemaOnly = r.declared && !r.count;
-    const e = { id, from: 'C:' + r.domain, to: 'C:' + r.range, label: o.labels ? (weak ? (r.type === 'MENTIONS' ? 'MENTIONS' : '') : r.type) + (r.count > 1 && !weak ? `  ×${r.count}` : '') + (schemaOnly ? (r.viaSub ? `  (${r.viaSub} via subclasses)` : '  (declared)') : '') : undefined,
-      title: `(:${r.domain})-[:${r.type}]->(:${r.range})\n${r.count} relationship(s)${r.viaSub ? ` + ${r.viaSub} on subclasses` : ''}${r.desc ? '\n' + r.desc : ''}`,
+    const ev = r.ev || { stated: r.count, derived: 0, possible: 0, inferred: 0 };
+    const basis = weak || schemaOnly || ev.stated ? null : ['derived', 'possible', 'inferred'].sort((a, b) => ev[b] - ev[a])[0];
+    const evTxt = Object.entries(ev).filter(([, n]) => n).map(([k, n]) => `${n} ${k}`).join(', ');
+    const e = { id, from: 'C:' + r.domain, to: 'C:' + r.range, label: o.labels ? (weak ? (r.type === 'MENTIONS' ? 'MENTIONS' : '') : r.type) + (r.count > 1 && !weak ? `  ×${r.count}` : '') + (basis ? `  (${basis})` : '') + (schemaOnly ? (r.viaSub ? `  (${r.viaSub} via subclasses)` : '  (declared)') : '') : undefined,
+      title: `(:${r.domain})-[:${r.type}]->(:${r.range})\n${r.count} relationship(s)${r.viaSub ? ` + ${r.viaSub} on subclasses` : ''}${evTxt && !weak ? '\nevidence: ' + evTxt : ''}${r.desc ? '\n' + r.desc : ''}`,
       width: schemaOnly ? 1.5 : 1 + 4 * Math.sqrt(r.count / maxR), font: edgeFont(), arrows: SYMMETRIC.has(r.type) ? { to: { enabled: false } } : undefined,
-      color: weak ? { color: css('--text-3'), opacity: 0.45 } : { color: shade(colorFor(r.domain), -18), opacity: schemaOnly ? 0.6 : 0.9 }, dashes: weak ? [3, 5] : schemaOnly ? [7, 4] : false };
+      color: weak ? { color: css('--text-3'), opacity: 0.45 } : { color: shade(colorFor(r.domain), -18), opacity: schemaOnly || basis === 'possible' ? 0.6 : 0.9 }, dashes: weak ? [3, 5] : schemaOnly ? [7, 4] : basis === 'derived' ? [10, 4, 2, 4] : basis ? [8, 5] : false };
     edges.push(e);
   });
   edges.forEach(e => { e._c = e.color; e._f = e.font; e._t = e._k === 'sub' ? 'SUBCLASS_OF' : S.edgeData.get(e.id)?.r?.type; });
@@ -3608,8 +4463,10 @@ function renderKG(seeds) {
       shape: e.isDoc ? 'box' : 'circle', mass: 1 + d / 8, ...(p ? { x: p.x + jitter(), y: p.y + jitter() } : {}),
       ...(e.isDoc ? (() => { const doc = S.docs.find(x => x.path === e.props.path); return doc && doc.thumb ? { shape: 'image', image: doc.thumb, size: 26, font: { size: 10, color: css('--text-2') }, shapeProperties: { useBorderWithImage: true } } : {}; })() : {}) };
   });
-  const edges = rels.map(r => {
+  const stronger = new Set(rels.filter(r => r.type === 'HEADS' || r.type === 'LEADS').map(r => r.from + '|' + r.to));
+  const edges = rels.filter(r => !((r.type === 'MEMBER_OF' || r.type === 'WORKS_FOR') && stronger.has(r.from + '|' + r.to))).map(r => {
     const weak = WEAK.has(r.type);
+    const routine = r.extractors && r.extractors.size && [...r.extractors].every(x => x === 'email_domain');
     const id = 'R:' + r.id + ':' + r.from + ':' + r.to;
     S.edgeData.set(id, { kind: 'rel', r });
     const propsTxt = Object.entries(r.props || {}).filter(([k, v]) => v != null).map(([k, v]) => `${k}: ${Array.isArray(v) ? v.join(', ') : v}`).join('\n');
@@ -3620,7 +4477,8 @@ function renderKG(seeds) {
       title: `${r.type}${r.weight > 1 ? ' ×' + r.weight : ''}\nevidence: ${evidence}${ra !== 'asserted' ? '\nassertion: ' + ASSERT_LABEL[ra] : ''}${guessed ? '\nname guessed from the verb' : r.labelConf === 'model' ? '\nname from the LLM' : ''}\nmethod: ${[...(r.extractors || [])].join(', ')}${propsTxt ? '\n' + propsTxt : ''}`,
       width: weak ? 0.8 : 1.2 + Math.min(3, Math.log2(r.weight || 1)), dashes: weak || r.tier === 'co_occurrence' || ra === 'negated' ? [2, 5] : ra === 'speculative' ? [8, 5] : r.tier === 'derived' ? [10, 4, 2, 4] : r.tier !== 'explicit' ? [8, 5] : false, font: edgeFont(),
       arrows: SYMMETRIC.has(r.type) || r.type === 'RELATED_TO' ? { to: { enabled: false } } : undefined,
-      color: weak || ra === 'negated' ? { color: css('--text-3'), opacity: 0.35 } : ra === 'historical' || ra === 'speculative' ? { color: css('--text-3'), opacity: 0.55 } : { color: css('--text-3'), opacity: 0.95 } };
+      color: weak || ra === 'negated' ? { color: css('--text-3'), opacity: 0.35 } : ra === 'historical' || ra === 'speculative' || routine ? { color: css('--text-3'), opacity: routine ? 0.3 : 0.55 } : { color: css('--text-3'), opacity: 0.95 },
+      ...(routine ? { width: 0.8, font: { ...edgeFont(), color: css('--text-3'), size: 8 } } : {}) };
   });
   edges.forEach(e => { e._c = e.color; e._f = e.font; e._t = S.edgeData.get(e.id)?.r?.type; });
   assignCurves(edges);
@@ -3631,7 +4489,42 @@ function renderKG(seeds) {
 }
 const UP_REL = /^(REPORTS_TO|PART_OF|SUBCLASS_OF|MEMBER_OF|WORKS_FOR|AFFILIATED_WITH|LOCATED_IN|IS_A|INSTANCE_OF|BELONGS_TO|CHILD_OF|SUBSIDIARY_OF|PUBLISHED_IN|PUBLISHED_BY)$/;
 const hierRank = t => /^(REPORTS_TO|SUBCLASS_OF|PART_OF|SUBSIDIARY_OF|CHILD_OF|IS_A|INSTANCE_OF)$/.test(t) ? 0 : /^(MEMBER_OF|WORKS_FOR|AFFILIATED_WITH|BELONGS_TO)$/.test(t) ? 1 : UP_REL.test(t) ? 2 : 3;
-function hierLevels(nodes, edges) {
+function hierLevels(nodes, edges, plain) {
+  const typedE = edges.filter(e => e._t && !WEAK.has(e._t)), repE = typedE.filter(e => e._t === 'REPORTS_TO');
+  if (!plain && repE.length >= 4 && repE.length >= 0.2 * typedE.length) {
+    const inTree = new Set(repE.flatMap(e => [e.from, e.to]));
+    const lv = hierLevels(nodes.filter(n => inTree.has(n.id)), repE, true), out = new Map();
+    for (const id of inTree) out.set(id, lv.get(id));
+    const side = new Map();
+    const anchor = id => {
+      const by = t => typedE.filter(e => e.to === id && t.test(e._t) && out.has(e.from)).sort((a, b) => out.get(a.from) - out.get(b.from))[0]?.from;
+      return by(/^(HEADS|LEADS|MANAGES|FOUNDED|CEO_OF)$/) ?? by(/^(MEMBER_OF|WORKS_FOR|PART_OF|AFFILIATED_WITH|BELONGS_TO)$/) ?? null;
+    };
+    let rest = nodes.map(n => n.id).filter(id => !out.has(id));
+    for (let pass = 0; pass < 3 && rest.length; pass++) rest = rest.filter(id => { const a = anchor(id); if (a == null) return true; out.set(id, out.get(a)); if (!side.has(a)) side.set(a, []); side.get(a).push(id); return false; });
+    const max = Math.max(0, ...out.values());
+    rest.forEach(id => out.set(id, max + 1));
+    const boss = new Map(), team = new Map();
+    for (const e of repE) if (!boss.has(e.from) && e.from !== e.to) { boss.set(e.from, e.to); if (!team.has(e.to)) team.set(e.to, []); team.get(e.to).push(e.from); }
+    const slot = new Map(), seen = new Set();
+    const sideOf = id => { const r = []; const walk = u => (side.get(u) || []).forEach(v => { r.push(v); walk(v); }); walk(id); return r; };
+    const place = (u, left) => {
+      seen.add(u);
+      const kids = (team.get(u) || []).filter(k => !seen.has(k));
+      let right = left;
+      for (const k of kids) right = place(k, right);
+      const x = kids.length ? (slot.get(kids[0]) + slot.get(kids[kids.length - 1])) / 2 : left;
+      slot.set(u, x);
+      const sd = sideOf(u); sd.forEach((v, i) => slot.set(v, x + i + 1));
+      return Math.max(right, x + sd.length + 1);
+    };
+    let left = 0;
+    for (const id of [...inTree].filter(i => !boss.has(i) || !inTree.has(boss.get(i)))) if (!seen.has(id)) left = place(id, left);
+    for (const id of inTree) if (!seen.has(id)) left = place(id, left);
+    rest.forEach((id, i) => slot.set(id, i));
+    out.slot = slot;
+    return out;
+  }
   const ids = nodes.map(n => n.id), kids = new Map(ids.map(i => [i, new Set()])), pars = new Map(ids.map(i => [i, new Set()])), cand = [];
   for (const e of edges) {
     if (!e._t || WEAK.has(e._t)) continue;
@@ -3670,11 +4563,16 @@ function swapData(nodes, edges, kind, seeded) {
     setTimeout(() => network.fit({ animation: { duration: 350 } }), 30);
     return;
   }
-  setPhysics(kind, nodes.length);
+  let tree = null;
+  if (S.layout === 'hier') { const lv = hierLevels(nodes, edges); nodes.forEach(n => { n.level = lv.get(n.id); delete n.x; delete n.y; }); if (kind !== 'onto' && lv.slot) tree = lv; }
+  setPhysics(kind, nodes.length, !!tree);
   nodesDS.clear(); edgesDS.clear();
   S._fitPending = false; S._kind = kind;
   network.setOptions({ nodes: { scaling: { label: { drawThreshold: kind === 'onto' ? 3 : 6, maxVisible: 30 } } } });
-  if (S.layout === 'hier') { const lv = hierLevels(nodes, edges); nodes.forEach(n => { n.level = lv.get(n.id); delete n.x; delete n.y; }); }
+  if (tree && !(S._pos && S._pos.get(kind + '|hier'))) {
+    const pos = {}; nodes.forEach(n => { pos[posKey(n.id)] = { x: 150 * (tree.slot.get(n.id) ?? 0), y: 150 * (n.level ?? 0) }; });
+    (S._pos ||= new Map()).set(kind + '|hier', pos); seeded = false;
+  }
   const saved = !seeded && S._pos && S._pos.get(kind + '|' + S.layout);
   if (saved && nodes.length && nodes.every(n => saved[posKey(n.id)])) {
     S.gen = (S.gen || 0) + 1; S.settling = false; clearTimeout(S._settleT);
@@ -3682,7 +4580,7 @@ function swapData(nodes, edges, kind, seeded) {
     network.setData({ nodes: nodesDS, edges: edgesDS });
     nodesDS.add(nodes.map(n => { const p = saved[posKey(n.id)]; return { ...n, x: p.x, y: p.y }; })); edgesDS.add(edges);
     updatePhysBtn();
-    setTimeout(() => network.fit({ animation: { duration: 350 } }), 30);
+    setTimeout(() => { network.redraw(); network.fit({ animation: { duration: 350 } }); }, 30);
     return;
   }
   if (seeded && S.layout !== 'hier') {
@@ -4041,7 +4939,12 @@ function relProps(r) {
   if (r.evidence?.length) p.evidence = r.evidence.map(ev => ev.text);
   return p;
 }
-function exportGraph() { const v = S.viewData || computeView(); return v.full; }
+function exportGraph() {
+  const v = S.viewData || computeView(), { ents, rels } = v.full;
+  if (!opts().hideIso) return v.full;
+  const linked = new Set(); rels.forEach(r => { if (!WEAK.has(r.type)) { linked.add(r.from); linked.add(r.to); } });
+  return { ents: ents.filter(e => e.isDoc || e.structured || linked.has(e.id) || typeOf(e) !== 'Concept' || e.mentions >= 2), rels };
+}
 function toCypher() {
   const { ents, rels } = exportGraph(); const onto = buildOntology({ ents, rels });
   const classes = [...new Set(ents.map(typeOf))].sort();
@@ -4091,7 +4994,8 @@ function toJSON() {
   const { ents, rels } = exportGraph(); const onto = buildOntology({ ents, rels });
   return JSON.stringify({
     generated: new Date().toISOString(), engine: S.engineUsed, diagnostics: computeDiagnostics(),
-    ontology: { classes: [...onto.classes.values()].map(c => ({ name: c.name, parent: c.parent, description: c.desc, synonyms: c.synonyms, term_status: c.status, instances: c.count, declared: !!c.declared, properties: [...c.props.keys()] })), relationshipTypes: onto.rels.map(r => ({ type: r.type, domain: r.domain, range: r.range, count: r.count, declared: !!r.declared, description: r.desc || '', synonyms: r.synonyms, term_status: r.status })) },
+    ontology: { classes: [...onto.classes.values()].map(c => ({ name: c.name, parent: c.parent, description: c.desc, synonyms: c.synonyms, term_status: c.status, instances: c.count, declared: !!c.declared, properties: [...c.props.keys()] })), relationshipTypes: onto.rels.map(r => ({ type: r.type, domain: r.domain, range: r.range, count: r.count, ...(r.viaSub ? { count_including_subclasses: r.count + r.viaSub } : {}), declared: !!r.declared, ...(r.declaredAs ? { declared_as: r.declaredAs } : {}), description: r.desc || '', synonyms: r.synonyms, term_status: r.status })),
+      predicates: [...onto.rels.reduce((m, r) => { const p = m.get(r.type) || { type: r.type, count: 0, pairs: [] }; p.count += r.count; p.pairs.push({ domain: r.domain, range: r.range, count: r.count }); return m.set(r.type, p); }, new Map()).values()].sort((a, b) => b.count - a.count) },
     nodes: ents.map(e => ({ uid: uidOf(e), labels: ['Entity', typeOf(e)], properties: nodeProps(e) })),
     relationships: rels.map(r => ({ from: uidOf(S.ents.get(r.from)), to: uidOf(S.ents.get(r.to)), type: r.type, tier: r.tier, extractors: [...(r.extractors || [])], properties: relProps(r) }))
   }, null, 2);
@@ -4451,7 +5355,7 @@ function computeDiagnostics() {
     entities: live.length, relationships: rels.length,
     typed_pct: pct(typed, live.length), explicit_class_pct: pct(explicitClass, live.length),
     by_tier: byTier, co_occurrence_pct: pct(byTier.co_occurrence, rels.length), by_extractor: byX, label_guessed: labelGuessed,
-    context_classes: live.filter(isContextClass).length, schema: S.schema ? { consistency_pct: S.schema.consistency_pct, checked: S.schema.checked, outliers: S.schema.violations.length, types: S.schema.types } : null,
+    context_classes: live.filter(isContextClass).length, schema: S.schema ? { consistency_pct: S.schema.consistency_pct, checked: S.schema.checked, not_checked: S.schema.unchecked || 0, outliers: S.schema.violations.length, types: S.schema.types } : null,
     class_alignment: S.alignParents ? { ...S.alignParents } : null,
     declared: D ? { classes: Object.keys(D.classes).length, relations: D.relations.length, instances_in_declared_classes_pct: pct(live.filter(e => D.classes[typeOf(e)]).length, live.length), relationships_using_declared_names_pct: pct(rels.filter(r => dn.has(r.type)).length, nonCo) } : null,
     merges: { ...S.diag.merges }, homonyms: S.diag.homonyms, uid_collisions: S.diag.uidCollisions, scoped_identifiers: S.diag.scopedIds,
@@ -4496,6 +5400,7 @@ $('#diag').addEventListener('click', e => { const b = e.target.closest('button[d
 const T_ORG = [['Jerry Daniels', 'Elaine Dela Cruz'], ['Edward Scott', 'Elaine Dela Cruz'], ['Eliza Cain', 'Jerry Daniels'], ['Vanessa Lorriet', 'Jerry Daniels'], ['Joseph Spinelli', 'Edward Scott'], ['Paula Rand', 'Eliza Cain'], ['Tony Fresco', 'Vanessa Lorriet'], ['Julia Paige', 'Joseph Spinelli']];
 const T_PEOPLE = [['Elaine Dela Cruz', 'CEO', '*None (Top Level)*'], ['Jerry Daniels', 'VP Marketing', 'Elaine Dela Cruz'], ['Edward Scott', 'VP Operations', 'Elaine Dela Cruz'], ['Eliza Cain', 'Director, Marketing', 'Jerry Daniels'], ['Vanessa Lorriet', 'Director, Public Relations', 'Jerry Daniels'], ['Joseph Spinelli', 'Manager, Operations', 'Edward Scott'], ['Paula Rand', 'Marketing Lead', 'Eliza Cain'], ['Tony Fresco', 'Brand Strategist', 'Vanessa Lorriet'], ['Julia Paige', 'Facility Supervisor', 'Joseph Spinelli']];
 const FIXTURES = {
+  places: { 'places/places.txt': 'Larkfield Radio is a station based in Jackson, Michigan, United States. Ana Petrova is a Bulgarian concert pianist. The Canadian startup Northvale Robotics builds drones. The University of Michigan hosts its archive. Trade partners included France, Germany, Spain and Italy. Dominic Hale wrote the score for Larkfield Radio.' },
   heldOut: { 'held/overview.md': `# Brightwater Health\n\nBrightwater Health is a hospital network based in Portland. It was founded in 1998 by Elena Ruiz. Today Brightwater Health is led by Marcus Bell, its chief executive.\n\nIn 2022 Brightwater Health bought Cedar Clinic, a small practice in Salem, for $8 million. Brightwater Health did not acquire Northgate Labs.\n\nNorthgate Labs, headquartered in Seattle, makes the Pulse Monitor. The Pulse Monitor runs on the Helix Chip, which is produced by Arden Micro.`,
     'held/staff.csv': `name,role,team,employer,city\nNora Quinn,Head of Nursing,Nursing,Brightwater Health,Portland\nRavi Shah,Data Engineer,Analytics,Brightwater Health,Portland`,
     'held/notes.txt': `Orchard Foods is a grocery chain based in Leeds. Orchard Foods, registered in Manchester, sells fresh produce. Greenfield Farms is owned by Tarn Holdings. It is likely that Tarn Holdings will grow. Ruth Hale joined Tarn Holdings in 2020. She was hired by Tarn Holdings in 2020.` },
@@ -4653,7 +5558,7 @@ async function runSelfTest() {
     ok('Vanessa Lorriet HEADS Public Relations', has('Vanessa Lorriet', 'HEADS', 'Public Relations'));
     ok('Eliza Cain is not a head of Marketing (reports to Jerry inside it)', !has('Eliza Cain', 'HEADS', 'Marketing'));
     ok('Public Relations PART_OF Marketing (its head reports into Marketing)', has('Public Relations', 'PART_OF', 'Marketing'));
-    ok('Facility PART_OF Operations', has('Facility', 'PART_OF', 'Operations'));
+    ok('no department from a lone "Facility Supervisor" title; Julia Paige lands in Operations via her manager', !E('Facility') && has('Julia Paige', 'MEMBER_OF', 'Operations'));
     ok('Marketing and Operations PART_OF Polaris', has('Marketing', 'PART_OF', 'Polaris') && has('Operations', 'PART_OF', 'Polaris'));
     ok('Tony Fresco inherits Public Relations via his manager', has('Tony Fresco', 'MEMBER_OF', 'Public Relations'));
     ok('Elaine Dela Cruz LEADS Polaris', has('Elaine Dela Cruz', 'LEADS', 'Polaris'));
@@ -4849,6 +5754,9 @@ async function runSelfTest() {
     ok('BESS-02 → BatteryEnergyStorageSystem (explicit)', bess && typeOf(bess) === 'BatteryEnergyStorageSystem' && bess.typeSrc[typeOf(bess)].tier === 'explicit', bess && typeOf(bess));
     ok('F-101 LINKS_NODE N-104 (declared verb)', has('F-101', 'LINKS_NODE', 'N-104'));
     ok('Civic Plaza Storage Bank CONNECTS_TO N-104', has('Civic Plaza Storage Bank', 'CONNECTS_TO', 'N-104'));
+    ok('"Node N-104 via Feeder F-101" gives the row its own link to the feeder (CONNECTED_VIA, through the node)', has('Civic Plaza Storage Bank', 'CONNECTED_VIA', 'F-101'));
+    ok('a declared relation is not used outside its declared domain (a load does not CONNECTS_TO; schema checked against the declared ontology)', !has('Northside Cold Storage Hub', 'CONNECTS_TO', 'N-202') && S.schema.types.some(t => t.declared) && S.schema.violations.length === 0, JSON.stringify(S.schema.violations));
+    ok('"a ground fault occurs on F-101 upstream of N-104" becomes an event affecting both; ID names written consistently ("Node N-202")', [...S.ents.values()].some(e => !e.merged && /Event$/.test(typeOf(e)) && /ground fault/.test(e.name) && RELS().filter(r => R(r.from) === e.id && /^(AFFECTS|IMPACTS_ASSET)$/.test(r.type)).length === 2) && E('N-202')?.name === 'Node N-202', E('N-202')?.name);
     ok('Northside Cold Storage Hub DRAWS_POWER_FROM F-204', has('Northside Cold Storage Hub', 'DRAWS_POWER_FROM', 'F-204'));
     ok('F-101 UPSTREAM_OF N-104 from prose', has('F-101', 'UPSTREAM_OF', 'N-104'));
     ok('quantities parsed (F-101 kV 13.8, BESS MW 4)', first(E('F-101')?.props.kV) === 13.8 && first(bess?.props.MW) === 4);
@@ -5037,6 +5945,128 @@ async function runSelfTest() {
     const hoEv = (n, rx) => (E(n)?.evidence || []).some(ev => rx.test(ev.text));
     ok('"It is likely that…" is not read as a pronoun; "She" resolves only to a person', !hoEv('Greenfield Farms', /^It is likely/) && hoEv('Ruth Hale', /^She was hired/));
     ok('negated "did not acquire" stays hidden', !hoRel('Brightwater Health', 'ACQUIRED', 'Northgate Labs') && hoRel('Brightwater Health', 'ACQUIRED', 'Cedar Clinic'));
+
+    group = 'Places & nationality';
+    await load(FIXTURES.places);
+    const plRel = (a, t, b, x) => RELS().some(r => r.type === t && S.ents.get(R(r.from))?.name === a && S.ents.get(R(r.to))?.name === b && (!x || r.extractors.has(x)));
+    ok('"Jackson, Michigan, United States" → Jackson in Michigan, Michigan in United States', plRel('Jackson', 'LOCATED_IN', 'Michigan') && plRel('Michigan', 'LOCATED_IN', 'United States'));
+    ok('a list "France, Germany, Spain and Italy" is not read as places inside each other', !RELS().some(r => r.type === 'LOCATED_IN' && ['France', 'Germany', 'Spain', 'Italy'].includes(S.ents.get(R(r.from))?.name)));
+    ok('"Bulgarian concert pianist" → NATIONALITY Bulgaria, with "Bulgarian" kept as an alias', plRel('Ana Petrova', 'NATIONALITY', 'Bulgaria', 'demonym') && E('Bulgaria')?.aliases.has('Bulgarian') && !plRel('Ana Petrova', 'IS_A', 'Bulgaria'));
+    ok('"The Canadian startup Northvale Robotics" → LOCATED_IN Canada', plRel('Northvale Robotics', 'LOCATED_IN', 'Canada', 'demonym'));
+    ok('"University of Michigan" is placed in Michigan from its name', plRel('University of Michigan', 'LOCATED_IN', 'Michigan', 'place_chain'));
+    ok('chained places are derived, with the chain as evidence', RELS().some(r => r.type === 'LOCATED_IN' && S.ents.get(R(r.from))?.name === 'Larkfield Radio' && S.ents.get(R(r.to))?.name === 'United States' && r.tier === 'derived' && /Michigan is in United States/.test(r.evidence[0]?.text || '')));
+    ok('a first name like "Dominic" is not a nationality', !RELS().some(r => r.type === 'NATIONALITY' && S.ents.get(R(r.from))?.name === 'Dominic Hale'));
+
+    group = 'Schema readability';
+    await load(SAMPLE);
+    ok('"is a subsidiary of" → SUBSIDIARY_OF, not PART_OF', plRel('Ferro Dynamics', 'SUBSIDIARY_OF', 'Ironclad Group') && !plRel('Ferro Dynamics', 'PART_OF', 'Ironclad Group'));
+    ok('records of one file share its class when only a name pattern disagrees (Atlas Platform is a Project like its siblings)', ['Atlas Platform', 'Project Falcon', 'Project Ember'].every(n => typeOf(E(n) || {}) === 'Project'), ['Atlas Platform', 'Project Falcon', 'Project Ember'].map(n => typeOf(E(n) || {})).join(', '));
+    ok('a department is not counted as an organization', !isA('Department', 'Organization') && isA('Department', 'Agent'));
+    setView('ontology'); render(); await sleep(400);
+    const loops =edgesDS.get().filter(e => e.from === 'C:Organization' && e.to === 'C:Organization');
+    ok('each Organization → Organization relation gets its own loop', loops.length >= 7 && new Set(loops.map(e => e.selfReference?.angle)).size === loops.length, loops.map(e => e._t).join(', '));
+    const sch = t => edgesDS.get().find(e => e._t === t && e.from !== e.to);
+    S.layoutUser = false; S.layout = 'force'; autoLayout(); const sampleLayout = S.layout;
+    ok('a corpus without reporting lines stays in the force layout', sampleLayout === 'force', sampleLayout);
+    ok('schema links with no stated instance are marked (derived / possible)', /\(derived\)/.test(sch('HEADS')?.label || '') && /\(possible\)/.test(sch('OPERATES_IN')?.label || '') && !/\(/.test(sch('WORKS_FOR')?.label || ''), [sch('HEADS')?.label, sch('OPERATES_IN')?.label].join(' | '));
+
+    group = 'Titles, amounts & passive makers';
+    await load({ 'brief/report.md': '* **Dr. Priya Nair** leads the **Orion** team in **Denver, Colorado**. She reports directly to **Tom Reyes**, the Chief Operating Officer of **Helio Works**.\n* **Lars Berg** is the Lead Firmware Engineer at **Quanta Labs** (headquartered in **Boise, Idaho**) and designed the **Pulse-9** controller.\n* **Mia Cole**, a Senior Safety Inspector at the **National Transport Agency (NTA)**, oversaw the audit for the Tarvo trials.\n\nThe **Nimbus-OS** firmware, developed internally by **Helio Works**, runs the fleet. **Kora Minerals** operates a mine in **Tarvo, Peru**.\n\n**Helio Works** signed a $12M contract with **Ridge Freight** on March 3, 2026.\n\n1. **Navigation:** Joint review of the **Orion-3** autonomous survey platform began in **Denver, Colorado**.\n2. Due to Incident #12, delivery of **Orion-3** slipped.' });
+    const roleOf = (a, t, b) => { const A = E(a), B = E(b); const r = A && B && RELS().find(r => R(r.from) === A.id && R(r.to) === B.id && r.type === t); return r ? String(first(r.props?.role) || '') : null; };
+    ok('"X, the Chief Operating Officer of Y" → X WORKS_FOR Y with the title as role; no "of Y" / "Operating" fragments', roleOf('Tom Reyes', 'WORKS_FOR', 'Helio Works') === 'Chief Operating Officer' && !E('of Helio Works') && !E('Operating'), roleOf('Tom Reyes', 'WORKS_FOR', 'Helio Works'));
+    ok('"X is the Lead Firmware Engineer at Y" and "X, a Senior Safety Inspector at Y" → WORKS_FOR, no title-word entities', roleOf('Lars Berg', 'WORKS_FOR', 'Quanta Labs') === 'Lead Firmware Engineer' && roleOf('Mia Cole', 'WORKS_FOR', 'National Transport Agency') === 'Senior Safety Inspector' && !E('Firmware') && !E('Senior Safety Inspector'));
+    ok('"She reports directly to …" after "Dr. Priya Nair leads …" resolves to Priya', has('Priya Nair', 'REPORTS_TO', 'Tom Reyes'));
+    ok('"X (headquartered in A, B) and designed Z": X is the designer, not the place', has('Lars Berg', 'DEVELOPED', 'Pulse-9') && !RELS().some(r => r.type === 'DEVELOPED' && typeOf(S.ents.get(R(r.from))) === 'Location'));
+    ok('"Z, developed internally by Y" → Y DEVELOPED Z (not reversed)', has('Helio Works', 'DEVELOPED', 'Nimbus-OS') && !has('Nimbus-OS', 'DEVELOPED', 'Helio Works'));
+    const deal = E('Helio Works') && E('Ridge Freight') && RELS().find(r => r.type === 'AGREEMENT_WITH' && [R(r.from), R(r.to)].includes(E('Helio Works').id) && [R(r.from), R(r.to)].includes(E('Ridge Freight').id));
+    ok('"signed a $12M contract with Y" → one AGREEMENT_WITH carrying the amount; "12M" is not an entity', !!deal && /12M/.test(String(first(deal.props?.amount) || '')) && !E('12M'), deal && JSON.stringify(deal.props));
+    ok('the first place in "Tarvo, Peru" is a Location; the agency is an Organization; nobody "manages" a place', typeOf(E('Tarvo')) === 'Location' && typeOf(E('National Transport Agency')) === 'Organization' && !RELS().some(r => r.type === 'MANAGES' && typeOf(S.ents.get(R(r.to))) === 'Location'), typeOf(E('Tarvo')));
+
+    ok('"the Orion-3 autonomous survey platform" → Product; list labels ("Navigation:") and sentence starters ("Joint", "Due") are not entities; "Incident #12" keeps its number', typeOf(E('Orion-3')) === 'Product' && !E('Navigation') && !E('Joint') && !E('Due') && typeOf(E('Incident #12')) === 'Event', typeOf(E('Orion-3')) + ' / ' + typeOf(E('Incident #12')));
+    S.viewData = computeView(); const jxp = JSON.parse(toJSON()), jLinked = new Set(jxp.relationships.flatMap(r => [r.from, r.to]));
+    const locP = jxp.ontology.predicates.find(p => p.type === 'LOCATED_IN');
+    ok('JSON export: one total per relationship type with its domain/range pairs, and no unlinked one-mention Concept nodes', !!locP && locP.count === jxp.ontology.relationshipTypes.filter(r => r.type === 'LOCATED_IN').reduce((a, r) => a + r.count, 0) && locP.pairs.length >= 1 && !jxp.nodes.some(n => n.properties.class === 'Concept' && n.properties.mentions < 2 && !jLinked.has(n.uid)));
+
+    group = 'Entity / attribute / relationship tables';
+    await load({ 'notes/brief.md': '# Field Brief\n**Date:** May 2, 2026\n**Author:** Dr. Ines Halloran (Program Lead)\n\nThe **Corvid-2** relies on two modules:\n1. **Drive:** The **Helix-4** motor, built by **Brantwell Motors**.\n2. **Control:** The **Lumen-OS** v3.1 stack.\n\n**Brantwell Motors** buys copper from **Ostrava Metals** in **Lyon, France**. **Ines Halloran** (a contractor for **Brantwell Motors**) tested the rig.',
+      'notes/registry.md': 'Entity_ID,Entity_Name,Entity_Type,Attribute_Key,Attribute_Value,Related_Entity_ID,Relationship_Type,Source_Reference\nX-1,Brantwell Motors,Organization,Headquarters,"Leeds, England",X-3,DEVELOPS,Ledger\nX-2,Dr. Ines Halloran,Person,Role,Program Lead,X-1,EMPLOYED_BY,HR\nX-3,Corvid-2,Product,Category,Survey Drone,X-4,USES_COMPONENT,BOM\nX-4,Helix-4,Component,Torque,40 Nm,X-1,MANUFACTURED_BY,BOM\nX-5,Lumen-OS,Software,Current_Version,v3.1,X-1,DEVELOPED_BY,Repo\nX-6,Northgate Aviation Board,Organization,Abbreviation,NAB,X-3,CERTIFIED,Compliance' });
+    const tdoc = S.docs.find(d => /registry/.test(d.name));
+    ok('a CSV saved as .md is read as a table, and the long entity/attribute/relationship layout gives one node per ID (no "X-1" or "DEVELOPS" nodes)', (tdoc?.tables || []).length === 1 && !E('X-1') && !E('DEVELOPS') && !E('Headquarters') && E('Helix-4')?.props.torque === '40 Nm', tdoc?.status);
+    ok('Related_Entity_ID resolves to names; *_BY types are turned around (Brantwell MANUFACTURES Helix-4, Brantwell DEVELOPED Lumen-OS); EMPLOYED_BY → WORKS_FOR', has('Brantwell Motors', 'MANUFACTURES', 'Helix-4') && has('Brantwell Motors', 'DEVELOPED', 'Lumen-OS') && has('Ines Halloran', 'WORKS_FOR', 'Brantwell Motors') && has('Brantwell Motors', 'DEVELOPED', 'Corvid-2'));
+    ok('"Dr. Ines Halloran" in the table merges with "Ines Halloran" in the text; an Abbreviation becomes an alias; Headquarters becomes LOCATED_IN', !!E('Ines Halloran') && E('Ines Halloran').docs.size === 2 && !!E('NAB') && E('NAB') === E('Northgate Aviation Board') && has('Brantwell Motors', 'LOCATED_IN', 'Leeds'));
+    ok('Component / Software classes sit under Product in the ontology', PARENT.Software === 'Product' && PARENT.Component === 'Product' && typeOf(E('Lumen-OS')) === 'Software');
+    const fdoc = [...S.ents.values()].find(e => e.isDoc && /brief/.test(e.name));
+    ok('report header lines become document properties and the Author is linked to the document', fdoc?.props.date === 'May 2, 2026' && RELS().some(r => r.type === 'AUTHORED' && R(r.from) === E('Ines Halloran')?.id && R(r.to) === fdoc.id), JSON.stringify(fdoc?.props));
+    ok('"X relies on two modules:" links X to each list item; a version after a name is kept ("v3.1"); "Y in <place>" → LOCATED_IN; "(a contractor for Y)" names the link', RELS().some(r => R(r.from) === E('Corvid-2')?.id && R(r.to) === E('Lumen-OS')?.id) && [].concat(E('Lumen-OS')?.props.versions || []).includes('v3.1') && has('Ostrava Metals', 'LOCATED_IN', 'Lyon') && has('Ines Halloran', 'CONTRACTOR_FOR', 'Brantwell Motors'));
+    ok('"Y buys copper from Z" → Z SUPPLIES Y, not an acquisition; "(Program Lead)" is a title, not an entity', has('Ostrava Metals', 'SUPPLIES', 'Brantwell Motors') && !RELS().some(r => r.type === 'ACQUIRED') && !E('Program'));
+    await load({ 'notes/roster.md': '# Roster\n\n| Entity_ID | Entity_Name | Entity_Type | Attribute_Key | Attribute_Value | Related_Entity_ID | Relationship_Type |\n|---|---|---|---|---|---|---|\n| E1 | Tarn Robotics | Organization | Headquarters | Oslo, Norway | E2 | EMPLOYS |\n| E2 | Mira Holm | Person | Role | CTO | E9 | MENTORS |\n| E3 | Tarn Robotics AS | Organization | Ticker | TRN | E1 | SAME_AS |',
+      'notes/suppliers.txt': 'Name;Type;Property;Value;Related To;Relation\nKestrel Foods;Organization;Founded;1998;Harbor Grain;SUPPLIED_BY\nNadia Okafor;Person;Title;Buyer;Kestrel Foods;EMPLOYED_BY',
+      'notes/plain.md': 'Apples, pears, plums\nWe met Jane, Tom, and Rita.\nThen Acme, Globex, and Initech signed.\nLater, quietly, it ended.',
+      'notes/memo.md': 'Prepared by: Omar Haddad, Head of Procurement\n\nOmar Haddad oversees supply for Fenwick Energy. Ángela Müller works for Øresund Logistik. The Sólo-5 controller is built by Brask Industrial.' });
+    ok('a markdown table in the long layout and a semicolon table with a "Related To" column both give named links; SAME_AS merges; an unknown ID is skipped and logged', has('Mira Holm', 'WORKS_FOR', 'Tarn Robotics') && E('Tarn Robotics AS') === E('Tarn Robotics') && !E('E1') && has('Harbor Grain', 'SUPPLIES', 'Kestrel Foods') && has('Nadia Okafor', 'WORKS_FOR', 'Kestrel Foods') && S.diag.danglingIds >= 1);
+    ok('prose lines with commas are not read as a table', !(S.docs.find(d => /plain/.test(d.name))?.tables || []).length && !E('We met Jane'));
+    ok('accented names are kept whole (Ángela Müller, Øresund Logistik, Sólo-5); "Prepared by:" makes no record node; "oversees supply for" is not SUPPLIES', has('Ángela Müller', 'WORKS_FOR', 'Øresund Logistik') && has('Brask Industrial', 'DEVELOPED', 'Sólo-5') && ![...S.ents.values()].some(e => !e.merged && /Head of Procurement/.test(e.name)) && !has('Omar Haddad', 'SUPPLIES', 'Fenwick Energy'));
+
+    group = 'Languages, incidents & loose places';
+    await load({ 'ops/review.md': '# Ops Review\n\n## 1. Build\nThe **Talon-OS** firmware, developed internally by **Kerro Systems** using the **Zig** programming language, ships next month. **Ana Lund** works for **Pirkko Data** in Tampere.\n\n## 2. Event Log: Fault #77\nOn **March 4, 2026**, Rig **TX-9** (a prototype of the **Talon** drone) suffered a power loss during a cold test in **Oslo, Norway**.\n\nDue to Incident #77, shipping slipped. **Ana Lund** works for **Pirkko Data** in Sales.',
+      'ops/ids.csv': 'Entity_ID,Entity_Name,Entity_Type,Related_Entity_ID,Relationship_Type\nK1,Kerro Systems,Organization,,\nK2,Kerro Systems Oy,Organization,K1,SAME_AS' });
+    ok('"developed by Y using the Z programming language" → product WRITTEN_IN Z (a ProgrammingLanguage), not Y USES Z', has('Talon-OS', 'WRITTEN_IN', 'Zig') && typeOf(E('Zig')) === 'ProgrammingLanguage' && !has('Kerro Systems', 'USES', 'Zig'), typeOf(E('Zig')));
+    const inc = E('Incident #77');
+    ok('an incident named in a section heading is linked to what its first sentence says happened, and gets the date', !!inc && RELS().some(r => r.type === 'INVOLVES' && R(r.from) === inc.id && /TX-9/.test(S.ents.get(R(r.to)).name)) && has('Incident #77', 'OCCURRED_IN', 'Oslo') && inc.props.date === 'March 4, 2026', inc && JSON.stringify(inc.props));
+    ok('"works for X in Tampere" types an unknown town as a place; "in Sales" does not; SAME_AS keeps the referenced name', has('Pirkko Data', 'LOCATED_IN', 'Tampere') && typeOf(E('Sales')) !== 'Location' && E('Kerro Systems Oy') === E('Kerro Systems') && E('Kerro Systems').name === 'Kerro Systems');
+
+    group = 'Places read through teams, offices and sites';
+    await load({ 'team/notes.md': 'Dr. Hana Veld leads the Kestrel-3 firmware team in Tartu, Estonia.\nYusuf Demir runs the Izmir office of Brannock Labs.\n**Tomás Rivera** heads the data science group at Lyon.\nMarta Kovač joined the Zagreb studio in 2021.\nWestmark Group opened a new assembly plant in Ohio last year.\nBen Ito praised the Paris team.\nAcme Corp sold the Tulsa plant to Globex Inc in 2020.\nTom Hale tested the Orion drone in Nevada.\nUma Rao leads the Corvid team and reports to Dev Shah.\nJo Park leads the Marketing team.' });
+    const via = (a, t, b) => { const A = E(a), B = E(b); const r = A && B && RELS().find(r => R(r.from) === A.id && R(r.to) === B.id && r.type === t); return r ? String(r.props?.via || '') : null; };
+    ok('"X leads the … team in P" / "runs the P office" / "heads the … group at P" / "joined the P studio" → X LOCATED_IN P, with the team or office kept as "via"', via('Hana Veld', 'LOCATED_IN', 'Tartu') === 'Kestrel-3 firmware team' && via('Yusuf Demir', 'LOCATED_IN', 'Izmir') === 'Izmir office' && !!E('Lyon') && typeOf(E('Lyon')) === 'Location' && has('Tomás Rivera', 'LOCATED_IN', 'Lyon') && has('Marta Kovač', 'LOCATED_IN', 'Zagreb') && !has('Marta Kovač', 'WORKS_FOR', 'Zagreb'));
+    ok('a company that "opened a plant in P" OPERATES_IN P; "leads the X team" is LEADS with the team named, and the team name is not the one who reports', has('Westmark Group', 'OPERATES_IN', 'Ohio') && via('Hana Veld', 'LEADS', 'Kestrel-3') === 'Kestrel-3 firmware team' && via('Uma Rao', 'LEADS', 'Corvid') === 'Corvid team' && has('Uma Rao', 'REPORTS_TO', 'Dev Shah') && !RELS().some(r => R(r.from) === E('Corvid')?.id && r.type === 'REPORTS_TO'));
+    ok('a name that only describes a team or plant ("praised the Paris team", "sold the Tulsa plant") is not the verb\'s object; testing something in P does not place the tester; "the Marketing team" is not a place', !RELS().some(r => R(r.to) === E('Paris')?.id && R(r.from) === E('Ben Ito')?.id) && !RELS().some(r => R(r.to) === E('Tulsa')?.id && r.type === 'SUPPLIES') && !has('Tom Hale', 'LOCATED_IN', 'Nevada') && (!E('Marketing') || typeOf(E('Marketing')) !== 'Location'));
+
+    group = 'Activities without a proper name';
+    await load({ 'ops/log.md': '# Plant Log\n\n## 3. Fault #12\nOn **April 3, 2026**, Rig **TX-9** (a prototype of the **Talon** drone) suffered a power loss during a cold test in **Oslo, Norway**.\n* **Nadia Okafor**, a Senior Quality Auditor at the **Northern Rail Authority (NRA)**, oversaw the compliance audit for the Oslo trials.\n* Joint investigation by Dr. Hana Veld and Yusuf Demir revealed a firmware fault in **Lumen-OS** v3.1.\n* **Nadia Okafor** signed off on the safety clearance two days later, on **April 9, 2026**.\n\nBureau Kessel carried out the quarterly safety inspection at the Gdansk shipyard. Tom Hale reviewed the plan with Ana Ruiz. Acme Corp issued a statement about the merger.' });
+    const actRel = (a, t, b) => { const A = E(a), B = E(b); return !!A && !!B && typeOf(B) === 'Activity' && RELS().some(r => R(r.from) === A.id && R(r.to) === B.id && r.type === t); };
+    ok('"X, a <title> at Y, oversaw the <activity> for Z" / "signed off on the <activity>" / "<activity> by A and B" → Activity nodes linked to who did them', actRel('Nadia Okafor', 'OVERSAW', 'compliance audit') && actRel('Nadia Okafor', 'APPROVED', 'safety clearance') && actRel('Hana Veld', 'CONDUCTED', 'joint investigation') && actRel('Yusuf Demir', 'CONDUCTED', 'joint investigation') && actRel('Bureau Kessel', 'CONDUCTED', 'quarterly safety inspection') && has('Nadia Okafor', 'WORKS_FOR', 'Northern Rail Authority'));
+    ok('activities carry what they concern, where and when, and sit under the incident their section is about', has('compliance audit', 'OCCURRED_IN', 'Oslo') && has('joint investigation', 'CONCERNS', 'Lumen-OS') && E('safety clearance')?.props.date === 'April 9, 2026' && has('safety clearance', 'PART_OF', 'Fault #12') && has('quarterly safety inspection', 'OCCURRED_IN', 'Gdansk'), JSON.stringify(E('safety clearance')?.props));
+    ok('ordinary objects ("reviewed the plan", "issued a statement") make no activity', !E('plan') && !E('statement') && [...S.ents.values()].filter(e => !e.merged && typeOf(e) === 'Activity').length === 4);
+
+    group = 'Unnamed events, groups, rules and cell traits';
+    await load({ 'ops/water.md': '## Pump Register\n\nTable 2 lists the assets of the Riverside Waterworks site.\n\n| Asset ID | Name | Kind | Location | Duty & Notes |\n| --- | --- | --- | --- | --- |\n| PMP-01 | Intake Pump Alpha | Pump | Between Basin B-1 and Basin B-2 | Normally closed bypass; frequency-controlled |\n| PMP-02 | Booster Pump Beta | Pump | Basin B-2 | dispatchable during droughts; black-start capable |\n\nA pipe burst hit Basin B-2 on May 2, 2026. A fire broke out at the Kessel plant. A task force comprising Mira Holt and Omar Haddad reviewed the response. Operators must not restart PMP-02 until the pressure test is complete. Crews should drain Basin B-1 before flushing Basin B-2.\n\nTom Hale reviewed the plan with Ana Ruiz before leaving the office. Sales fell after a delay in shipping. We should finish the report before Friday.' });
+    const pb = E('Booster Pump Beta'), pa = E('Intake Pump Alpha');
+    ok('descriptive table cells become queryable fields ("normally closed", "black-start capable", "dispatchable during droughts", "frequency-controlled")', first(pa?.props.normal_state) === 'closed' && pa?.props.frequency_controlled === true && pb?.props.black_start_capable === true && pb?.props.dispatchable === true && pb?.props.dispatchable_when === 'droughts', JSON.stringify([pa?.props, pb?.props]));
+    ok('"Between A and B" in a row is one join (A TIED_TO B via the row) and rows sit under what the table caption names', RELS().some(r => r.type === 'TIED_TO' && first(r.props.via) === 'Intake Pump Alpha' && first(r.props.normal_state) === 'closed') && has('Intake Pump Alpha', 'PART_OF', 'Riverside Waterworks') && has('Booster Pump Beta', 'PART_OF', 'Riverside Waterworks'));
+    const evs = [...S.ents.values()].filter(e => !e.merged && typeOf(e) === 'Event');
+    ok('unnamed events ("a pipe burst hit X", "a fire broke out at the Y plant") become Event nodes linked to what they hit, where and when', evs.some(e => /burst/.test(e.name) && e.props.date === 'May 2, 2026' && RELS().some(r => R(r.from) === e.id && r.type === 'AFFECTS' && S.ents.get(R(r.to))?.name === 'Basin B-2')) && evs.some(e => /^fire/.test(e.name) && RELS().some(r => R(r.from) === e.id && r.type === 'OCCURRED_IN')), evs.map(e => e.name).join(' | '));
+    const rules = [...S.ents.values()].filter(e => !e.merged && typeOf(e) === 'Rule');
+    ok('groups ("a task force comprising A and B") and rules ("must not X until Y", "X before Y") become nodes linked to what they cover', has('Mira Holt', 'MEMBER_OF', 'task force of Mira Holt and Omar Haddad') && rules.length === 2 && rules.some(r => r.props.kind === 'sequence' && RELS().some(x => R(x.from) === r.id && x.type === 'APPLIES_TO' && first(x.props.step) === 2)) && rules.some(r => r.props.kind === 'precondition'), rules.map(e => e.name).join(' | '));
+    ok('ordinary "before / after" sentences make no rule or event', !rules.some(r => /report|office|plan/.test(r.name)) && !evs.some(e => /delay/.test(e.name)));
+
+    group = 'Scenarios, equations, sites and shared IDs';
+    await load({ 'plant/DOC-77 register.md': 'Document Code: DOC-77\n\nTable 3 lists the assets of the Harlow Bay campus.\n\n| Asset ID | Name | Kind | Hookup |\n| --- | --- | --- | --- |\n| CH-01 | North Chiller | Chiller | Loop L-1 via Header H-7 |\n| CH-02 | South Chiller | Chiller | Loop L-2 via Header H-7 |\n\nIf a leak occurs on Header H-7, operators should isolate Loop L-1 before draining Loop L-2.\n\nFor a cooling loop comprising CH-01 and CH-02, heat balance can be expressed as:\n\n$$ Q_in = Q_out + Q_loss $$\n\nwhere supplied heat Q_in, rejected heat Q_out and pipe losses Q_loss must match at steady state.', 'site/walk.md': '# Walkdown\n\nTechs checked CH-01 and Header H-7 on Monday.', 'misc/zoo.md': '# Zoo\n\nThe keeper fed animal CH-02 in pen K-9.' });
+    const leak = [...S.ents.values()].find(e => !e.merged && /^leak on/.test(e.name));
+    ok('links from a "When/If…" event are marked possible, not fact; the table caption names a site that gets typed', !!leak && RELS().filter(r => R(r.from) === leak.id).every(r => relAssertion(r) === 'speculative') && /^(Site|Location)$/.test(typeOf(E('Harlow Bay'))) && has('North Chiller', 'PART_OF', 'Harlow Bay'), leak && RELS().filter(r => R(r.from) === leak.id).map(relAssertion).join(','));
+    const eq = E('heat balance equation');
+    ok('a display equation becomes a node with its expression, variables and what it applies to', !!eq && /Q_in = Q_out/.test(eq.props.expression) && (eq.props.variables || []).includes('Q_in: supplied heat') && RELS().some(r => R(r.from) === eq.id && r.type === 'APPLIES_TO'), JSON.stringify(eq?.props));
+    ok('the same IDs in another source merge (two shared IDs), a lone coincidental ID does not', RELS().some(r => R(r.from) === E('North Chiller')?.id && R(r.to) === E('Header H-7')?.id) && E('Header H-7')?.docs.size === 2 && [...S.ents.values()].filter(e => !e.merged && [e.name, ...e.aliases].includes('CH-02')).length === 2);
+
+    await load({ 'drill/a.md': '## Outage drill\n\nA power outage hit Ward C on May 2, 2026. A task force comprising Mira Holt and Omar Haddad led the response. Staff must not restart Pump P-12 until the pressure test is complete.\n\n## Unrelated\n\nNurses should check Ward B before discharging patients from Ward C.\n\n## Log\n\nA fire broke out at the Kessel plant. A flood hit Basin B-2. Crews must not drain Basin B-2 until the survey is complete.' });
+    const sl = RELS().filter(r => /^(FORMED_DURING|RESPONDS_TO|APPLIES_DURING)$/.test(r.type)).map(r => S.ents.get(R(r.from)).name + '>' + S.ents.get(R(r.to)).name);
+    ok('a group or rule described after the one event in its section is linked to it; other sections and two-event sections are left alone', sl.length === 2 && sl.every(x => /power outage/.test(x)), sl.join(' | '));
+
+    group = 'Org chart cleanup';
+    await load({ 'cards/staff.csv': 'name,title,company,badge_no,phone,email,reports_to\nRhea Vance,CEO,ORBITRA,0020101,000-555-1001,vance@orbitra.com,\nTom Hale,VP Sales,ORBITRA,0020102,000-555-1002,hale@orbitra.com,Rhea Vance\nAna Ruiz,Director of Sales,ORBITRA,0020103,000-555-1003,ruiz@orbitra.com,Tom Hale\nBen Ito,Sales Associate,ORBITRA,00201040,000-555-1004,ito@orbitra.com,Ana Ruiz\nCara Moss,Warehouse Supervisor,ORBITRA,0020105,1000:555-1005,moss@orbitra.com,Tom Hale\nDev Rao,Account Manager,ORBITRA,0020106,000-555-1006,rao@orbitra.com,Ana Ruiz' });
+    const rv = n => String([].concat(E(n)?.props.needs_review || []).join(' | '));
+    ok('a value that breaks its siblings\' format is marked needs_review (8-digit badge, "1000:" phone), the rest are not', /badge_no "00201040"/.test(rv('Ben Ito')) && /phone "1000:555-1005"/.test(rv('Cara Moss')) && ['Rhea Vance', 'Tom Hale', 'Ana Ruiz', 'Dev Rao'].every(n => !rv(n)), rv('Ben Ito') + ' / ' + rv('Cara Moss'));
+    ok('no department from a lone "Warehouse Supervisor" title', !E('Warehouse') && has('Cara Moss', 'MEMBER_OF', 'Sales'));
+    ok('a company written in capitals that matches its e-mail domain is shown as "Orbitra", with "ORBITRA" kept as an alias', !!E('Orbitra') && E('Orbitra').name === 'Orbitra' && E('Orbitra').aliases.has('ORBITRA'), E('Orbitra')?.name);
+    S.layoutUser = false; S.layout = 'force'; autoLayout(); const orgLayout = S.layout;
+    ok('mostly reporting lines → opens in the hierarchy layout', orgLayout === 'hier', orgLayout);
+    const ochE = RELS().filter(r => r.type !== 'MENTIONS').map(r => ({ from: R(r.from), to: R(r.to), _t: r.type })), och = hierLevels(live().map(e => ({ id: e.id })), ochE), L = n => och.get(E(n)?.id);
+    ok('org-chart hierarchy: one row per reporting level, each unit on its head\'s row, the company on the CEO\'s row', L('Rhea Vance') === 0 && L('Tom Hale') === 1 && L('Ana Ruiz') === 2 && L('Ben Ito') === 3 && L('Sales') === L('Tom Hale') && L('Orbitra') === L('Rhea Vance'), JSON.stringify(['Rhea Vance', 'Tom Hale', 'Ana Ruiz', 'Ben Ito', 'Sales', 'Orbitra'].map(L)));
+    S.layout = 'force'; $('#tLayout').textContent = 'Layout: force';
+    S.viewData = computeView(); setView('kg'); render(); await sleep(400);
+    const kgE = edgesDS.get(), idOf = n => 'E:' + E(n)?.id, dup = (a, t, b) => kgE.some(e => e._t === t && e.from === idOf(a) && e.to === idOf(b));
+    ok('the KG view drops MEMBER_OF / WORKS_FOR where HEADS / LEADS already join the same pair (data kept)', dup('Tom Hale', 'HEADS', 'Sales') && !dup('Tom Hale', 'MEMBER_OF', 'Sales') && has('Tom Hale', 'MEMBER_OF', 'Sales') && dup('Rhea Vance', 'LEADS', 'Orbitra') && !dup('Rhea Vance', 'WORKS_FOR', 'Orbitra'));
+    setView('ontology');
 
     group = 'Routing';
     await load({ 'r/only-table.md': FIXTURES.orgMarkdown['org/llm-output.md'], 'r/prose.txt': FIXTURES.orgText1['org/v1.txt'] });
@@ -5276,7 +6306,7 @@ $('#chipX').onclick = () => { S.focus = null; render(); };
 $('#tFit').onclick = () => network && network.fit({ animation: { duration: 500 } });
 $('#tZoomIn').onclick = () => zoomBy(1.35);
 $('#tZoomOut').onclick = () => zoomBy(1 / 1.35);
-$('#tLayout').onclick = () => { S.layout = S.layout === 'force' ? 'hier' : 'force'; $('#tLayout').textContent = 'Layout: ' + (S.layout === 'force' ? 'force' : 'hierarchy'); render(); };
+$('#tLayout').onclick = () => { S.layoutUser = true; S.layout =S.layout === 'force' ? 'hier' : 'force'; $('#tLayout').textContent = 'Layout: ' + (S.layout === 'force' ? 'force' : 'hierarchy'); render(); };
 $('#tFull').onclick = () => setFull(!S.full);
 $('#tSnap').onclick = () => saveSnapshot();
 $('#tTax').onclick = () => setView('taxonomy');
