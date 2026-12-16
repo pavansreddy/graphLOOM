@@ -461,7 +461,7 @@ async function breathe(label, i, n) {
   await yieldNow(); lastYield = performance.now();
 }
 
-const STOP = new Set(('a an the this that these those it its in on at by for from with and or but if when while as after before during however also there here we our you your they their he she his her him i my me us them what which who whom where why how all some any each every no not one two three four five new first last more most other such many much yes so then than thus therefore meanwhile moreover furthermore today yesterday tomorrow according since until because although though whereas both either neither our ours please note see figure table section chapter page click step overview summary introduction conclusion appendix contents total update notes note version draft final background goal goals key next additionally finally first second third once now still just only even about into over under via per across among between within without upon onto toward towards be is are was were been being has have had do does did will would can could should may might must shall let lets').split(' '));
+const STOP = new Set(('later earlier meanwhile subsequently afterwards a an the this that these those it its in on at by for from with and or but if when while as after before during however also there here we our you your they their he she his her him i my me us them what which who whom where why how all some any each every no not one two three four five new first last more most other such many much yes so then than thus therefore meanwhile moreover furthermore today yesterday tomorrow according since until because although though whereas both either neither our ours please note see figure table section chapter page click step overview summary introduction conclusion appendix contents total update notes note version draft final background goal goals key next additionally finally first second third once now still just only even about into over under via per across among between within without upon onto toward towards be is are was were been being has have had do does did will would can could should may might must shall let lets').split(' '));
 const MONTHS = new Set('january february march april may june july august september october november december jan feb mar apr jun jul aug sep sept oct nov dec'.split(' '));
 const DAYS = new Set('monday tuesday wednesday thursday friday saturday sunday mon tue tues wed thu thur thurs fri sat sun'.split(' '));
 const HONOR = new Set('mr mrs ms mx miss dr prof professor doctor sir dame lord lady rev reverend hon judge justice capt captain col gen lt sgt rabbi imam'.split(' '));
@@ -478,10 +478,10 @@ const PLACE_LIST = ['united states','united kingdom','south africa','new zealand
 PLACE_LIST.forEach(p => PLACES.add(p));
 const FIRST = new Set('james john robert michael william david richard joseph thomas charles christopher daniel matthew anthony mark donald steven paul andrew joshua kenneth kevin brian george timothy ronald edward jason jeffrey ryan jacob gary nicholas eric jonathan stephen larry justin scott brandon benjamin samuel gregory alexander frank patrick raymond jack dennis jerry tyler aaron jose adam nathan henry douglas zachary peter kyle noah ethan jeremy walter christian keith roger terry austin sean gerald carl harold dylan arthur lawrence jordan jesse bryan billy bruce gabriel joe logan alan juan albert willie elijah wayne randy vincent mary patricia jennifer linda elizabeth barbara susan jessica sarah karen lisa nancy betty margaret sandra ashley kimberly emily donna michelle carol amanda dorothy melissa deborah stephanie rebecca sharon laura cynthia kathleen amy angela shirley anna brenda pamela emma nicole helen samantha katherine christine debra rachel carolyn janet catherine maria heather diane ruth julie olivia joyce virginia victoria kelly lauren christina joan evelyn judith megan andrea cheryl hannah jacqueline martha gloria teresa ann sara madison frances kathryn janice jean abigail alice judy sophia grace denise amber doris marilyn danielle beverly isabella theresa diana natalie brittany charlotte marie kayla alexis lori maya priya omar lena diego sam samir ravi raj rahul arjun anil sunil amit vijay suresh ramesh pavan anita sunita neha pooja kavya deepa aisha fatima ahmed mohammed muhammad ali hassan yusuf ibrahim mustafa wei li ming jun hui yan xin jing chen hiroshi yuki kenji akira takashi sakura min ji seo hyun carlos luis jorge miguel pedro ana lucia sofia elena marco luca giulia francesco hans klaus jurgen lars sven ingrid olga ivan dmitri sergei natasha jensen satya sundar elon tim sam mark bill steve larry sergey jeff lisa ginni marissa sheryl reed'.split(' '));
 const RX = {
-  org: /\b(inc|corp|corporation|company|co|llc|ltd|plc|gmbh|ag|group|holdings|bank|bancorp|university|college|institute|school|academy|foundation|agency|department|ministry|association|society|council|committee|commission|authority|labs?|laboratory|laboratories|technologies|systems|solutions|partners|ventures|capital|airlines|airways|motors|pharma\w*|therapeutics|hospital|clinic|museum|federation|union|studios|media|networks|robotics|logistics|dynamics|semiconductors?|electronics|energy|aerospace|industries|enterprises|consulting|analytics|trust|farms|foods|bakery|bakeries|brewery|breweries|winery|wineries|pharmacy|pharmacies|insurance|bureau|office|administration|works|organization|organisation|corps|alliance|consortium|coalition|fund|team|squad|crew|tribe|guild)\b/i,
+  org: /\b(inc|corp|corporation|company|co|llc|ltd|plc|gmbh|ag|group|holdings|bank|bancorp|university|college|institute|school|academy|foundation|agency|department|ministry|association|society|council|committee|commission|authority|labs?|laboratory|laboratories|technologies|systems|solutions|partners|ventures|capital|airlines|airways|motors|pharma\w*|therapeutics|hospital|clinic|museum|federation|union|studios|media|networks|robotics|logistics|dynamics|semiconductors?|electronics|energy|aerospace|industries|services|utilities|refining|chemicals|petroleum|petrochem\w*|minerals|mining|resources|shipping|pipelines|enterprises|consulting|analytics|trust|farms|foods|bakery|bakeries|brewery|breweries|winery|wineries|pharmacy|pharmacies|insurance|bureau|office|administration|works|organization|organisation|corps|alliance|consortium|coalition|fund|team|squad|crew|tribe|guild)\b/i,
   loc: /\b(city|county|state|province|river|lake|mountains?|mount|island|islands|valley|street|st|avenue|ave|road|rd|boulevard|park|bay|ocean|sea|region|district|airport|harbor|harbour|coast|desert|peninsula|canyon|campus|square|plaza|village|town|facility|test site|proving grounds?|spaceport|air base|naval base)\b$/i,
   event: /\b(conference|summit|festival|war|election|olympics|championship|expo|forum|meeting|symposium|workshop|webinar|hackathon|keynote|cup|games|convention|gala|ceremony|tournament|launch event|gtc|ces|re:invent)\b/i,
-  doc: /\b(act|law|report|policy|paper|standard|agreement|treaty|contract|guidelines?|specification|spec|whitepaper|regulation|bill|charter|manual|handbook|rfc|iso|memo|proposal|thesis|article)\b/i,
+  doc: /\b(act|law|report|policy|paper|standard|agreement|treaty|contract|guidelines?|specification|spec|whitepaper|regulation|bill|charter|manual|handbook|rfc|iso|memo|proposal|thesis|article|log|logbook|ledger|journal)\b/i,
   project: /\b(project|program|programme|initiative|mission|campaign|plan|strategy|roadmap|pilot)\b/i,
   product: /\b(platform|framework|model|engine|api|sdk|gpu|cpu|tpu|chip|chips|processor|database|db|os|app|application|cloud|suite|toolkit|library|server|service|device|phone|laptop|car|vehicle|drone|robot|sensor|software|system|tool|module|plugin|extension|protocol|language|algorithm|network|llm|transformer|dataset|benchmark)$/i
 };
@@ -493,6 +493,8 @@ function classify(name, prevWord) {
   const l = name.toLowerCase(), w = name.split(/\s+/);
   if (prevWord && HONOR.has(prevWord.toLowerCase().replace(/\.$/,''))) return 'Person';
   if (isCodeLike(name)) return STD_RX.test(name) ? 'Standard' : null;
+  if (/^[A-Z][\w'-]*(?: [A-Z][\w'-]*)* & [A-Z][\w'-]*(?: [A-Z][\w'-]*)*$/.test(name) && !isCodeLike(w[w.length - 1]) && !MATERIAL_RX.test(w[w.length - 1]) && !EQUIP_RX.test(w[w.length - 1])) return 'Organization';
+  if (w.length > 2 && tagCode(w[w.length - 1]) && !isCodeLike(w[w.length - 2])) { if (CONTAM_RX.test(w[w.length - 2])) return 'Contaminant'; if (EXCURSION_RX.test(w[w.length - 2])) return 'Incident'; }
   if (KNOWN_ORG.has(l)) return 'Organization';
   if (PLACES.has(l)) return 'Location';
   if (RX.event.test(name)) return 'Event';
@@ -502,6 +504,7 @@ function classify(name, prevWord) {
   if (RX.loc.test(name) && w.length > 1) return 'Location';
   if (/^(san|santa|los|las|fort|port|mount|lake|st\.?|saint|north|south|east|west)\s/i.test(name) && w.length <= 3 && !RX.product.test(name)) return 'Location';
   if (STD_RX.test(name)) return 'Standard';
+  { const fhw = [...w].reverse().find(x => !/^(?:\d+[A-Za-z]?|[A-Z]|[IVX]+|#\d+)$/.test(x) && !isCodeLike(x)); if (fhw && (w.length > 2 && fhw !== w[0] && (FACILITY_HEAD.test(fhw) || EQUIP_RX.test(fhw)) || w.length === 2 && fhw === w[0] && EQUIP_RX.test(fhw) && isCodeLike(w[1])) && /\d|[A-Z]{2}/.test(w[w.length - 1]) && !/^(Business|Product|Time|Dead|Head|Guide|Base|Hot|Help|Org|Measure|Measurement|Storage|Power|Transmission|Distribution|Service|Sales|Support|Customer|Research|Strategic|Operating|Bus|Train|Metro|Subway|Tram)$/.test(w[0])) return 'Facility'; }
   if (w.length >= 2 && ID_TOKEN.test(w[w.length - 1]) && /^[A-Z][a-z]+$/.test(w[w.length - 2])) { const tw = w[w.length - 2]; return classForWord(tw) || (ASSET_WORDS.test(tw) ? pascal(tw) : null); }
   if (/^[A-Z0-9]{1,6}(-[A-Z0-9]{1,6})+$/.test(name)) return null;
   { const hm = name.match(/^([A-Z][a-z]+) #\d+$/); if (hm) return /^(incident|anomaly|issue|ticket|bug|defect|case|outage|event|alert|failure|accident|breach)$/i.test(hm[1]) ? 'Event' : (classForWord(hm[1]) || null); }
@@ -515,10 +518,13 @@ function looksLikePersonName(name) {
   if (KNOWN_ORG.has(l) || PLACES.has(l)) return false;
   if (FIRST.has(l.split(' ')[0])) return true;
   if (PLACES.has(l.split(' ')[0])) return false;
+  if (THING_HEAD.test(l.split(' ').pop())) return false;
   return !(RX.org.test(name) || RX.loc.test(name) || RX.product.test(name) || RX.event.test(name) || RX.project.test(name) || RX.doc.test(name));
 }
+const THING_HEAD = /^(cell|bay|train|line|plant|site|unit|station|yard|room|wing|floor|building|cent(?:er|re)|facility|depot|warehouse|terminal|dock|hangar|refinery|reactor|furnace|boiler|pump|valve|tank|loop|rig|cluster|zone|sector|program(?:me)?|project|initiative|materials|labs?|laborator(?:y|ies)|systems|solutions|industries|technologies|dynamics|robotics|holdings|ventures|services|group|team|board|council|committee|office|division|department|bench|cabinet|panel|feeder|substation|grid|array|module|platform|pipeline|network|campus|works|foundry|factory|workshop)$/;
 const gazHit = name => { const l = name.toLowerCase(); return KNOWN_ORG.has(l) || PLACES.has(l) || FIRST.has(l.split(' ')[0]) && l.includes(' '); };
 
+const NOUN_PLURAL = /(?:[^e]ors|ists|ians|ments|tions|sions|ities|ships|ologies|eers|ators|holders|owners|users|members|workers|managers|engineers|operators|customers|partners|vendors|suppliers)$/;
 const RULES = [
   [/\breport(s|ed|ing)?\b(?:\s+[a-z]+){0,2}\s+to\b/, 'REPORTS_TO'],
   [/\b(managed|supervised|overseen|led|headed|directed|coached|mentored|run) by\b/, 'MANAGES', true],
@@ -528,7 +534,8 @@ const RULES = [
   [/\b(hires|hired|employs|recruits|recruited|appoints|appointed|onboarded|onboards|contracts|contracted|retains|retained)\b/, 'WORKS_FOR', true],
   [/\bupstream (of|from)\b/, 'UPSTREAM_OF'],
   [/\bdownstream (of|from)\b/, 'DOWNSTREAM_OF'],
-  [/\b(fed|powered|energi[sz]ed) (by|from)\b/, 'FEEDS', true],
+  [/\b(fed|powered|energi[sz]ed) (by|from)\b|\b(?:primary|main|normal|backup|alternate|secondary|its|their)?\s*(?:power\s+)?(?:feed|supply)\s+from\b/, 'FEEDS', true],
+  [/\b(isolat(?:es|ed|ing)|disconnect(?:s|ed|ing)|de-?energi[sz](?:es|ed|ing))\b(?!\s+(?:by|from)\b)/, 'ISOLATES'],
   [/\b(supplied|provided|sourced|delivered)(?:\s+[a-z]+ly)? by\b|\b(sourced|procured|obtained|imported|bought|purchased) from\b|\b(buys?|bought|purchases?|purchased|sources?|sourced|procures?|procured|imports?|imported|orders?|ordered|gets?|got|obtains?|obtained)\s+(?:(?:its|their|his|her|the|all|most|some|raw)\s+)?(?:[a-z][a-z-]*\s+){1,3}from\b/, 'SUPPLIES', true],
   [/\b(feeds|supplies power to|energi[sz]es)\b/, 'FEEDS'],
   [/\b(connected|linked|tied|wired|attached) (to|with)\b|\bconnects to\b/, 'CONNECTED_TO'],
@@ -547,7 +554,8 @@ const RULES = [
   [/\bowned by\b/, 'OWNS', true],
   [/\b(division|unit|part|member|branch|arm|chapter) of\b|\bbelongs? to\b/, 'PART_OF'],
   [/\bowns?\b|\bowned\b/, 'OWNS'],
-  [/\b(partner(s|ed|ing)?|collaborat\w*|team(s|ed)? up|alliance|joint venture|work(s|ed|ing)? (with|alongside))\b/, 'PARTNERS_WITH'],
+  [/\b(partner(s|ed|ing)?|collaborat\w*|team(s|ed)? up|alliance|joint[- ]ventur\w*\s+with|work(s|ed|ing)? (with|alongside))\b/, 'PARTNERS_WITH'],
+  [/\b(coordinat(?:es|ed|ing|e)?|liais(?:es|ed|ing|e)?)\s+(?:[\w-]+\s+){0,6}with\b/i, 'COORDINATES_WITH'],
   [/\b(compet\w*|rival\w*)\b/, 'COMPETES_WITH'],
   [/\b(invest(s|ed|ing|ment)?|funded|funds|backed|backs|financ\w+)\b/, 'INVESTED_IN'],
   [/\b(uses?|buys?|sources?|purchases?|orders?|procures?|licen[cs]es?)\b.*\bfrom\s*$/, 'SUPPLIED_BY'],
@@ -555,6 +563,8 @@ const RULES = [
   [/\b(suppl(ies|ied)|provid(es|ed)|sells?|sold|deliver(s|ed)?|ships?|shipped)\b|(?<!\b(?:[a-z]+(?:s|ed|ing)|the|of|for|and|a|its|their|our|his|her)\s)\bsupply\b(?!\s+(?:chain|chains|base|line|lines|side|issues?|shortages?|of|for)\b)/, 'SUPPLIES'],
   [/\b(powered by|runs? on|ran on|built (on|with)|based on|uses?|using|used|utili[sz]\w*|leverag\w*|relies on|relied on|integrat\w* with|adopt(s|ed)|deploy(s|ed)|implement(s|ed))\b/, 'USES'],
   [/\b(depends? on|depended on|requires?|required|needs?)\b/, 'DEPENDS_ON'],
+  [/\b(operated|run)(?:\s+[a-z]+ly)? by\b/, 'OPERATES', true],
+  [/^\s*(?:[a-z]+ly\s+)?(operates|operated|operating|has operated|now operates)\s+(?:the|a|an|its|their|two|three|several)?\s*$/, 'OPERATES'],
   [/\b(manag(es|ed|ing)|oversees?|oversaw|supervis\w+|leads|led|runs|ran|heads|headed|directs|directed|mentors|coaches)\b/, 'MANAGES'],
   [/\b(manufactured|fabricated|made)(?:\s+[a-z]+ly)? by\b/, 'MANUFACTURES', true],
   [/\b(manufactur(es|ed|ing)?|fabricat(es|ed))\b/, 'MANUFACTURES'],
@@ -569,6 +579,8 @@ const RULES = [
   [/\b(attended|attends|spoke at|speaks at|presented at|presents at|hosted|hosts|exhibited at|participated in|keynote)\b/, 'PARTICIPATED_IN'],
   [/\b(signed|agreement with|contract with|deal with|agreed)\b/, 'AGREEMENT_WITH'],
   [/\b(cites?|cited|references?|referenced|mentions?|mentioned)\b/, 'REFERENCES'],
+  [/\b(audit(?:s|ed|ing)?)\b/, 'AUDITS'],
+  [/\b(certif(?:y|ies|ied|ying))\b/, 'CERTIFIES'],
   [/\b(regulat\w+|governs?|governed|audit\w*|certif\w+)\b/, 'REGULATES'],
   [/\b(?:is|are|was|were|became|becomes|remains?|has been|have been)\s+(?:(?:a|an|the|one of the|among the)\s+)?(?:[a-z-]+\s+){0,2}?(?:customers?|clients?)\s+(?:of|for|at)\b/, 'HAS_CUSTOMER', true],
   [/\b(serves?|served|customers?|clients?)\b/, 'SERVES'],
@@ -577,7 +589,7 @@ const RULES = [
 ];
 const ROLE_RX = /\b(ceo|cto|cfo|coo|cio|cmo|chief [a-z]+ officer|president|chair(man|woman|person)?|founder|co-?founder|director|manager|head|engineer|scientist|officer|vp|vice president|lead|architect|analyst|professor|minister|governor|mayor|researcher|developer|designer|consultant|advisor|adviser|intern|secretary|treasurer|spokes\w+|lecturer|teacher|instructor|fellow|technician|inspector|specialist|auditor|nurse|physician|clerk|coordinator|supervisor|editor|reporter|attorney|counsel|partner|associate|assistant)\b/;
 const ROLE_TO_REL = r => /founder/.test(r) ? 'FOUNDED' : /(ceo|president|chair|chief executive|head of|^head|governor|mayor|minister)/.test(r) ? 'LEADS' : 'WORKS_FOR';
-const SYMMETRIC = new Set(['PARTNERS_WITH','COMPETES_WITH','MARRIED_TO','RELATED_TO','AGREEMENT_WITH']);
+const SYMMETRIC = new Set(['PARTNERS_WITH','COMPETES_WITH','MARRIED_TO','RELATED_TO','AGREEMENT_WITH','COORDINATES_WITH']);
 const WEAK = new Set(['RELATED_TO','MENTIONS']);
 const REL_TYPE_HINT = {
   FOUNDED:['Person','Organization'], WORKS_FOR:['Person','Organization'], LEADS:['Person','Organization'], STUDIED_AT:['Person','Organization'],
@@ -597,7 +609,7 @@ const S = {
   view: 'taxonomy', hidden: new Set(), focus: null, layout: 'force', frozen: false,
   llm: null, viewData: null, edgeData: new Map(), engineUsed: 'heur', diag: newDiag(), nsOf: new Map(), dupDecisions: new Map(), terms: new Map()
 };
-function resetStore() { S.ents = new Map(); S.rels = new Map(); S.alias = new Map(); S.seq = 0; S.llm = null; S.declared = null; S.focus = null; S.rejected = null; S.idIndex = null; S.pendingRefs = []; S._scholars = []; S._pos = new Map(); S.alignParents = {}; S.schema = null; S._sentMentions = null; S._tableRows = null; S.diag = newDiag(); }
+function resetStore() { S.classPairs = new Map(); S.ents = new Map(); S.rels = new Map(); S.alias = new Map(); S.seq = 0; S.llm = null; S.declared = null; S.focus = null; S.rejected = null; S.idIndex = null; S.pendingRefs = []; S._scholars = []; S._pos = new Map(); S.alignParents = {}; S.statusSeen = new Map(); S.schema = null; S._sentMentions = null; S._tableRows = null; S.diag = newDiag(); }
 
 const TIER_RANK = { explicit: 3, derived: 2.5, inferred: 2, co_occurrence: 1 };
 const LABEL_RANK = { stated: 3, model: 2, guessed: 1 };
@@ -611,8 +623,31 @@ const P = {
   title: { x: 'title_to_department', t: 'derived' }, email: { x: 'email_domain', t: 'derived' }, chart: { x: 'chart_lines', t: 'explicit' },
   via: { x: 'table_via', t: 'derived' }, llm: { x: 'llm', t: 'inferred' }, llmRel: { x: 'llm', t: 'explicit', c: 'model' }, cooc: { x: 'co_occurrence', t: 'co_occurrence' },
   source: { x: 'source_file', t: 'explicit' }, mention: { x: 'mention', t: 'inferred' }, coref: { x: 'coreference', t: 'inferred' },
-  front: { x: 'front_matter', t: 'explicit' }, ner: { x: 'ner_model', t: 'inferred' }, demonym: { x: 'demonym', t: 'explicit' }
+  front: { x: 'front_matter', t: 'explicit' }, ner: { x: 'ner_model', t: 'inferred' }, demonym: { x: 'demonym', t: 'explicit' },
+  imported: { x: 'imported_graph', t: 'explicit' }
 };
+const REGION_CODES = new Set('AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC PR AB BC MB NB NL NS ON PE QC SK NSW QLD VIC WA SA TAS ACT NT'.split(' '));
+const AKA_RX = /^\s*[(,]?\s*(?:also\s+|hereafter\s+|hereinafter\s+|commonly\s+|better\s+|sometimes\s+|often\s+)?(?:referred to as|known as|called|aka|a\.k\.a\.?|nicknamed|abbreviated (?:as|to))\s*["“‘']?\s*$/i;
+const TRANSFER_REL = /^(SUPPLIES|SELLS|PROVIDES|DELIVERS|SHIPS|LICENSES|GIVES|TRANSFERS|LENDS|SENDS|OFFERS|DONATES|LEASES|EXPORTS|DISTRIBUTES|PROPOSES|PROPOSED|OFFERED|PITCHES)$/;
+const MATERIAL_RX = /^(catalyst|reagent|compound|polymer|resin|alloy|solvent|additive|coating|membrane|enzyme|vaccine|drug|chemical|fertili[sz]er|lubricant|adhesive|feedstock|monomer|copolymer|surfactant|inhibitor|sorbent|adsorbent|electrolyte|cathode|anode|formulation|blend|grade|crude|naphtha|condensate|slurry)$/i;
+const FACILITY_HEAD = /^(?:Train|Line|Cell|Plant|Reactor|Furnace|Boiler|Refinery|Mill|Yard|Depot|Warehouse|Terminal|Dock|Hangar|Substation|Facility|Factory|Foundry|Workshop|Smelter|Kiln|Cracker|Unit|Complex|Hub|Campus|Station)$/;
+const EQUIP_RX = /^[A-Za-z]*(?:treater|reformer|compressor|turbine|separator|exchanger|heater|header|manifold|scrubber|absorber|stripper|evaporator|condenser|dryer|crusher|extruder|digester|clarifier|thickener|regenerator|reboiler|fractionator|splitter|desalter|chiller|kiln|cracker|pipeline|corridor|valve|pump|tank|vessel|reactor|furnace|boiler)$/i;
+const BARE_X = new Set(['diagram', 'table', 'class_column', 'kv_record', 'chart_lines', 'imported_graph', 'table_via']);
+const ORG_KIND_RX = /(?:venture|subsidiary|firm|startup|start-up|supplier|vendor|contractor|manufacturer|distributor|producer|refiner|conglomerate|cooperative|nonprofit|charity|carrier|lender|insurer|retailer|wholesaler|consultancy|operator|utility)$/i;
+const CONTAM_RX = /^(trace|traces|impurity|impurities|contaminant|contaminants|poison|toxin|pollutant|residue)$/i, tagCode = x => isCodeLike(x) || /^[A-Z][A-Za-z]{0,3}-[A-Z][A-Za-z0-9]{0,3}$/.test(x), EXCURSION_RX = /^(spike|excursion|surge|upset|leak|spill|release|trip|outage|exceedance|breach|fire|explosion)$/i;
+const COMMODITY_RX = /^(gas|fuel|steam|power|oil|water|electricity|hydrogen|nitrogen|oxygen|condensate|diesel|gasoline|kerosene|ethylene|propylene|methane|ammonia|heat|chilled water|wash|solvent|sorbent|additive|reagent|coolant|lubricant)$/i;
+const UNIT_TOK = /^(?:[kMGT]?(?:W|Wh|VA|V|A|Hz)|[kM]?Pa|bar[ag]?|psi[ag]?|t\/h|tph|bpd|b\/d|MMscfd|scfd|kg|t|m3|Nm3|°[CF]|K|MMBtu|Btu|gpm|ppm)$/;
+const ING_NOUN = new Set('bearing building casing fitting housing lining coupling tubing piping wiring packing ceiling railing siding flooring roofing decking fencing grating mooring landing crossing clearing dwelling'.split(' '));
+const thirdPerson = v => /(s|sh|ch|x|z|o)$/.test(v) ? v + 'es' : /[^aeiou]y$/.test(v) ? v.slice(0, -1) + 'ies' : v + 's';
+const LOCAL_ID_RX =/(?:^|\s)([A-Z]{1,6}-[A-Z0-9]{1,6}(?:-[A-Z0-9]{1,6})?|[A-Z]{1,4}\d{2,5}[A-Z]?)$/;
+const DESCRIBED_RX = /(?:^|\s)(?!(?:of|and|the|for|de|la|von|van|der|du|del|da)\s)[a-z][a-z]{2,}\s/;
+const localIdsOf = e => { const out = [], why = e.aliasWhy || {}, idCol = [...e.aliases].filter(a => / column$/.test(why[a] || '')).sort(); for (const x of [...idCol, e.name, ...[...e.aliases].sort()]) { const s = String(x).trim(); if (DESCRIBED_RX.test(s.replace(LOCAL_ID_RX, '')) || /…$/.test(s)) continue; const m = s.match(LOCAL_ID_RX); if (m && !out.includes(m[1])) out.push(m[1]); } return out; };
+const localIdOf = e => localIdsOf(e)[0] || null;
+function kindOf(c) { let g = 0, x = c; while (x && g++ < 10) { if (/^(Agent|Occurrence|Publication|Place|Document)$/.test(x)) return x; if (/^(Person|Organization|Department|Group)$/.test(x)) return 'Agent'; x = S.declared?.classes?.[x]?.parent || PARENT[x] || S.alignParents?.[x] || headParent(x) || null; } return 'thing'; }
+function noteClassPair(ta, tb, who) {
+  if (!ta || !tb || ta === tb || ta === 'Concept' || tb === 'Concept') return;
+  const k = ta + '|' + tb, m = (S.classPairs ||= new Map()); const x = m.get(k) || { a: ta, b: tb, n: 0, ex: [] }; x.n++; if (x.ex.length < 3 && who) x.ex.push(who); m.set(k, x);
+}
 const UNKNOWN_PROV = { x: 'unknown', t: 'inferred' };
 const tierMax = (a, b) => (TIER_RANK[b] || 0) > (TIER_RANK[a] || 0) ? b : a;
 function newDiag() { return { merges: {}, homonyms: 0, uidCollisions: 0, scopedIds: 0, llm: null, images: { ocr: 0, vision: 0, visionSkipped: 0, failed: 0 }, chart: { images: 0, boxes: 0, links: 0, unresolved: 0 }, tables: 0, records: 0, unknownProv: 0 }; }
@@ -691,10 +726,12 @@ function addRel(a, b, type, doc, evidence, props, prov = UNKNOWN_PROV) {
   if (doc) r.docs.add(doc);
   if (evidence) addEvidence(r.evidence, doc, evidence);
   if (props) for (const k in props) setMulti(r.props, k, props[k]);
-  const as = r.assert ||= { yes: 0, neg: 0, spec: 0, past: 0 };
-  if (props?.negated === true || props?.negated === 'true') as.neg++;
-  else if (props?.modality) as.spec++;
-  else { as.yes++; if (props?.temporal_context === 'historical') as.past++; }
+  const as = r.assert ||= { yes: 0, neg: 0, spec: 0, past: 0, syes: 0 };
+  const st = props?.negated === true || props?.negated === 'true' ? 'negated' : props?.modality ? 'speculative' : props?.temporal_context === 'historical' ? 'historical' : 'asserted';
+  if (st === 'negated') as.neg++;
+  else if (st === 'speculative') as.spec++;
+  else { as.yes++; if (st === 'historical') as.past++; if (BARE_X.has(prov.x)) as.syes = (as.syes || 0) + 1; }
+  if (doc && prov.t !== 'co_occurrence') { const bd = r.byDoc ||= {}; (bd[doc] ||= new Set()).add(st); }
   return r;
 }
 function mergeEnt(fromId, toId, reason = 'alias') {
@@ -713,13 +750,15 @@ function mergeEnt(fromId, toId, reason = 'alias') {
   a.merged = toId; S.alias.set(keyFor(a.name, [...a.docs][0]), toId);
   S.diag.merges[reason] = (S.diag.merges[reason] || 0) + 1;
 }
+const initialsOf = f => String(f).split(/[\s\-]+/).filter(w => w && !/^(of|and|the|for|de|la|du|der|von|&)$/i.test(w)).map(w => w[0]).join('').toUpperCase();
 function finalizeIdentity() {
   const live = [...S.ents.values()].filter(e => !e.merged);
   for (const e of live) {
     if (e.isDoc) continue;
     const forms = Object.entries(e.surface); if (!forms.length) continue;
-    const best = e.preferredName && !e.fixedUid ? e.preferredName
+    let best = e.preferredName && !e.fixedUid ? e.preferredName
       : forms.sort((p, q) => (isCodeLike(p[0]) - isCodeLike(q[0])) || (q[1] - p[1]) || (q[0].length - p[0].length) || (p[0] < q[0] ? -1 : 1))[0][0];
+    if (!e.preferredName && !e.fixedUid && !e.structured && /^[A-Z][A-Z0-9&]{1,7}$/.test(best)) { const full = [...forms.map(f => f[0]), ...e.aliases].find(f => f !== best && f.includes(' ') && initialsOf(f) === best.replace(/&/g, '')); if (full) best = full; }
     if (best !== e.name) { e.aliases.add(e.name); e.aliasWhy[e.name] ||= 'surface form'; e.aliases.delete(best); e.name = best; }
   }
   for (const r of S.rels.values()) for (const k of ['via', 'other_end', 'through']) {
@@ -730,7 +769,8 @@ function finalizeIdentity() {
   const base = e => {
     if (e.isDoc) return 'file__' + slug(e.props.path || e.name);
     if (e.fixedUid) return e.fixedUid;
-    const ns = ID_END.test(e.name) && !e.generated ? (S.nsOf?.get([...e.docs].sort()[0]) || '') : '';
+    const nsSet = new Set([...e.docs].map(dn => S.nsOf?.get(dn) || ''));
+    const ns = ID_END.test(e.name) && !e.generated && nsSet.size === 1 && !DESCRIBED_RX.test(e.name.replace(LOCAL_ID_RX, '')) ? [...nsSet][0] : '';
     return (ns ? slug(ns) + '__' : '') + (slug(e.name) || 'entity');
   };
   const groups = new Map(); live.forEach(e => { const b = base(e); if (!groups.has(b)) groups.set(b, []); groups.get(b).push(e); });
@@ -741,6 +781,7 @@ function finalizeIdentity() {
   }
 }
 const uidOf = e => e.uid || slug(e.name);
+const entByName = n => { const l = String(n).toLowerCase(); let hit = null; for (const e of S.ents.values()) { if (e.merged || e.isDoc) continue; if (e.name.toLowerCase() === l) return e; if (!hit && [...(e.aliases || [])].some(a => String(a).toLowerCase() === l)) hit = e; } return hit; };
 
 const TEXT_EXT = new Set('txt md markdown rst log text adoc org csv tsv json jsonl ndjson html htm xhtml xml rss yaml yml ini cfg conf toml env properties py js mjs ts jsx tsx java c cc cpp h hpp cs go rb php rs swift kt kts scala sql sh bash zsh ps1 bat r m tex bib srt vtt eml'.split(' '));
 const SKIP_DIR = /(^|\/)(node_modules|\.git|\.svn|__pycache__|\.venv|venv|dist|build|\.next|\.idea|\.vscode)(\/|$)/;
@@ -756,7 +797,15 @@ function headerMeta(text) {
   }
   return out;
 }
+function unwrapQuotedRows(t) {
+  const glued = l => { const m = l.trim().match(/^"([\s\S]*)"$/); if (!m || !m[1].includes('""')) return [l]; const seg = m[1].split('""'), cnt = x => (x.match(/[,;\t|]/g) || []).length; return seg.length > 1 && cnt(seg[0]) > 0 && seg.every(x => cnt(x) === cnt(seg[0]) && !x.includes('"')) ? seg.map(x => '"' + x + '"') : [l]; };
+  const ls = String(t || '').replace(/^﻿/, '').split(/\r?\n/).flatMap(glued), full = ls.filter(l => l.trim());
+  if (full.length < 2 || !full.every(l => /^\s*"(?:[^"]|"")*"\s*$/.test(l))) return t;
+  const inner = ls.map(l => l.trim() ? l.trim().slice(1, -1).replace(/""/g, '"') : l);
+  return inner.filter(l => l.trim()).every(l => /[,;\t|]/.test(l)) ? inner.join('\n') : t;
+}
 function sniffDelimited(t) {
+  t = unwrapQuotedRows(t);
   const lines = t.replace(/^﻿/, '').split(/\r?\n/).filter(l => l.trim()).slice(0, 60);
   if (lines.length < 3 || /^\s*(#|\||[-*>]\s|```)/.test(lines[0])) return null;
   for (const d of [',', '\t', ';']) {
@@ -772,7 +821,7 @@ function sniffDelimited(t) {
   return null;
 }
 function parseCSV(t, d) {
-  t = t.replace(/^﻿/, '');
+  t = unwrapQuotedRows(t).replace(/^﻿/, '');
   if (!d) { const first = t.slice(0, t.indexOf('\n') > 0 ? t.indexOf('\n') : t.length); d = [',',';','\t','|'].sort((a, b) => first.split(b).length - first.split(a).length)[0]; }
   const rows = []; let row = [], f = '', q = false;
   for (let i = 0; i < t.length; i++) {
@@ -1323,7 +1372,7 @@ async function parseFile(file, path) {
         doc.status = doc.tables.reduce((a, t) => a + t.rows.length, 0) + ' rows';
       }
     } else {
-      const t = await file.text();
+      const t = (await file.text()).replace(/\r\n?/g, '\n');
       if (ext === 'csv' || ext === 'tsv') {
         doc.tables = [{ name: file.name.replace(/\.[^.]+$/, ''), rows: parseCSV(t, ext === 'tsv' ? '\t' : null) }];
         doc.status = doc.tables[0].rows.length + ' rows';
@@ -1343,11 +1392,55 @@ async function parseFile(file, path) {
         else doc.text = t;
       } else { doc.status = 'skipped · binary'; doc.skip = true; }
     }
+    if (doc.text && !['md', 'markdown', 'mdx', 'pdf', 'html', 'htm', 'xhtml', 'xml', 'rss'].includes(ext)) structurePlain(doc);
     if (doc.text) { if (doc.text.length > 3e6) doc.text = doc.text.slice(0, 3e6); if (!doc.status) doc.status = fmt(Math.round(doc.text.length / 1000)) + 'k chars'; }
   } catch (e) { doc.status = 'error · ' + e.message; doc.err = true; }
   return doc;
 }
 
+const DOC_META_KEY = /^(?:(document|doc|report|bulletin|record|reference|ref|file|form|control|memo|notice|log)\s*(?:id|code|no\.?|number|#|ref(?:erence)?)|(date|issued|issue date|date issued|revision|rev|version|classification|distribution|status|page|pages)|(prepared by|author|authors|written by|issued by|compiled by|approved by|reviewed by|owner))$/i;
+function structurePlain(doc) {
+  const src = String(doc.text).replace(/\r\n?/g, '\n');
+  const L = src.split('\n');
+  if (L.some(l => /^\s{0,3}#{1,6}\s+\S/.test(l)) || /^\s*\|.*\|\s*$/m.test(src) || /^\s*[{<]/.test(src)) return;
+  const isRule = l => /^\s*([=\-_*~#+.])\1{4,}\s*$/.test(l);
+  const isBullet = l => /^\s*(?:[-*•▪◦]|\d{1,2}[.)]|[a-z][.)])\s+\S/.test(l);
+  const kvKey = l => { const m = l.match(KV_LINE); if (!m) return null; const k = m[1].trim(); return k.split(/\s+/).length <= 4 && !/^\d+$/.test(k) ? k : null; };
+  const isHead = (l, i) => {
+    const t = l.trim(); if (t.length < 4 || t.length > 100 || /[.;,]$/.test(t) || isRule(l)) return false;
+    if (kvKey(t) && !/^[^a-z]+$/.test(t.split(':')[0]) ) return false;
+    const letters = t.replace(/[^A-Za-z]/g, ''); if (letters.length < 4) return false;
+    const up = letters.replace(/[^A-Z]/g, '').length / letters.length;
+    const prevBlank = i === 0 || !L[i - 1].trim() || isRule(L[i - 1]);
+    const numbered = /^\d+(?:\.\d+)*[.)]?\s+\S/.test(t);
+    if (up >= 0.85 && (prevBlank || numbered) && !/^[-*•]/.test(t)) return !kvKey(t) || t.split(':')[0].split(/\s+/).length > 4;
+    return numbered && prevBlank && /^\d+(?:\.\d+)*[.)]?\s+(?:\p{Lu}[\p{L}'’-]*|and|of|the|for|in|on|to|&)(?:\s+(?:\p{Lu}[\p{L}'’-]*|and|of|the|for|in|on|to|&|\d+)){0,8}$/u.test(t) && i + 1 < L.length && !!L[i + 1].trim();
+  };
+  const ne = L.filter(l => l.trim() && !isRule(l));
+  const wrapped = ne.length >= 6 && ne.filter(l => l.trim().length >= 55).length >= ne.length * 0.3 && Math.max(...ne.map(l => l.length)) <= 130;
+  const heads = L.map((l, i) => isHead(l, i));
+  if (!wrapped && heads.filter(Boolean).length < 2) return;
+  const meta = {}, out = [];
+  let first = true, metaZone = 0;
+  for (let i = 0; i < L.length; i++) {
+    const l = L[i];
+    if (isRule(l)) { out.push(''); continue; }
+    if (heads[i]) { out.push('', '#'.repeat(first ? 1 : 2) + ' ' + l.trim(), ''); first = false; continue; }
+    if (/^\s*\p{Lu}[^:]{2,70}:\s*$/u.test(l) && l.trim().split(/\s+/).length <= 9 && (() => { for (let k = i + 1; k < L.length; k++) if (L[k].trim()) return isBullet(L[k]); return false; })()) { out.push('', '### ' + l.trim().replace(/:\s*$/, ''), ''); continue; }
+    if (!l.trim()) { out.push(''); continue; }
+    const k = kvKey(l);
+    if (k && metaZone < 8 && i < 25) {
+      const mk = k.match(DOC_META_KEY);
+      if (mk) { const v = l.slice(l.indexOf(':') + 1).trim(); const key = mk[1] ? 'document_code' : mk[2] ? k.toLowerCase().replace(/\s+/g, '_') : 'prepared_by'; if (v && meta[key] == null) meta[key] = v; metaZone++; continue; }
+    }
+    const prev = out.length ? out[out.length - 1] : '';
+    const join = wrapped && prev.trim() && !/^#/.test(prev) && !isBullet(l) && !(k && (kvKey(prev) || /^\s*[A-Z]/.test(l) && /^[A-Z]/.test(k) && k.split(/\s+/).length <= 3 && /[.!?:]\s*$/.test(prev))) && !heads[i] && (!/[.!?:]\s*$/.test(prev) || /^\s*[a-z0-9(]/.test(l));
+    if (join) out[out.length - 1] = prev.replace(/\s+$/, '') + ' ' + l.trim(); else out.push(l.replace(/\s+$/, ''));
+  }
+  doc.rawText = src;
+  doc.text = out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  if (Object.keys(meta).length) doc.meta = { ...(doc.meta || {}), ...meta };
+}
 const PERSONISH = /^(employee|staff|people|person|user|customer|member|author|student|contact|patient|player|teacher|speaker|attendee|candidate|applicant|participant|client|worker|team_member|team member|personnel|individual|lead|owner|manager|engineer|scientist|researcher)$/i;
 const COL_REL = [
   [/^(company|organi[sz]ation|org|employer|firm|business|account)( name)?$/i, 'Organization', rt => rt === 'Person' ? 'WORKS_FOR' : 'BELONGS_TO'],
@@ -1389,7 +1482,15 @@ function rowTypeFrom(name) {
 const SYN_CLASS = { company: 'Organization', firm: 'Organization', business: 'Organization', corporation: 'Organization', enterprise: 'Organization', organisation: 'Organization', organization: 'Organization', org: 'Organization',
   person: 'Person', people: 'Person', individual: 'Person', human: 'Person', place: 'Location', locale: 'Location', location: 'Location', product: 'Product', event: 'Event', document: 'Document', doc: 'Document' };
 function classFromWord(w) { const s = singular(String(w || '').replace(/[_\-]+/g, ' ').trim().toLowerCase()); if (!s) return 'Thing'; return SYN_CLASS[s] || pascal(s); }
-function headParent(cls) { const l = String(cls || '').toLowerCase(); if (!l || SYN_CLASS[l]) return null; for (const [rx, t] of HEAD_MAP) if (rx.test(l) && t !== cls) return t; return null; }
+function headParent(cls) {
+  const l = String(cls || '').toLowerCase(); if (!l || SYN_CLASS[l]) return null; for (const [rx, t] of HEAD_MAP) if (rx.test(l) && t !== cls) return t;
+  const last = (String(cls).match(/[A-Z][a-z]+$/) || [])[0];
+  if (last && cls !== 'Facility' && FACILITY_HEAD.test(last) && !/^(Business|Product|Time|Dead|Head|Guide|Base|Hot|Help|Org|Organi[sz]ational|Measure|Measurement|Storage|Power|Transmission|Distribution)(?=[A-Z])/.test(cls) && !/^(Unit|Line|Cell)$/.test(cls)) return 'Facility';
+  if (last && EQUIP_RX.test(last) && cls !== 'Facility' && !/^(Heat|Space|Water|Air)Heater$/.test(cls)) return 'Facility';
+  if (last && MATERIAL_RX.test(last) && cls !== 'Product') return 'Product';
+  if (last === 'Stream' && /^(Product|Process|Feed|Material|Waste|Liquid|Gas|Fluid|Effluent|Side|Recycle|Purge|Vent|Fuel|Oil)(?=[A-Z])/.test(cls)) return 'Product';
+  return null;
+}
 function keyColumn(rows, cols, rtype) {
   const lc = cols.map(c => c.toLowerCase());
   const pref = ['name','full name','fullname','full_name', rtype.toLowerCase() + ' name', rtype.toLowerCase() + '_name', rtype.toLowerCase(), 'title','label','id'];
@@ -1448,7 +1549,8 @@ function ingestMermaid(src, d) {
   }
   const EDGE = /([A-Za-z_][\w-]*)(?:\s*[\[\(\{>][^\n]*?[\]\)\}])?\s*(-->|---|-.->|==>|-\.-|--o|--x|<-->)\s*(?:\|\s*"?([^|"]*)"?\s*\|)?\s*([A-Za-z_][\w-]*)|([A-Za-z_][\w-]*)\s*--\s*([^-\n>][^\n>]*?)\s*-->\s*([A-Za-z_][\w-]*)/g;
   for (const line of src.split('\n')) {
-    for (const m of line.matchAll(EDGE)) {
+    const bare = !/-->|---|==>|-\.->|<-->/.test(line) && line.match(/^\s*([A-Za-z_][\w-]*)(?:\s*[\[\(\{][^\n]*?[\]\)\}])?\s*--\s*([A-Za-z][\w]*)\s+([A-Za-z_][\w-]*)/);
+    for (const m of bare ? [[null, null, null, null, null, bare[1], bare[2], bare[3]]] : line.matchAll(EDGE)) {
       const [a, lbl, b] = m[1] ? [m[1], m[3], m[4]] : [m[5], m[6], m[7]];
       const ea = ents.get(a) || getEnt(label(a), null, d.name, 1, P.diagram), eb = ents.get(b) || getEnt(label(b), null, d.name, 1, P.diagram);
       if (!ea || !eb) continue;
@@ -1702,11 +1804,22 @@ function scholarly(d) {
 const TITLE_SKIP_RX = /^(?:(?:original|research|review|short|technical|brief)\s+)?(?:article|paper|communication|letter|note|report)?\s*(?:open\s+access)?$|\b(?:journal|issn|doi|vol\.?\s*\d|volume\s+\d|copyright|preprint|received|accepted|published|https?:|www\.)|©/i;
 
 function ingestReferences(block, d) {
-  const flat = block.replace(/\s*\n\s*/g, ' ');
-  const entries = flat.split(/(?:^|\s)(?=\[?\d{1,3}[\].)]\s+[A-Z])/).map(x => x.trim()).filter(Boolean);
+  const bulleted = /^\s*[-*•▪]\s+\S/m.test(block);
+  const entries = bulleted ? block.split(/\n(?=\s*[-*•▪]\s+)/).map(x => x.replace(/^\s*[-*•▪]\s+/, '').replace(/\s*\n\s*/g, ' ').trim()).filter(Boolean) : block.replace(/\s*\n\s*/g, ' ').split(/(?:^|\s)(?=\[?\d{1,3}[\].)]\s+[A-Z])/).map(x => x.trim()).filter(Boolean);
   for (let en of entries) {
     en = en.replace(/^\[?\d{1,3}[\].)]\s+/, '').replace(/\s*\[\d+\]\s*$/, '').replace(/\.\s*$/, '').trim();
     if (en.length < 8) continue;
+    const cm = en.match(/^([^:]{2,40}?\d[^:]{0,20}):\s+(.+)$/);
+    if (cm && (STD_RX.test(cm[1].trim()) || /^[A-Z]{2,}[\s-]/.test(cm[1].trim()))) {
+      let title = cm[2].trim(), org = null;
+      const om = title.match(/\s*\(([^()]{4,120})\)\s*$/); if (om && !/\d/.test(om[1])) { org = om[1].trim(); title = title.slice(0, om.index).trim(); }
+      const code = cm[1].trim(), isStd = STD_RX.test(code) || /\b(standard|specification|guideline|code of practice|recommendation)\b/i.test(title) || /^[A-Z]{2,}\s+(?:Std\.?\s+)?\d/.test(code);
+      const pub = getEnt(code, isStd ? 'Standard' : 'Publication', d.name, 2, P.refsType); if (!pub) continue;
+      pub.structured = true; if (!pub.props.title) pub.props.title = trunc(title.replace(/[.,]\s*$/, ''), 200);
+      addEvidence(pub.evidence, d.name, en);
+      if (org) { const au = getEnt(org, classify(org) || 'Organization', d.name, 1.5, P.refsType); if (au) { au.structured = true; addRel(pub, au, 'PUBLISHED_BY', d.name, en, null, P.refs); } }
+      continue;
+    }
     const parts = en.split(/(?<=[a-z0-9)]{2})\.\s+(?=[A-Z"“])/);
     const author = parts.length > 1 && parts[0].split(/\s+/).length <= 12 ? parts[0].trim() : null;
     let title = (author ? parts.slice(1).join('. ') : en).trim();
@@ -1740,6 +1853,7 @@ function markdownTables(text) {
 function extractTextRecords(d) {
   let text = d._clean ?? d.text ?? '';
   let nm = 0;
+  if (/\.(mmd|mermaid)$/i.test(d.name) || /^\s*(?:%%[^\n]*\n\s*)*(graph|flowchart)\s+(TD|TB|BT|LR|RL)\b/.test(text) && !/```/.test(text)) { nm += ingestMermaid(typeof d.rawText === 'string' && /\n/.test(d.rawText) && /^\s*(?:%%[^\n]*\n\s*)*(graph|flowchart)\s/.test(d.rawText) ? d.rawText : text, d); text = ''; }
   text = text.replace(/```\s*([\w-]*)[^\n]*\n([\s\S]*?)```/g, (all, lang, body) => { if (/mermaid/i.test(lang) || /^\s*(graph|flowchart)\s+(TD|TB|BT|LR|RL)/m.test(body)) nm += ingestMermaid(body, d); return '\n\n'; });
   if (nm) log(`  ${nm} diagram edge(s) from Mermaid in ${d.name}`);
   const md = markdownTables(text); text = md.rest;
@@ -1760,7 +1874,7 @@ function extractTextRecords(d) {
   for (const raw of blocks) {
     if (/^\s*#{1,6}\s+\S/.test(raw)) { lastHeading = raw.replace(/^\s*#+\s*/, '').replace(/^\d+[.)]\s*/, '').trim(); continue; }
     if (/^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(raw)) continue;
-    if (/^(references|bibliography|works cited|sources|citations|further reading|standards)$/i.test(lastHeading || '')) { ingestReferences(raw, d); continue; }
+    if (/^(?:(?:normative|informative|cited|key|related|applicable)\s+)?(references|bibliography|works cited|sources|citations|further reading|standards|reference documents|referenced standards)$/i.test(lastHeading || '')) { ingestReferences(raw, d); continue; }
     const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
     const kv = lines.map(l => { const m = l.match(KV_LINE); if (!m) return null; const k = m[1].trim(); if (k.split(/\s+/).length > 4 || /^(https?|www|ftp|mailto)$/i.test(k) || /^\d+$/.test(k)) return null; return { k, v: m[2].trim() }; });
     const nKV = kv.filter(Boolean).length;
@@ -1792,7 +1906,7 @@ function extractTextRecords(d) {
     r.kv = o;
   }
   for (const r of recs) {
-    const nk = Object.keys(r.kv).find(k => /^(name|full name|company|organi[sz]ation|product|item|subject|label)$/.test(k));
+    const nk = Object.keys(r.kv).find(k => /^(name|full name|company|organi[sz]ation|product|item|subject|label)$/.test(k)) || Object.keys(r.kv).find(k => /^(entity|asset|display|official|legal|common|device|equipment|site|system|record|project|facility|unit|component|resource|station|plant) name$/.test(k));
     if (!r.name && nk && r.kv[nk].length <= 60 && r.kv[nk].split(/\s+/).length <= 7 && !/[.!?]$/.test(r.kv[nk])) { r.name = r.kv[nk]; delete r.kv[nk]; }
     if (!r.name) {
       const [k0, v0] = Object.entries(r.kv)[0] || [];
@@ -1880,10 +1994,14 @@ function schemaCheck() {
       continue;
     }
     if (L.length < 3) { types.push({ type, domain: null, range: null, n: L.length, checked: false, reason: 'fewer than 3 links: too few to infer a usual domain → range' }); continue; }
-    const dom = top(L.map(x => x.ta).filter(t => t !== 'Concept')), rng = top(L.map(x => x.tb).filter(t => t !== 'Concept'));
+    const chainOf = c => { const out = []; let x = c, g = 0; while (x && g++ < 10) { out.push(x); x = parentOf(x); } return out; };
+    const pick = arr => { const ts = [...new Set(arr)]; if (arr.length >= 2 && ts.length > 1) { const sh = chainOf(ts[0]).find(c => !/^(Concept|Thing|Agent|Artifact|Place|Occurrence)$/.test(c) && ts.every(t => chainOf(t).includes(c))); if (sh) return sh; } return top(arr); };
+    const dom = pick(L.map(x => x.ta).filter(t => t !== 'Concept')), rng = pick(L.map(x => x.tb).filter(t => t !== 'Concept'));
     types.push({ type, domain: dom, range: rng, n: L.length });
     const nests = /^(LOCATED_IN|PART_OF|REPORTS_TO|SUBCLASS_OF|MEMBER_OF|SUBSIDIARY_OF|CHILD_OF|BELONGS_TO)$/.test(type);
-    for (const x of L) { tot++; if ((fits(x.ta, dom) || (nests && fits(x.ta, rng))) && (fits(x.tb, rng) || (nests && container(x.tb) && container(rng)))) ok++; else violations.push({ type, a: x.a.name, b: x.b.name, ta: x.ta, tb: x.tb, dom, rng }); }
+    const topo = /^(UPSTREAM_OF|DOWNSTREAM_OF|CONNECTED_TO|CONNECTS|CONNECTED_VIA|TIED_TO|ADJACENT_TO|NEXT_TO|FEEDS|ISOLATES|LINKED_TO)$/.test(type);
+    const physical = c => !!c && c !== 'Concept' && !isA(c, 'Agent') && !isA(c, 'Occurrence') && !isA(c, 'Publication') && !isA(c, 'Document') && !ruleLike(c) && !/^(Group|Category|Equation|Thing)$/.test(c) && !isA(c, 'Group');
+    for (const x of L) { tot++; if ((fits(x.ta, dom) || (nests && fits(x.ta, rng))) && (fits(x.tb, rng) || (nests && container(x.tb) && container(rng))) || (topo && physical(x.ta) && physical(x.tb) && (!dom || physical(dom)) && (!rng || physical(rng)))) ok++; else violations.push({ type, a: x.a.name, b: x.b.name, ta: x.ta, tb: x.tb, dom, rng }); }
   }
   S.schema = { types, violations, consistency_pct: tot ? Math.round(100 * ok / tot) : 100, checked: tot, unchecked: types.filter(t => t.checked === false).reduce((a, t) => a + t.n, 0) };
 }
@@ -1953,17 +2071,74 @@ function alignRel(fromCls, toCls, header) {
     if (byHead) return { type: byHead.name, declared: true };
   }
   const w = (header.match(/[A-Za-z]+/) || ['linked'])[0];
+  if (/^(connections?|connected to|connects to|connectivity|interconnections?|attached to|attachment|link|links|linked to|tie|ties|feed|fed from|supply|supplied from)$/i.test(String(header).trim())) return { type: /^(feed|fed from|supply|supplied from)$/i.test(header.trim()) ? 'FED_FROM' : 'CONNECTED_TO', declared: false };
   return { type: /ed$/i.test(w) ? upperSnake(w + ' to') : 'HAS_' + upperSnake(singular(header)), declared: false };
 }
 const ID_TOKEN = /\b([A-Z]{1,6}-[A-Z0-9]{1,6}(?:-[A-Z0-9]{1,6})?|[A-Z]{1,4}\d{2,5}[A-Z]?)\b/;
+function acronymSpans(s, ms) {
+  for (const am of s.matchAll(/\(([A-Z][A-Za-z&]{1,9})\)/g)) {
+    const acr = am[1].replace(/[^A-Z]/g, ''); if (acr.length < 3) continue;
+    const toks = [...s.slice(0, am.index).matchAll(/[^\s—–]+/g)];
+    const CONN = /^(and|of|for|the|&|on|in|de|du|la|to)$/i;
+    const parts = t => t.replace(/[^\p{L}&-]/gu, '').split('-').filter(Boolean);
+    const go = (k, ai, used) => {
+      if (ai < 0) return used ? k + 1 : -1;
+      if (k < 0 || toks.length - k > acr.length * 2 + 3) return -1;
+      const w = toks[k][0].replace(/[^\p{L}&-]/gu, ''); if (!w) return -1;
+      if (CONN.test(w)) { if (w[0].toUpperCase() === acr[ai] && used) { const r = go(k - 1, ai - 1, used); if (r >= 0) return r; } return used ? go(k - 1, ai, used) : -1; }
+      if (!/^\p{Lu}/u.test(w)) return -1;
+      const ini = parts(w).map(p => p[0].toUpperCase());
+      for (const take of [ini, ini.slice(0, 1)]) { if (take.length > ai + 1) continue; if (take.join('') === acr.slice(ai - take.length + 1, ai + 1)) { const r = go(k - 1, ai - take.length, used + 1); if (r >= 0) return r; } }
+      return -1;
+    };
+    const st = go(toks.length - 1, acr.length - 1, 0); if (st < 0) continue;
+    const from = toks[st].index, to = toks[toks.length - 1].index + toks[toks.length - 1][0].length;
+    const name = s.slice(from, to).replace(/[,;:]+$/, '').trim();
+    if (name.split(/\s+/).length < 2 || !/\s(?:and|&|of|for)\s/i.test(name) && ms.some(m => m.start <= from && m.end >= to)) continue;
+    const inside = ms.filter(m => m.start < to && m.end > from);
+    if (inside.some(m => m.start < from || m.end > to)) continue;
+    ms = ms.filter(m => !inside.includes(m)); ms.push({ start: from, end: from + name.length, name, type: (inside.find(m => m.type && m.type !== 'Concept') || {}).type || null });
+  }
+  ms.sort((a, b) => a.start - b.start);
+  const drop = new Set();
+  for (const m of ms) {
+    const ws = m.name.split(' '), pre = s.slice(0, m.start);
+    if (ws.length === 2 && UNIT_TOK.test(ws[0]) && COMMODITY_RX.test(ws[1])) { const q = pre.match(/(\d[\d,.]*)\s+$/); if (q) { m.start -= q[0].length; m.name = q[1] + ' ' + m.name; m.type = 'Product'; } }
+    else if (ws.length === 1 && COMMODITY_RX.test(ws[0])) { const q = pre.match(/(\d[\d,.]*)\s*([^\s\d]{1,6})\s+$/); if (q && UNIT_TOK.test(q[2])) { m.start -= q[0].length; m.name = q[1] + ' ' + q[2] + ' ' + m.name; m.type = 'Product'; } }
+  }
+  for (let i = 0; i < ms.length; i++) {
+    const m = ms[i], before = s.slice(0, m.start), after = s.slice(m.end);
+    if (/^[A-Z][a-z]+(?:[A-Z][a-z]+)+$/.test(m.name) && /\(\s*$/.test(before) && /^\s*\)/.test(after)) {
+      const p = ms.slice(0, i).reverse().find(x => !drop.has(x));
+      if (p && /^\s*\(\s*$/.test(s.slice(p.end, m.start))) { p.clsHint = m.name; drop.add(m); continue; }
+    }
+    if (/^(UTC|GMT|EST|EDT|CST|CDT|MST|MDT|PST|PDT|CET|CEST|EET|BST|IST|JST|AEST|AEDT|NZST|HST|AKST|Z)$/.test(m.name) && /\d{1,2}:\d{2}(?::\d{2})?\s*$/.test(before)) { drop.add(m); continue; }
+    if (!/\s/.test(m.name) && /^[A-Z][a-z]{3,}$/.test(m.name) && /(?:ary|al|ive|ic|ous|ent|ant|ible|able|ar|ior|ory)$/.test(m.name) && (/\b(its|their|his|her|our|your)\s+$/i.test(before) || /(?:^\s*[-*•]\s*|[a-z)]:\s*)$/.test(before)) && /^\s+[a-z]{3,}\s+[a-z]/.test(after) && !m.type && !PLACES.has(m.name.toLowerCase()) && !KNOWN_ORG.has(m.name.toLowerCase())) { drop.add(m); continue; }
+  }
+  ms = ms.filter(m => !drop.has(m));
+  const spans = [];
+  const lead = s.match(/^\s*(?:In addition to|Besides|Apart from|Aside from|Unlike|Except for|Other than|Beyond|Along with|Together with|As well as)\b/);
+  if (lead) { const dash = s.slice(lead[0].length).match(/^[^—–,]*[—–][^—–]*[—–]/), comma = s.indexOf(',', lead[0].length); spans.push([0, dash ? lead[0].length + dash[0].length : comma > 0 ? comma : 0]); }
+  for (const dm of s.matchAll(/[—–]\s*(?:including|such as|e\.g\.|namely|for example|like)\b[^—–]+[—–]/g)) spans.push([dm.index, dm.index + dm[0].length]);
+  for (const m of ms) if (spans.some(([a, b]) => m.start >= a && m.end <= b)) m.adjunct = true;
+  return ms;
+}
 function parseRefs(v) {
   const out = []; let lastWord = null;
   const rx = /(?:\b([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)\s+)?\b([A-Z]{1,6}-[A-Z0-9]{1,6}(?:-[A-Z0-9]{1,6})?|[A-Z]{1,4}\d{2,5}[A-Z]?)\b(\s*\(([^()]{1,30})\))?/g;
   let m;
   while ((m = rx.exec(v))) {
-    let word = m[1] && !/^(Between|And|Via|From|To|With|At|On|In|Of)$/.test(m[1]) ? m[1].replace(/^(Between|Via|From|To|At|On)\s+/, '') : null;
+    const PREP = /^(Between|And|Via|From|To|With|At|On|In|Of|Along|Across|Near|Off|Into|Onto|Through|Behind|Beside|Past|Under|Over|Upstream|Downstream|Adjacent)$/;
+    let word = m[1] && !PREP.test(m[1]) ? m[1].replace(/^(Between|Via|From|To|At|On|Along|Across|Near|Off|Into|Onto|Through|Behind|Beside|Under|Over|In)\s+/, '') : null;
+    if (word && PREP.test(word)) word = null;
     if (word) lastWord = word; else word = lastWord;
-    out.push({ id: m[2], word, paren: m[4] || null, via: /\bvia\s*$/i.test(v.slice(0, m.index)) });
+    const pre = v.slice(0, m.index + m[0].indexOf(m[2])), TW = '(?:[A-Z][a-z]+\\s+){0,2}$';
+    const pos = (pre.match(new RegExp('\\b(upstream|downstream)\\s+(?:of|from)\\s*' + TW, 'i')) || [])[1];
+    const along = new RegExp('\\b(along|across)\\s*' + TW, 'i').test(pre);
+    const fn = !m[1] && (pre.match(/((?:\p{Lu}[\p{L}'’.&-]*|of|the|and|for|de)(?:\s+(?:\p{Lu}[\p{L}'’.&-]*|[A-Z0-9]{1,3}|of|the|and|for|de)){1,7})\s*\(\s*$/u) || [])[1];
+    const fullName = fn && /^\p{Lu}/u.test(fn) && fn.split(/\s+/).length >= 2 ? fn.replace(/^(?:Between|Via|From|To|At|On|Along|Across|Near|In|And|Of)\s+/, '').trim() : null;
+    if (fullName) { word = null; }
+    out.push({ id: m[2], word, paren: m[4] || null, via: new RegExp('\\bvia\\s*' + TW, 'i').test(pre), pos: pos ? pos.toLowerCase() : null, along, fullName: fullName && fullName.split(/\s+/).length >= 2 ? fullName : null });
   }
   return out;
 }
@@ -2058,8 +2233,8 @@ function idColumnsOf(rows, cols, skip = [], subject = []) {
   const subj = subject.filter(Boolean).map(w => singular(String(w).toLowerCase().trim()));
   const baseOf = c => String(c).trim().replace(ID_SUFFIX_RX, '').replace(/_/g, ' ').trim().toLowerCase();
   const own = c => { const b = baseOf(c); return !!b && subj.some(w => w === singular(b) || w.endsWith(' ' + singular(b))); };
-  const cand = cols.filter(c => c && !skip.includes(c) && ID_COL_RX.test(String(c).trim())
-    && (own(c) || !RELWORD.test(baseOf(c)))
+  const tagCol = c => /^(asset|tag|equipment|device|item|unit|component|point|instrument|asset tag)$/i.test(String(c).trim()) && rows.every(r => r[c] === '' || r[c] == null || new RegExp('^' + ID_TOKEN.source + '$').test(String(r[c]).trim()));
+  const cand = cols.filter(c => c && !skip.includes(c) && (ID_COL_RX.test(String(c).trim()) && (own(c) || !RELWORD.test(baseOf(c))) || tagCol(c))
     && (() => { const v = rows.map(r => r[c]).filter(x => x !== '' && x != null && typeof x !== 'object'); return v.length && new Set(v.map(String)).size === v.length; })());
   if (cand.length <= 1) return cand;
   const primary = cand.find(c => /^(id|uid)$/i.test(String(c).trim())) || cand.find(own) || cand[0];
@@ -2399,7 +2574,9 @@ function ingestRecords(rows, rtype, doc, parent, parentRel, opts = {}) {
   }
   const titleCol = rtype === 'Person' ? cols.find(c => /^(title|job ?title|position|role|designation)$/i.test(c.replace(/_/g, ' ').trim())) : null;
   const hasDeptCol = cols.some(c => /^(department|dept|division|team|unit|function)$/i.test(c.replace(/_/g, ' ').trim()));
-  const typeCol = cols.find(c => c !== kc && /^(ontology class|class|type|kind|asset type|asset class|entity type|device type|equipment type|object type|node type|record type)$/i.test(c.replace(/_/g, ' ').trim()) && rows.every(r => !r[c] || (typeof r[c] === 'string' && r[c].length <= 40 && r[c].split(/\s+/).length <= 4)));
+  const kcPre = (String(kc).replace(/_/g, ' ').trim().match(/^(.+?)\s*(?:name|title|label)$/i) || [])[1]?.toLowerCase(), ownWords = new Set([kcPre, ...subject.map(x => String(x).toLowerCase()), String(rtype || '').toLowerCase()].filter(Boolean));
+  const knownCls = v => { const p = pascal(singular(String(v).trim())); return !!p && (p in PARENT || /^(Person|Organization|Location|Facility|Product|Event|Document|Concept|Project|Asset|Equipment|Service|Process|Role|Department)$/.test(p)); };
+  const typeCol = cols.find(c => c !== kc && rows.length >= 2 && /(category|class|type|kind|classification)$/i.test(c.replace(/_/g, ' ').trim()) && rows.every(r => !r[c] || typeof r[c] === 'string' && knownCls(r[c])) && rows.some(r => r[c])) || cols.find(c => c !== kc && (/^(ontology class|class|type|kind|asset type|asset class|entity type|device type|equipment type|object type|node type|record type)$/i.test(c.replace(/_/g, ' ').trim()) || ownWords.has((c.replace(/_/g, ' ').trim().match(/^(\w+) (?:class|type|kind)$/i) || [])[1]?.toLowerCase())) && rows.every(r => !r[c] || (typeof r[c] === 'string' && r[c].length <= 40 && r[c].split(/\s+/).length <= 4)));
   const classNameOf = v => CAMEL_RX.test(v) && !/\s/.test(v) ? singularCamel(v) : pascal(singular(String(v)));
   const idCols = idColumnsOf(rows, cols, [kc, typeCol], subject);
   const employment = rtype === 'Person' || cols.some(x => /^(title|job ?title|position|role|designation|salary|hire ?date|start ?date|staff ?(no|id|number)|employee ?(no|id|number)|manager|manager ?id|supervisor|supervisor ?(no|id)|reports ?to|line manager)$/i.test(String(x).replace(/_/g, ' ').trim()));
@@ -2426,11 +2603,15 @@ function ingestRecords(rows, rtype, doc, parent, parentRel, opts = {}) {
     }
     if (vals.filter(v => typeof v === 'string' && ID_TOKEN.test(v)).length >= Math.max(1, Math.ceil(vals.length * 0.5))) { plan[c] = { kind: 'refs' }; continue; }
     if (/(^|[ _-])(phone|tel|telephone|fax|mobile|cell|e-?mail|ext|extension|id|uid|uuid|sku|isbn|code|number|no|zip|postal|url|website|link|ip|mac)([ _-]|$)/i.test(c.trim()) || vals.every(v => /^[+(]?\d[\d\s().:\/-]{6,}$/.test(String(v).trim()))) { plan[c] = { kind: 'prop' }; continue; }
-    if (/^(status|state|stage|phase|priority|severity|urgency|level|grade|rating|score|size|colou?r|gender|sex|active|enabled|visibility|health|condition|mode|currency|language|format|version|tier)$/i.test(c.trim().replace(/_/g, ' '))) { plan[c] = { kind: 'prop' }; continue; }
+    if (/^((?:[a-z]+ )?(?:status|state|stage|phase)|priority|severity|urgency|level|grade|rating|score|size|colou?r|gender|sex|active|enabled|visibility|health|condition|mode|currency|language|format|version|tier)$/i.test(c.trim().replace(/_/g, ' '))) { plan[c] = { kind: 'prop' }; continue; }
     const cn = c.trim().replace(/_/g, ' ');
     const strVals = vals.filter(v => typeof v === 'string');
     const scalarLike = vals.every(v => isNumeric(v) || isDateLike(v) || isUrlEmail(v) || typeof v === 'boolean');
     if (employment && !scalarLike && strVals.length === vals.length && /^(school|faculty|college|institute|academy|division|section|ward|clinic|lab|laboratory|practice|branch|unit|group|centre|center|programme|program|desk|squad|chapter|cell|crew|shift)$/i.test(cn)) { plan[c] = { kind: 'rel', type: pascal(singular(cn)), rel: 'MEMBER_OF' }; continue; }
+    const RESP_W = /^(lead|leader|owner|operator|manager|steward|custodian|responsible(?: party| person)?|accountable(?: party| person)?|contact|point of contact|poc)$/i, parts = cn.split(/\s+(?:or|and|\/)\s+|\s*\/\s*/);
+    if (parts.length > 1 && parts.every(x => RESP_W.test(x.trim())) && !scalarLike) { plan[c] = { kind: 'rel', type: null, reverse: true, rel: 'RESPONSIBLE_FOR' }; continue; }
+    const ag = cn.match(/^(operator|operated by|run by|maintainer|maintained by|custodian|steward)( name)?$/i);
+    if (ag && !scalarLike) { plan[c] = { kind: 'rel', type: null, reverse: true, rel: /oper|run/i.test(ag[1]) ? 'OPERATES' : 'MAINTAINS' }; continue; }
     const m = COL_REL.find(([rx]) => rx.test(cn));
     if (m && !scalarLike) { plan[c] = { kind: 'rel', type: m[1], rel: m[2](rtype, c) }; continue; }
     if (!scalarLike && strVals.length === vals.length && !/^(title|job ?title|role|position|designation|occupation|profession|rank|name|full ?name)$/i.test(cn)) {
@@ -2477,7 +2658,7 @@ function ingestRecords(rows, rtype, doc, parent, parentRel, opts = {}) {
       const v = r[c]; if (v === '' || v == null) continue;
       const p = plan[c];
       const addTraits = () => { if (typeof v !== 'string' || isUrlEmail(v) || idCols.includes(c) || /(^|[ _-])(id|uid|uuid|code|sku|phone|tel|fax|e-?mail|url|website|name)([ _-]|$)/i.test(c.trim())) return; for (const [k, q] of Object.entries(traitsOf(v, c))) { if (k === 'role') e.props.role = [...new Set([].concat(e.props.role ?? [], q))]; else if (e.props[k] == null) setMulti(e.props, k, q); } };
-      if (p.kind === 'prop') { setMulti(e.props, c, typeof v === 'string' ? trunc(v, 200) : v); if (typeof v === 'string') for (const [k, q] of Object.entries(quantities(v))) setMulti(e.props, k, q); addTraits(); }
+      if (p.kind === 'prop') { if (typeof v === 'string' && /^(?:[a-z]+[ _])?(?:status|state)$/i.test(c.trim())) noteStatus(e, v, doc.name); setMulti(e.props, c, typeof v === 'string' ? trunc(v, 200) : v); if (typeof v === 'string') for (const [k, q] of Object.entries(quantities(v))) setMulti(e.props, k, q); addTraits(); }
       else if (p.kind === 'text') { setMulti(e.props, c, trunc(String(v), 200)); doc._extraText = (doc._extraText || '') + '\n' + String(v); addTraits(); }
       else if (p.kind === 'fk') {
         for (const one of (Array.isArray(v) ? v : String(v).split(p.byName ? /\s*[;|]\s*/ : /\s*[;|,]\s*/))) { const val = String(one).trim(); if (val && !/^(unknown|n\/?a|none|null|nil|tbd|vacant|self|-+|—|\?)$/i.test(val)) S.pendingRefs.push({ from: e.id, value: val, doc: doc.name, rel: p.rel, type: p.type, col: c, ev, prov: cellProv }); }
@@ -2487,7 +2668,9 @@ function ingestRecords(rows, rtype, doc, parent, parentRel, opts = {}) {
         for (const rf of parseRefs(String(v))) {
           const w = rf.word ? rf.word.split(' ').pop() : null;
           const tcls = w ? (classForWord(w) || pascal(w)) : null;
-          const te = getEnt(rf.id, tcls, doc.name, 1.5, P.pattern); if (!te || te === e) continue;
+          const known = rf.fullName && S.alias.get(keyFor(rf.id, doc.name));
+          const te = known ? S.ents.get(R(known)) : getEnt(rf.fullName || rf.id, tcls, doc.name, 1.5, P.pattern); if (!te || te === e) continue;
+          if (rf.fullName) { addAlias(te, rf.id, doc.name, 'ID in parentheses'); if (known) addAlias(te, rf.fullName, doc.name, 'name before the ID'); }
           te.extractors.add(cellProv.x); te.tier = tierMax(te.tier, cellProv.t);
           te.structured = true;
           if (rf.word) addAlias(te, rf.word + ' ' + rf.id, doc.name, 'typed reference');
@@ -2498,6 +2681,12 @@ function ingestRecords(rows, rtype, doc, parent, parentRel, opts = {}) {
         for (let k = 1; k < made.length; k++) if (made[k].rf.via && made[k].tcls && made[k - 1].tcls) {
           const A = made[k - 1], B = made[k], al = alignRel(B.tcls, A.tcls, '');
           if (al.declared) { if (al.reverse) addRel(A.te, B.te, al.type, doc.name, ev, null, P.via); else addRel(B.te, A.te, al.type, doc.name, ev, null, P.via); viaLinked.add(k); }
+          else if (!S.declared) { addRel(B.te, A.te, 'CONNECTED_TO', doc.name, ev, null, P.via); viaLinked.add(k); }
+        }
+        const posLinked = new Set();
+        for (let k = 0; k < made.length; k++) if (made[k].rf.pos) {
+          const rel = made[k].rf.pos === 'upstream' ? 'UPSTREAM_OF' : 'DOWNSTREAM_OF';
+          addRel(e, made[k].te, rel, doc.name, ev, { as_written: `${c}: ${String(v).trim()}` }, cellProv); posLinked.add(k);
         }
         const between = made.length === 2 && /^\s*between\b/i.test(String(v));
         if (between) ties.push([made[0].te, made[1].te, c, String(v)]);
@@ -2505,7 +2694,8 @@ function ingestRecords(rows, rtype, doc, parent, parentRel, opts = {}) {
           const { rf, te, tcls, quant } = made[k];
           const al = alignRel(rowCls, tcls, c);
           if (viaLinked.has(k) && !al.strong) { addRel(e, te, 'CONNECTED_VIA', doc.name, ev, { through: made[k - 1].te.name }, P.via); continue; }
-          const qual = rf.paren && !quant ? rf.paren : rf.via ? 'via' : between ? 'between' : null;
+          if (posLinked.has(k)) continue;
+          const qual = rf.paren && !quant ? rf.paren : rf.via ? 'via' : between ? 'between' : rf.along ? 'along' : null;
           const props = qual ? { qualifier: qual } : null;
           if (between) props.other_end = made[1 - k].te.name;
           if (al.reverse) addRel(te, e, al.type, doc.name, ev, props, cellProv); else addRel(e, te, al.type, doc.name, ev, props, cellProv);
@@ -2513,7 +2703,11 @@ function ingestRecords(rows, rtype, doc, parent, parentRel, opts = {}) {
       }
       else if (p.kind === 'rel') {
         const items = Array.isArray(v) ? v : p.people ? splitPeople(v) : String(v).split(/\s*[;|]\s*/);
-        for (let it of items) { if (it === '' || it == null || typeof it === 'object') continue; it = String(it).replace(/\s*\([^()]*\)\s*$/, '').trim(); if (!it || /^(unknown|n\/?a|none|null|nil|tbd|vacant|self|-+|—|\?)\b/i.test(it)) continue; const o = getEnt(String(it), p.type, doc.name, 1.5, P.tableName); if (o) { o.structured = true; o.extractors.add(cellProv.x); o.tier = tierMax(o.tier, cellProv.t); addRel(e, o, p.rel, doc.name, ev, null, cellProv); } }
+        for (let it of items) { if (it === '' || it == null || typeof it === 'object') continue; it = String(it).replace(/\s*\([^()]*\)\s*$/, '').trim(); if (!it || /^(unknown|n\/?a|none|null|nil|tbd|vacant|self|-+|—|\?)\b/i.test(it)) continue;
+          const cs = p.type === 'Location' && String(it).match(/^(.+?[a-z.])\s*,?\s+([A-Z]{2,3})$/); let st = null;
+          if (cs && REGION_CODES.has(cs[2])) { st = getEnt(cs[2], 'Location', doc.name, 1.5, P.tableName); it = cs[1].trim(); if (st) { st.structured = true; setMulti(st.props, 'kind', 'state or province'); } }
+          let ty = p.type, ownP = false; if (p.rel === 'OWNED_BY' && ty === 'Person') { if (looksLikePersonName(String(it)) && !RX.org.test(String(it))) ownP = true; else ty = RX.org.test(String(it)) || /\s&\s/.test(String(it)) ? 'Organization' : null; }
+          const o = getEnt(String(it), ty, doc.name, 1.5, P.tableName); if (o) { o.structured = true; o.extractors.add(cellProv.x); o.tier = tierMax(o.tier, cellProv.t); if (ownP) addRel(o, e, 'RESPONSIBLE_FOR', doc.name, ev, { column: c, role: c.replace(/_/g, ' ').trim().toLowerCase() }, cellProv); else if (p.reverse) { const inert = p.rel === 'OPERATES' && rowCls && (MATERIAL_RX.test((String(rowCls).match(/[A-Z][a-z]+$/) || [''])[0]) || /^(Product|Material|Substance|Chemical|Document|Concept)$/.test(rowCls) || headParent(rowCls) === 'Product'); addRel(o, e, inert ? 'RESPONSIBLE_FOR' : p.rel, doc.name, ev, inert ? { column: c, as_written: c } : { column: c }, cellProv); } else addRel(e, o, p.rel, doc.name, ev, null, cellProv); if (st && st !== o) addRel(o, st, 'LOCATED_IN', doc.name, ev, { as_written: String(v).trim() }, cellProv); } }
       } else if (p.kind === 'nested') {
         if (Array.isArray(v)) {
           if (v.every(x => typeof x !== 'object')) {
@@ -2532,8 +2726,63 @@ function ingestRecords(rows, rtype, doc, parent, parentRel, opts = {}) {
   });
   if (!parent && opts.cellProv !== P.kv) S.diag.records += rows.length;
 }
+function ingestGraphJSON(doc) {
+  const j = doc.json, N = j.nodes, E = [...(j.relationships || j.edges || j.links || []), ...(Array.isArray(j.negated_relationships) ? j.negated_relationships.map(r => ({ ...r, properties: { ...(r.properties || {}), assertion: 'negated' } })) : [])];
+  const NMETA = new Set(['uid', 'id', 'name', 'label', 'title', 'class', 'type', 'group', 'labels', 'mentions', 'sources', '_source', 'class_tier', 'class_from', 'extractors', 'tier', 'aliases', 'merged_from', 'homonym', 'community', 'local_id', 'local_ids', 'id_scope']);
+  const RMETA = new Set(['weight', 'tier', 'evidence_status', 'label_confidence', 'extractors', 'sources', '_source', 'evidence', 'assertion']);
+  const uidOfN = n => String(n.uid ?? n.id ?? n.properties?.uid ?? '');
+  const pref = new Map(); N.forEach(n => { const m = /^([a-z0-9_]+?)__/.exec(uidOfN(n)); if (m && m[1] !== 'file') pref.set(m[1], (pref.get(m[1]) || 0) + 1); });
+  const ns = [...pref.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || (S.nsOf?.get(doc.name) || doc.name.replace(/\.[^.]+$/, ''));
+  S.nsOf?.set(doc.name, ns);
+  const oc = j.ontology?.classes;
+  if (Array.isArray(oc) && oc.length) {
+    S.declared ||= { classes: {}, relations: [] }; S.declared.classes ||= {}; S.declared.relations ||= [];
+    const marks = oc.some(c => c && 'declared' in c);
+    for (const c of oc) {
+      if (!c || !c.name || !/^[A-Za-z]\w*$/.test(c.name) || c.name === 'Concept' || c.name === 'SourceFile' || (marks ? !c.declared : !c.parent)) continue;
+      const d = S.declared.classes[c.name] ||= { name: c.name };
+      if (c.parent && c.parent !== c.name && !d.parent && !(S.declared.classes[c.parent]?.parent === c.name)) d.parent = c.parent;
+      if (c.description && !d.description) d.description = trunc(String(c.description), 240);
+      d.imported = doc.name;
+    }
+    for (const r of j.ontology.relationshipTypes || []) if (r && r.declared && r.type && (r.domain || r.range) && !S.declared.relations.some(x => x.name === r.type && x.domain === r.domain && x.range === r.range)) S.declared.relations.push({ name: r.type, verb: camel(String(r.type).toLowerCase()), domain: r.domain || null, range: r.range || null, evidence: r.description || 'imported graph', doc: doc.name, imported: doc.name });
+  }
+  const byId = new Map(); let nN = 0, nR = 0;
+  for (const n of N) {
+    if (!n || typeof n !== 'object') continue;
+    const p = n.properties && typeof n.properties === 'object' ? n.properties : n.data && typeof n.data === 'object' ? n.data : n;
+    const name = p.name ?? n.name ?? p.label ?? n.label ?? p.title ?? n.title ?? n.id ?? n.uid; if (name == null || name === '') continue;
+    const labels = Array.isArray(n.labels) ? n.labels.filter(l => l !== 'Entity') : [];
+    const cls = [p.class, n.class, p.type, n.type, labels[labels.length - 1], n.group].find(x => typeof x === 'string' && /^[A-Za-z][\w]*$/.test(x));
+    if (cls === 'SourceFile') continue;
+    const e = getEnt(String(name), null, doc.name); if (!e) continue;
+    nN++; e.structured = true; e.mentions = Math.max(e.mentions, Number(p.mentions) || 1);
+    if (cls && cls !== 'Concept') vote(e, cls, 6, P.imported);
+    (Array.isArray(p.aliases) ? p.aliases : []).forEach(a => addAlias(e, String(a), doc.name, 'alias in an imported graph'));
+    if (!DESCRIBED_RX.test(String(name).replace(LOCAL_ID_RX, '')) && !/…$/.test(String(name))) [p.local_id, ...(Array.isArray(p.local_ids) ? p.local_ids : [])].forEach(x => { if (x && String(x) !== e.name) addAlias(e, String(x), doc.name, 'identifier in an imported graph'); });
+    for (const [k0, v] of Object.entries(p)) { if (NMETA.has(k0) || v == null || v === '') continue; const k = /_/.test(k0) && /[A-Z]/.test(k0) && /[a-z]/.test(k0.replace(/^[A-Z]_/, '')) || /__/.test(k0) ? k0.replace(/_+/g, '_').replace(/^_|_$/g, '').toLowerCase() : propKey(k0); (Array.isArray(v) ? v : [v]).forEach(x => { if (x != null && typeof x !== 'object') setMulti(e.props, k, x); }); }
+    [uidOfN(n), n.id, n.uid, p.uid].filter(x => x != null && x !== '').forEach(u => byId.set(String(u), e));
+  }
+  for (const r of E) {
+    if (!r || typeof r !== 'object') continue;
+    const end = x => x && typeof x === 'object' ? (x.uid ?? x.id) : x;
+    const a = byId.get(String(end(r.from ?? r.source ?? r.start) ?? '')), b = byId.get(String(end(r.to ?? r.target ?? r.end) ?? ''));
+    const type = String(r.type || r.label || r.relation || r.predicate || 'RELATED_TO').trim().toUpperCase().replace(/[^A-Z0-9]+/g, '_').replace(/^_|_$/g, '');
+    if (!a || !b || !type || type === 'MENTIONS') continue;
+    const rp = r.properties && typeof r.properties === 'object' ? r.properties : {}, props = {};
+    for (const [k, v] of Object.entries(rp)) if (!RMETA.has(k) && v != null && v !== '' && typeof v !== 'object') props[k] = v;
+    const evs = Array.isArray(rp.evidence) ? rp.evidence : typeof rp.evidence === 'string' ? [rp.evidence] : [];
+    const rr = addRel(a, b, type, doc.name, evs[0] || null, props, P.imported); if (!rr) continue; nR++;
+    evs.slice(1).forEach(t => addEvidence(rr.evidence, doc.name, String(t)));
+    const t0 = r.tier || rp.tier; if (TIER_RANK[t0]) rr.tier = t0;
+    if (rp.label_confidence && LABEL_RANK[rp.label_confidence]) rr.labelConf = rp.label_confidence;
+    const as = rp.assertion; if (as === 'negated') rr.assert = { neg: 1 }; else if (as === 'speculative') rr.assert = { spec: 1 }; else if (as === 'historical') rr.assert = { yes: 1, past: 1 };
+  }
+  log(`  ${doc.name}: read as an existing graph — ${nN} node(s), ${nR} link(s)${Array.isArray(oc) ? `, ${oc.length} class(es)` : ''}; its identifiers keep the scope "${ns}"`);
+}
 function ingestJSON(doc) {
   const j = doc.json;
+  if (j && !Array.isArray(j) && Array.isArray(j.nodes) && j.nodes.length && j.nodes.some(n => n && typeof n === 'object') && (Array.isArray(j.relationships) || Array.isArray(j.edges) || Array.isArray(j.links))) { ingestGraphJSON(doc); return; }
   const base = rowTypeFrom(doc.name);
   if (Array.isArray(j)) { ingestRecords(j, base, doc, null, null, { tableName: doc.name }); return; }
   if (!j || typeof j !== 'object') return;
@@ -2562,7 +2811,7 @@ function splitSentences(text) {
   for (let block of units) {
     block = block.replace(/^\s*(?:[-*•#>]+|\d+[.)])\s+/gm, '').replace(/\s+/g, ' ').trim();
     if (!block) continue;
-    const prot = block.replace(ABBR, m => m.slice(0, -1) + '∯').replace(/\b([A-Z])\.(?=[A-Z]\.)/g, '$1∯').replace(/\b([A-Z])\. (?=[A-Z][a-z])/g, '$1∯ ');
+    const prot = block.replace(ABBR, m => m.slice(0, -1) + '∯').replace(/\b([A-Z])\.(?=[A-Z]\.)/g, '$1∯').replace(/(?<![°º\d])\b([A-Z])\. (?=[A-Z][a-z])/g, '$1∯ ');
     for (let s of prot.split(/(?<=[.!?])\s+(?=["“(\[]?[\p{Lu}0-9])/u)) {
       s = s.replace(/∯/g, '.').trim();
       if (s.length > 2) out.push(s.length > 1200 ? s.slice(0, 1200) : s);
@@ -2570,7 +2819,7 @@ function splitSentences(text) {
   }
   return out;
 }
-const CAP_RX = /(?<![\p{L}\p{N}_&'’.\-+])(?:\p{Lu}[\p{L}\p{N}_&'’.\-]*(?:\+\p{Lu}[\p{L}\p{N}_&'’.\-]*)*|\d+\p{L}[\p{L}\p{N}_\-]*)(?:(?:\s+(?:of|the|for|de|la|von|van|der|du|del|da|&))*\s+(?:\p{Lu}[\p{L}\p{N}_&'’.\-]*(?:\+\p{Lu}[\p{L}\p{N}_&'’.\-]*)*|(?!(?:19|20)\d\d\b)\d[\p{L}\p{N}_.\-]*))*/gu;
+const CAP_RX = /(?<![\p{L}\p{N}_&'’.\-+°º])(?:\p{Lu}[\p{L}\p{N}_&'’.\-]*(?:\+\p{Lu}[\p{L}\p{N}_&'’.\-]*)*|\d+\p{L}[\p{L}\p{N}_\-]*)(?:(?:\s+(?:of|the|for|de|la|von|van|der|du|del|da|&))*\s+(?:\p{Lu}[\p{L}\p{N}_&'’.\-]*(?:\+\p{Lu}[\p{L}\p{N}_&'’.\-]*)*|(?!(?:19|20)\d\d\b)\d[\p{L}\p{N}_.\-]*))*/gu;
 function findCandidates(s, vocab) {
   const out = [];
   CAP_RX.lastIndex = 0; let m;
@@ -2581,9 +2830,11 @@ function findCandidates(s, vocab) {
     let role = null, hadRole = false;
     while (words.length) {
       const w0 = words[0].replace(/[.,]$/, '').toLowerCase();
+      if (/^\p{Lu}\.$/u.test(words[0]) && words.length > 1 && /^\p{Lu}\p{Ll}/u.test(words[1])) break;
+      if (/^[A-Z][a-z]{2,}ing$/.test(words[0]) && words.length > 1 && (MATERIAL_RX.test(words[0]) || ING_NOUN.has(w0) || FACILITY_HEAD.test(words[1].replace(/[.,]$/, '')))) break;
       if (HONOR.has(w0)) { prev = words[0]; }
       else if (ROLES.has(w0) && words.length > 1) { role = (role ? role + ' ' : '') + words[0]; hadRole = true; }
-      else if (CONNECT.has(w0)) { role = null; }
+      else if (CONNECT.has(w0) && !/^[A-Z]{2,}$/.test(words[0])) { role = null; }
       else if (/^[A-Z][a-z]{2,}ing$/.test(words[0]) && words.length > 1) {   }
       else if (!(STOP.has(w0) || MONTHS.has(w0) || DAYS.has(w0))) break;
       start += words[0].length + 1; words.shift();
@@ -2600,14 +2851,16 @@ function findCandidates(s, vocab) {
     }
     const pj = words.findIndex((w, i) => i < words.length - 1 && /^[A-Z].*['’]s$/.test(w));
     if (pj >= 0) { pieces.push({ words: words.slice(0, pj + 1), start }); pieces.push({ words: words.slice(pj + 1), start: start + words.slice(0, pj + 1).join(' ').length + 1 }); }
+    else if (k > 0 && words[k + 1] && CONNECT.has(words[k + 1].toLowerCase())) { let j = k + 1, rs = start + words.slice(0, k + 1).join(' ').length + 1; while (j < words.length - 1 && CONNECT.has(words[j].toLowerCase())) { rs += words[j].length + 1; j++; } pieces.push({ words: words.slice(j), start: rs }); }
     else if (k > 0) { pieces.push({ words: words.slice(0, k), start }); const rs = start + words.slice(0, k + 1).join(' ').length + 1; pieces.push({ words: words.slice(k + 1), start: rs, role: words[k], roleLinkPrev: true }); }
     else pieces.push({ words, start, role });
     for (const p of pieces) {
       let w = p.words.slice();
       let poppedRole = false;
-      while (w.length && (CONNECT.has(w[w.length - 1].toLowerCase()) || ROLES.has(w[w.length - 1].toLowerCase()))) { if (ROLES.has(w[w.length - 1].toLowerCase())) poppedRole = true; w.pop(); }
+      while (w.length && (CONNECT.has(w[w.length - 1].toLowerCase()) && !/^[A-Z]{2,}$/.test(w[w.length - 1]) || ROLES.has(w[w.length - 1].toLowerCase()))) { if (ROLES.has(w[w.length - 1].toLowerCase())) poppedRole = true; w.pop(); }
       if (!w.length) continue;
       if (poppedRole && w.length <= 2 && /\(\s*$/.test(s.slice(0, p.start)) && !/^[A-Z]{2,}$/.test(w[0])) continue;
+      if (poppedRole && w.length <= 3 && /\b(?:as|became|become|becomes|becoming|named|appointed|promoted to|elected|hired as|joined as)\s+(?:the\s+|a\s+|an\s+|its\s+|their\s+)?$/i.test(s.slice(0, p.start))) continue;
       let name = w.join(' ').replace(/['’]s$/, '').replace(/['’]$/, '').replace(/[.,:;\-]+$/, '');
       const pre = s.slice(0, p.start), atStart = /^[\s*_>#-]*$/.test(pre) || /^[\s*_]*[A-Z][\w &/-]{0,40}:[\s*_]*$/.test(pre);
       if (atStart && /^[\s*_]*:/.test(s.slice(p.start + name.length)) && /^[\s*_>#-]*$/.test(pre) && w.length <= 3) continue;
@@ -2627,7 +2880,7 @@ function findCandidates(s, vocab) {
       }
       if (w.length === 1 && p.start === 0 && !/[A-Z].*[A-Z]|\d|[a-z][A-Z]/.test(name) && !gazHit(name) && !(S._midCaps && S._midCaps.has(name)) &&
           (/(al|ive|ion|ions|ity|ment|ments|ness|ous|ern|ary|ory|ics|able|ible|ful|less|ly|ize|ise|ism|ship|ance|ence|ure|ists?|ings?|ed|[^su]s)$/.test(name) || vocab.has(name.toLowerCase()))) continue;
-      const content = name.split(' ').filter(x => !CONNECT.has(x.toLowerCase()));
+      const content = name.split(' ').filter(x => !CONNECT.has(x.toLowerCase()) || /^[A-Z]{2,}$/.test(x));
       if (content.length > 1 && STOP.has(content[content.length - 1].toLowerCase())) continue;
       if (content.length > 1 && /^(chart|charts|diagram|overview|summary|agenda|contents|introduction|slide|slides|figure|table|appendix|template|dashboard|notes|minutes|presentation|deck|handout)$/i.test(content[content.length - 1])) continue;
       const acr = content.some(x => /^[A-Z0-9&]{2,}$/.test(x) || /[a-z][A-Z]|\d/.test(x));
@@ -2827,22 +3080,31 @@ async function heuristicExtract(textDocs) {
         const t = S.ents.get(R(prevSubj));
         if (t && !t.isDoc) { const tt = typeOf(t), isP = tt === 'Person' || (tt === 'Concept' && looksLikePersonName(t.name)); if (isP === (pro[1] !== 'It')) ms.push({ start: 0, end: pro[0].length, name: t.name, id: t.id, coref: true }); }
       }
+      ms = acronymSpans(s, ms);
       if (!ms.length) { prevSubj = null; continue; }
       ms.sort((a, b) => a.start - b.start || b.end - a.end);
       ms = ms.filter((m, i) => !ms.some((o, j) => j !== i && o.start <= m.start && o.end >= m.end && (o.end - o.start) > (m.end - m.start)));
+      ms = ms.filter(m => !(STATUS_RX.test(m.name) && /\b(?:is|was|are|were|remains|stays|been|now|currently|still|went)\s+(?:(?:reported|reportedly|listed|shown|recorded|marked|logged)\s+)?$/i.test(s.slice(Math.max(0, m.start - 36), m.start))));
       for (const m of ms) {
         if (m.coref) { addEvidence(S.ents.get(R(m.id)).evidence, d.name, s); continue; }
         const e = getEnt(m.name, m.type, d.name, 1, m.nerOnly ? P.ner : P.pattern); if (!e) continue;
         if (m.ner) vote(e, m.ner, 1.2, P.ner);
+        if (m.clsHint) { vote(e, m.clsHint, 3, P.descriptor); setMulti(e.props, 'category', m.clsHint); }
         m.id = e.id; addEvidence(e.evidence, d.name, s);
         if (m.role && !e.props.role) e.props.role = m.role;
+        { const hm = s.slice(Math.max(0, m.start - 12), m.start).match(/\b(Dr|Prof|Professor|Mr|Mrs|Ms|Mx|Sir|Dame|Rev|Hon)\.?\s+$/); if (hm && !e.props.honorific) { e.props.honorific = hm[1] === 'Professor' ? 'Prof.' : /^(Sir|Dame)$/.test(hm[1]) ? hm[1] : hm[1] + '.'; vote(e, 'Person', 1.5, P.hint); } }
+        { const am = s.slice(m.end).match(/^\s+as\s+(?:the\s+|a\s+|an\s+|its\s+|our\s+|their\s+)?((?:(?:Senior|Junior|Lead|Chief|Principal|Head|Staff|Deputy|Assistant|Associate|Vice|Executive|Managing|General|Technical|Program|Project|Process|Plant|Product|Operations|Site|Regional|Global)\s+){0,3}[A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,2})\b/); if (am && ROLE_RX.test(am[1].toLowerCase()) && !e.props.role && (typeOf(e) === 'Person' || looksLikePersonName(e.name))) { e.props.role = am[1]; vote(e, 'Person', 1, P.hint); } }
+        { const ws = e.name.split(/\s+/), head = ws.length > 1 && isCodeLike(ws[ws.length - 1]) ? ws[0] : ws[ws.length - 1]; const fh = [...ws].reverse().find(w => !/^(?:\d+[A-Za-z]?|[A-Z]|[IVX]+)$/.test(w) && !isCodeLike(w)); if (ws.length > 1 && fh && (FACILITY_HEAD.test(fh) && fh !== ws[0] || EQUIP_RX.test(fh) && isCodeLike(ws[ws.length - 1])) && !(e.structured && Object.values(e.typeSrc || {}).some(v => v.tier === 'explicit')) && !/^(Person|Organization|Location|Department|Event)$/.test(e.typeSrc?.[typeOf(e)]?.tier === 'explicit' ? typeOf(e) : '')) { vote(e, 'Facility', 3, P.descriptor); setMulti(e.props, 'kind', fh.toLowerCase()); } const mh = fh || head; if ((MATERIAL_RX.test(mh) || COMMODITY_RX.test(mh) && (isCodeLike(ws[ws.length - 1]) || /^\d/.test(ws[0]))) && ws.length > 1 && !(e.structured && Object.values(e.typeSrc || {}).some(v => v.tier === 'explicit')) && !/^(Organization|Person|Location)$/.test(e.typeSrc?.[typeOf(e)]?.tier === 'explicit' ? typeOf(e) : '')) { vote(e, 'Product', 3, P.descriptor); setMulti(e.props, 'kind', mh.toLowerCase()); } }
+        { const qm = s.slice(m.end, m.end + 120).match(/^\s*(?:\([^()]*\)\s*)*(?:has|had|have|is rated at|operates at|runs at)\s+(?:a|an|the)\s+((?:[a-z][\w-]*\s+){0,4}?[a-z][\w-]*)\s+of\s+(-?\d[\d.,]*\s*(?:°\s?[CF]|%|[A-Za-z][A-Za-z\/]{0,6})?)(?=[\s,.;)]|$)/); if (qm && !/^(number|total|lot|range|series|couple|set)$/.test(qm[1])) setMulti(e.props, qm[1].replace(/[\s-]+/g, '_'), qm[2].replace(/\s+/g, ' ').trim()); }
+        { const sm = s.slice(m.end, m.end + 140).match(/^\s*(?:\([^()]*\)\s*)*(?:is|was|remains|stays|has been|went)\s+(?:(?:currently|now|still|reported|reportedly|listed|shown|recorded|marked|logged)\s+){0,2}(shut ?down|off-?line|on-?line|out of service|in service|under maintenance|in maintenance|on standby|under construction|[A-Za-z]+)\b(?!\s+(?:\d|to|by|from|than|of)\b)(?:\s+(?:for|due to|after|because of|following)\s+([^,.;]{3,60}?))?(?:\s*,?\s+(?:as of|since|effective)\s+([A-Z][a-z]+\.? \d{1,2}, \d{4}|[^,.;]{3,40}))?(?=\s*(?:[,.;]|and\b|$))/); if (sm && STATUS_RX.test(sm[1]) && (/^[A-Z]/.test(sm[1]) || /^(operational|offline|off-line|online|on-line|shut ?down|decommissioned|retired|out of service|in service|under maintenance|in maintenance|tripped|mothballed)$/i.test(sm[1])) && !/^(Person|Location)$/.test(typeOf(e))) { const v = sm[1][0].toUpperCase() + sm[1].slice(1); setMulti(e.props, 'status', v); noteStatus(e, v, d.name, sm[3]?.trim() || (s.slice(0, m.start).match(/^\s*((?:later|earlier|subsequently|afterwards|then|by)\b[^,]{0,40}),\s*$/i) || [])[1]?.toLowerCase()); if (sm[2]) setMulti(e.props, 'status_reason', sm[2].trim()); if (sm[3] && !e.props.status_as_of) e.props.status_as_of = sm[3].trim(); } }
+        { const ws = e.name.split(/\s+/), hw = [...ws].reverse().find(w => !tagCode(w) && !/^\d/.test(w)); if (ws.length > 1 && hw && hw !== ws[0] && tagCode(ws[ws.length - 1]) && !Object.values(e.typeSrc || {}).some(v => v.tier === 'explicit')) { if (CONTAM_RX.test(hw)) { vote(e, 'Contaminant', 3, P.descriptor); setMulti(e.props, 'kind', hw.toLowerCase()); } else if (EXCURSION_RX.test(hw)) { vote(e, 'Incident', 3, P.descriptor); setMulti(e.props, 'kind', hw.toLowerCase()); } } }
         { const vm = s.slice(m.end, m.end + 14).match(/^[*_]*\s+(v\d+(?:\.\d+){0,3})\b/i); if (vm) setMulti(e.props, 'versions', vm[1]); }
         if (/^(Concept|Thing|Product)$/.test(typeOf(e))) { const dh = s.slice(m.end, m.end + 70).replace(/^[*_]+/, '').match(DESC_HEAD); if (dh) vote(e, /^(language)$/.test(dh[1]) ? 'ProgrammingLanguage' : /^(framework|library)$/.test(dh[1]) ? 'SoftwareLibrary' : 'Product', /^(language|framework|library)$/.test(dh[1]) ? 3 : 1.5, P.descriptor); }
         const cls = classFromDefinition(s.slice(m.end, m.end + 90));
         if (cls && AMBIG_ROLE.test(cls.toLowerCase())) { if (!e.props.role && looksLikePersonName(e.name) && typeOf(e) === 'Person') e.props.role = cls.toLowerCase(); }
         else if (cls) {
           if (cls !== 'Person' && (looksLikePersonName(e.name) || typeOf(e) === 'Person') && /(er|or|ist|ian|ant|ent|eer|ee|man|woman|person|ate|ain|ess|ive|ic)$/i.test(cls)) { vote(e, 'Person', 2.5, P.definition); if (!e.props.role) e.props.role = cls.replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase(); }
-          else { vote(e, cls, 2.5, P.definition); if (!e.props.is_a) e.props.is_a = cls; }
+          else { const oc = ORG_KIND_RX.test(cls) || RX.org.test(cls.replace(/([a-z])([A-Z])/g, '$1 $2')) ? 'Organization' : cls; vote(e, oc, 2.5, P.definition); if (!e.props.is_a) e.props.is_a = oc === cls ? cls : cls.replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase(); }
         }
       }
       for (const m of ms) if (m.id && !m.coref) { const id = R(m.id); const p = recent.indexOf(id); if (p >= 0) recent.splice(p, 1); recent.push(id); if (recent.length > 40) recent.shift(); }
@@ -2866,12 +3128,18 @@ async function heuristicExtract(textDocs) {
       const hit = f && ph.split(/\s+/).length <= 10 && RULES.find(([rx]) => rx.test(ph));
       pend = hit ? { d, s, subj: S.ents.get(R(f.id)), type: hit[1], rev: !!hit[2] } : null;
     }
-    const date = (s.match(DATE_RX) || [])[0], amount = (s.match(MONEY_RX) || [])[0], pct = (s.match(PCT_RX) || [])[0];
+    let date = (s.replace(/\b[A-Z]{1,8}-[A-Z0-9]*\d[A-Z0-9-]*/g, x => '#'.repeat(x.length)).match(DATE_RX) || [])[0]; const amount = (s.match(MONEY_RX) || [])[0], pct = (s.match(PCT_RX) || [])[0];
+    { const qd = s.match(/\b(?:Q[1-4]|H[12]|FY\s?)\s?(?:19|20)\d\d\b/); if (qd && (!date || qd[0].includes(date))) date = qd[0]; }
     for (let i = 0; i < ms.length - 1; i++) {
       const a = ms[i], b = ms[i + 1];
-      if (s.slice(a.end, b.start).trim() === '(' && s[b.end] === ')' && (/^[A-Z0-9&\-]{2,8}$/.test(b.name) || ID_TOKEN.test(a.name) || ID_TOKEN.test(b.name))) { mergeEnt(b.id, a.id, 'name (alias) in parentheses'); b.alias = true; }
+      const codeLab = s.slice(a.end, b.start).match(/^\s*\(\s*((?:[a-z]+\s+){0,2}(?:code|id|no\.?|number|ref|reference|tag|ticker|identifier|sku|serial))\s*[:#]?\s*$/i);
+      if (codeLab && /^\s*\)/.test(s.slice(b.end)) && (ID_TOKEN.test(b.name) || /\d/.test(b.name) || /^[A-Z0-9&\-]{2,10}$/.test(b.name))) { const ea = S.ents.get(R(a.id)); mergeEnt(b.id, a.id, 'code in parentheses'); b.alias = true; if (ea) setMulti(ea.props, codeLab[1].toLowerCase().replace(/[^a-z]+/g, '_').replace(/_$/, ''), b.name); }
+      else if (s.slice(a.end, b.start).trim() === '(' && s[b.end] === ')' && (/^[A-Z0-9&\-]{2,8}$/.test(b.name) || ID_TOKEN.test(a.name) || ID_TOKEN.test(b.name))) { mergeEnt(b.id, a.id, 'name (alias) in parentheses'); b.alias = true; }
+      else if (a.alias && /^\s*\)\s*\(\s*$/.test(s.slice(a.end, b.start)) && s[b.end] === ')' && (ID_TOKEN.test(b.name) || /^[A-Z0-9&\-]{2,10}$/.test(b.name))) { mergeEnt(b.id, a.id, 'name (alias) in parentheses'); b.alias = true; }
+      else if (AKA_RX.test(s.slice(a.end, b.start)) && /^\s*["”’']?\s*(?:[),;.]|$)/.test(s.slice(b.end)) && R(a.id) === R(b.id)) b.alias = true;
+      else if (AKA_RX.test(s.slice(a.end, b.start)) && /^\s*["”’']?\s*(?:[),;.]|$)/.test(s.slice(b.end))) { const ea = S.ents.get(R(a.id)), eb = S.ents.get(R(b.id)); if (ea && eb && !ea.isDoc && !eb.isDoc && (typeOf(ea) === 'Concept' || typeOf(eb) === 'Concept' || kindOf(typeOf(ea)) === kindOf(typeOf(eb)))) { mergeEnt(b.id, a.id, 'stated alias ("also referred to as")'); b.alias = true; } }
     }
-    const all = ms.filter(m => !m.alias), cuts = [];
+    const all = ms.filter(m => !m.alias && !m.adjunct), cuts = [];
     const list = [];
     for (let j = 0; j < all.length; j++) {
       const m = all[j], prev = list[list.length - 1];
@@ -2899,9 +3167,16 @@ async function heuristicExtract(textDocs) {
       if (/^\s*(?:,\s*(?:the\s+)?[A-Z]|,?\s*(?:and|or|&|etc)\b)/.test(s.slice(list[hi].end))) return true;
       return /(?:,|\b(?:such as|including|like|namely|countries|nations|states|cities|regions|places|territories))\s*(?:the\s+)?$/i.test(s.slice(0, list[lo].start));
     };
+    const regionDone = new Set();
+    for (let k = 1; k < list.length; k++) {
+      const e = S.ents.get(R(list[k].id)), pe = S.ents.get(R(list[k - 1].id));
+      if (!e || !pe || e === pe || !REGION_CODES.has(e.name) || !/^\s*,\s*$/.test(s.slice(list[k - 1].end, list[k].start)) || !/^(Location|Concept)$/.test(typeOf(pe))) continue;
+      vote(e, 'Location', 4, P.typed); vote(pe, 'Location', 1.5, P.typed); setMulti(e.props, 'kind', 'state or province');
+      addRel(pe, e, 'LOCATED_IN', d.name, s, { as_written: pe.name + ', ' + e.name }, P.rule); typed++; regionDone.add(k - 1);
+    }
     const relAhead = k => { if (k + 1 >= list.length) return false; const g = gap(list[k].end, list[k + 1].start).toLowerCase(); if (isConj(g)) return false; return RULES.some(([rx]) => rx.test(g)) || /^\s*(?:,\s*)?[a-z]+(?:ed|es|s)\b/.test(g); };
     const objIdx = new Set();
-    let clauseSubj = null;
+    let clauseSubj = null, mainSubj = null;
     const skip = new Set(), subjAt = new Map();
     const cpos = s.search(/[A-Za-z)]\s*:\s+\S/), colon = cpos >= 0 ? s.indexOf(':', cpos) : -1;
     if (colon > 0) {
@@ -2918,7 +3193,8 @@ async function heuristicExtract(textDocs) {
         if (/[.;]/.test(phrase) || phrase.split(/\s+/).length > 14) continue;
         let v = null, vAt = -1;
         for (const [rx, type, rev] of RULES) { const mm = phrase.match(rx); if (mm) { v = { type, reverse: !!rev, prov: P.rule }; vAt = mm.index; break; } }
-        if (!v) { const mm = phrase.match(/(?:^|,\s+|\s)([a-z]{3,}(?:es|s|ed))\b(?=\s+(?!of\b)[a-z0-9])/); if (mm && !VERB_STOP.has(mm[1]) && !/^(this|its|has|was|is|as|his|hers|ours|theirs|plus|thus|less|series|status|news)$/.test(mm[1]) && !/(ss|us|ous|ics)$/.test(mm[1])) { v = { type: upperSnake(mm[1]), reverse: false, prov: P.guess }; vAt = mm.index; } }
+        if (!v && /,\s+(?:the\s+|our\s+|their\s+|its\s+|all\s+)?[a-z]{3,}\s+(?:\w+ly\s+)?[a-z]{3,}(?:ed|es)\b/.test(phrase)) continue;
+        if (!v) { const mm = phrase.match(/(?:^|,\s+|\s)([a-z]{3,}(?:es|s|ed))\b(?=\s+(?!of\b)[a-z0-9])/); if (mm && !VERB_STOP.has(mm[1]) && !NOUN_PLURAL.test(mm[1]) && !/^(this|its|has|was|is|as|his|hers|ours|theirs|plus|thus|less|series|status|news)$/.test(mm[1]) && !/(ss|us|ous|ics)$/.test(mm[1])) { v = { type: upperSnake(mm[1]), reverse: false, prov: P.guess }; vAt = mm.index; } }
         if (!v) continue;
         const se = S.ents.get(R(list[si].id));
         for (const k of items) { const ie = S.ents.get(R(list[k].id)); if (!ie || ie === se) continue; if (v.reverse) addRel(ie, se, v.type, d.name, s, null, v.prov); else addRel(se, ie, v.type, d.name, s, null, v.prov); typed++; }
@@ -2926,6 +3202,22 @@ async function heuristicExtract(textDocs) {
         skip.add('p' + before[before.length - 1]);
         break;
       }
+    }
+    const roleAt = new Map();
+    for (const rm of s.matchAll(/\b(serves?|served|serving|acts?|acted|acting|works?|worked|working|became|becomes|become|has become|had become|was named|is named|was appointed|is appointed|has been appointed|was promoted to|was elected|is|was|remains|remained)\s+(as\s+)?(?:the\s+|a\s+|an\s+|its\s+|their\s+)?((?:[A-Z][\w&-]*\s+){0,3}([A-Z][a-z]+))\s+(?:at|of|for|in|on|over)\s+(?:the\s+)?/g)) {
+      const verb = rm[1].toLowerCase(); if (/^(serves?|served|serving|acts?|acted|acting|works?|worked|working)$/.test(verb) && !rm[2]) continue;
+      const last = rm[4].toLowerCase(); if (!ROLES.has(last)) continue;
+      const vAt = rm.index, endAt = rm.index + rm[0].length;
+      let pi = -1; for (let k = list.length - 1; k >= 0; k--) if (list[k].end <= vAt) { if (/^\s*(?:,[^,]{0,60},\s*)?(?:then\s+|later\s+|now\s+|also\s+|currently\s+|previously\s+|formerly\s+|subsequently\s+)?$/.test(gap(list[k].end, vAt))) pi = k; break; }
+      const ti = list.findIndex(m => m.start >= endAt && !s.slice(endAt, m.start).trim());
+      const pe = pi >= 0 && S.ents.get(R(list[pi].id)), te = ti >= 0 && S.ents.get(R(list[ti].id));
+      if (!pe || !te || pe === te || typeOf(pe) === 'Location') continue;
+      const role = rm[3].trim(), orgT = /^(Organization|Department|Group)$/.test(typeOf(te));
+      const type = orgT ? ROLE_TO_REL(role.toLowerCase()) : /^(lead|leader|captain)$/.test(last) ? 'LEADS' : /^(manager|head|director|chief|superintendent|supervisor|foreman|owner|administrator|controller|chair|chairman|chairwoman|chairperson|president|principal|dean|commander)$/.test(last) ? 'MANAGES' : 'WORKS_AT';
+      const since = /^(became|becomes|become|has become|had become|was named|is named|was appointed|is appointed|has been appointed|was promoted to|was elected)$/.test(verb);
+      vote(pe, 'Person', 1.5, P.hint);
+      if (ti === pi + 1) roleAt.set(pi, { type, role, since });
+      else { const pp = { role }; if (date) pp[since ? 'since' : 'date'] = date; addRel(pe, te, type, d.name, s, pp, P.rule); typed++; }
     }
     for (let i = 0; i < list.length - 1; i++) {
       if (skip.has(i) || skip.has(i + 1) || skip.has('p' + i)) continue;
@@ -2935,7 +3227,7 @@ async function heuristicExtract(textDocs) {
       const between = gap(a.end, b.start);
       const lb = between.toLowerCase();
       const ea = S.ents.get(R(a.id)), eb = S.ents.get(R(b.id));
-      if (!ea || !eb || ea === eb) continue;
+      if (!ea || !eb || ea === eb || regionDone.has(i)) continue;
       const par = rawBetween.match(/^\s*\(([^()]{2,40})\)/); if (par && ROLE_RX.test(par[1].toLowerCase()) && !ea.props.title) { ea.props.title = par[1].trim(); vote(ea, 'Person', 1, P.hint); }
       const appo = rawBetween.match(/^[*_]*\s*\(\s*(?:a|an|the|one)\s+((?:[a-z-]+\s+)?[a-z-]+)\s+(of|for|to|from)\s+(?:the\s+)?[*_]*$/i);
       if (appo && /^[*_]*\s*\)/.test(s.slice(b.end)) && !ROLE_RX.test(appo[1].toLowerCase())) { addRel(ea, eb, upperSnake(appo[1] + ' ' + appo[2]), d.name, s, null, P.rule); typed++; continue; }
@@ -2949,10 +3241,12 @@ async function heuristicExtract(textDocs) {
       }
       const nWords = lb.trim() ? lb.trim().split(/\s+/).length : 0;
       let found = null;
+      { const rl = roleAt.get(i); if (rl) found = { type: rl.type, prov: P.rule, role: rl.role, since: rl.since }; }
       const lead = s.slice(i > 0 ? list[i - 1].end : 0, a.start).toLowerCase();
       if (/\b(under|reporting to|reports to)\s*$/.test(lead) && /^\s*(are|is|sits?|works?|we have|you'?ll find|come|comes)\s*$/.test(lb)) found = { type: 'REPORTS_TO', reverse: true, prov: P.rule };
       const clauseBreak = /\S.*?(,\s*(and|but|or|while|whereas|although|though|yet|so)\b|\s(while|whereas|although|though)\s)/.test(lb);
       if (!found && !clauseBreak && nWords <= 10 && between.length <= 90 && !/;/.test(between) && !/:(?!\s*$)/.test(between)) found = matchRel(between, lb, ea, eb, a);
+      if (found) { const em = lb.match(/^\s*(?:also\s+|significantly\s+|greatly\s+|further\s+)?(reduces|reduced|increases|increased|improves|improved|prevents|prevented|lowers|lowered|raises|raised|boosts|boosted|cuts|eliminates|eliminated|minimi[sz]es|minimi[sz]ed|maximi[sz]es|enhances|enhanced|mitigates|mitigated|causes|caused|accelerates|slows|limits|suppresses|inhibits|extends|shortens|stabili[sz]es)\s+((?:[a-z][\w-]*\s+){0,3}[a-z][\w-]*?)\s+(in|on|at|within|across|for|of)\s*(?:the\s+)?$/); if (em && !/^(the|a|an|its|their)$/.test(em[2])) found = { type: 'AFFECTS', prov: P.rule, effect: em[1] + ' ' + em[2] }; }
       if (found) {
         let subj = ea, coordOk = true;
         if (i > 0 && /^\s*,/.test(between)) {
@@ -2965,12 +3259,29 @@ async function heuristicExtract(textDocs) {
           for (let q = i; q >= 0; q--) if (list[q].end <= op) { j = q; break; }
           if (j >= 0) { const sj = subjAt.get(j) || S.ents.get(R(list[j].id)); if (sj && sj !== eb) { subj = sj; coordOk = false; } }
         }
-        clauseSubj = subj; subjAt.set(i + 1, subj);
+        if (typeOf(subj) === 'Location' && !/^(LOCATED_IN|OPERATES_IN|BORN_IN|LIVES_IN|PART_OF|BORDERS|NEAR|CAPITAL_OF|CONTAINS)$/.test(found.type) && mainSubj && mainSubj !== eb && /^\s*,\s*(?:\w+ly\s+)?[a-z]+ing\b/.test(lb)) { subj = mainSubj; coordOk = false; }
+        else if (typeOf(subj) === 'Location' && (found.reverse && /^\s*,/.test(rawBetween) || !found.reverse && !/^(LOCATED_IN|OPERATES_IN|BORN_IN|LIVES_IN|PART_OF|BORDERS|NEAR|CAPITAL_OF|CONTAINS)$/.test(found.type))) {
+          let k = i; while (k > 0 && /^\s*,\s*$/.test(gap(list[k - 1].end, list[k].start)) && typeOf(S.ents.get(R(list[k - 1].id))) === 'Location') k--;
+          if (k > 0 && /^\s+(?:in|at|near|outside|inside|of)\s+(?:the\s+)?$/i.test(gap(list[k - 1].end, list[k].start))) { const h = S.ents.get(R(list[k - 1].id)); if (h && h !== eb && typeOf(h) !== 'Location') { subj = h; coordOk = false; } }
+        }
+        if (/^\s*,?\s*(?:by|through|via)\s+(?:\w+ly\s+)?[a-z]{3,}ing\b/.test(lb) && mainSubj && subj !== mainSubj && mainSubj !== eb) { subj = mainSubj; coordOk = false; }
+        clauseSubj = subj; subjAt.set(i + 1, subj); if (!mainSubj && typeOf(subj) !== 'Location') mainSubj = subj;
         const [from, to] = found.reverse ? [eb, subj] : [subj, eb];
         if (typeOf(from) === 'Location' && /^(DEVELOPED|FOUNDED|AUTHORED|MANAGES|WORKS_FOR)$/.test(found.type)) continue;
         const placeRel = /^(LOCATED_IN|OPERATES_IN|BORN_IN|LIVES_IN|PART_OF)$/.test(found.type);
-        const props = { date, amount: placeRel ? undefined : amount, percent: placeRel ? undefined : pct };
+        const dAt = date ? s.indexOf(date) : -1, subOrd = dAt >= 0 && a.start > dAt && /,/.test(s.slice(dAt, a.start)) && /\b(?:before|after|once|whenever|until|unless|so that)\s+[^,;]*$/i.test(s.slice(dAt, a.start));
+        const props = { date: subOrd ? undefined : date, amount: placeRel ? undefined : amount, percent: placeRel ? undefined : pct };
         if (found.role) { props.role = found.role; if (!from.props.role) from.props.role = found.role; }
+        if (found.effect) props.effect = found.effect;
+        if (date) { const esc = date.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); const tm = s.match(new RegExp('\\b(until|till|through|since|from|starting|effective|as of|by)\\s+(?:in\\s+)?' + esc)); if (tm && s.indexOf(tm[0]) >= a.start) { const w = tm[1].toLowerCase(); if (/^(until|till|through)$/.test(w)) { props.until = date; delete props.date; } else if (/^(since|from|starting|effective|as of)$/.test(w)) { props.since = date; delete props.date; } } }
+        if (found.since && props.date) { props.since = props.date; delete props.date; }
+        if (found.action) props.action = found.action;
+        if (found.qualifier) props.qualifier = found.qualifier;
+        if (/^(COORDINATES_WITH|PARTNERS_WITH|COLLABORATES_WITH)$/.test(found.type)) { const cm2 = s.slice(a.end, b.start).replace(/\([^()]*\)/g, ' ').match(/\b(?:coordinat\w*|liais\w*|collaborat\w*|partner\w*|work\w*)\s+(?:on\s+)?((?:[\w-]+\s+){1,6}?)with\s*$/i); if (cm2 && !/^(closely|together|directly|jointly)\s*$/i.test(cm2[1])) props.on = cm2[1].trim(); }
+        if (/^(PARTNERS_WITH|COLLABORATES_WITH|WORKS_WITH|TEAMS_WITH|COOPERATES_WITH)$/.test(found.type)) { const om = s.slice(b.end).match(/^\s+on\s+(?:the\s+)?([^,.;]{3,80})/); if (om) { props.on = om[1].trim(); const tm2 = list.find(m => m.start === b.end + s.slice(b.end).indexOf(om[1])); const tE = tm2 && S.ents.get(R(tm2.id)); if (tE && tE !== ea && tE !== eb) props.topic = tE.name; } }
+        if (!props.under && !placeRel) { const uM = list.find(m => m.start > b.start && !/[;.]/.test(s.slice(b.end, m.start)) && /\bunder\s+(?:the\s+|a\s+|an\s+)?$/i.test(s.slice(Math.max(b.end, m.start - 14), m.start))); const uE = uM && S.ents.get(R(uM.id)); if (uE && uE !== from && uE !== to) props.under = uE.name; }
+        if (TRANSFER_REL.test(found.type)) { const rt = s.slice(b.end).replace(/^\s*\([^()]*\)/, x => ' '.repeat(x.length)).match(/^\s+to\s+(?:the\s+)?/); let ri = rt ? list.findIndex(m => m.start === b.end + rt[0].length) : -1; const recs = []; while (ri >= 0 && ri < list.length) { const re = S.ents.get(R(list[ri].id)); if (re && re !== from && re !== to && !recs.includes(re.name)) recs.push(re.name); if (ri + 1 < list.length && isConj(gap(list[ri].end, list[ri + 1].start))) ri++; else break; } if (recs.length) props.recipient = recs.length === 1 ? recs[0] : recs; }
+        { const tail = s.slice(a.start); const cm = tail.match(/\b(pending|subject to|contingent (?:up)?on|conditional (?:up)?on|provided that|once)\s+([^,.;]{3,80})/i); if (cm && !props.condition) props.condition = (cm[1] + ' ' + cm[2]).trim(); const um = tail.match(/\bunder\s+(?:a|an|the|its|their)\s+((?:[\w-]+\s+){0,4}(?:agreement|contract|licen[cs]e|deal|framework|memorandum|arrangement|partnership|treaty|mou))\b/i); if (um && !props.under) props.under = um[1].toLowerCase(); }
         const asrt = assertionOf((lead.split(/[.;:]/).pop() || '') + ' ' + lb.replace(/\s+(?:of|at|for|in|to|with|by)(?:\s+the)?\s*$/, ''), lb);
         const modal = found.modality || (asrt.status === 'speculative' ? asrt.modal : null);
         if (modal) props.modality = modal;
@@ -2978,6 +3289,7 @@ async function heuristicExtract(textDocs) {
         if (asrt.historical) props.temporal_context = 'historical';
         const fp = (a.coref || b.coref) ? P.coref : (found.prov || P.rule);
         addRel(from, to, found.type, d.name, s, props, fp); typed++;
+        if (found.since) for (const r of S.rels.values()) if (R(r.to) === to.id && R(r.from) !== from.id && /^(MANAGES|LEADS|OPERATES|OWNS|RUNS|HEADS|OVERSEES|SUPERVISES|DIRECTS)$/.test(r.type) && (r.props?.until || r.props?.temporal_context === 'historical')) { r.props.succeeded_by = from.name; if (!r.props.until && props.since) r.props.until = props.since; }
         const hint = REL_TYPE_HINT[found.type];
         if (hint) { if (hint[0]) vote(from, hint[0], 0.6, P.hint); if (hint[1]) vote(to, hint[1], 0.6, P.hint); }
         const link = (x, y) => { if (!x || !y || x === y) return; if (found.reverse) addRel(y, x, found.type, d.name, s, props, fp); else addRel(x, y, found.type, d.name, s, props, fp); if (hint) { if (hint[0]) vote(found.reverse ? y : x, hint[0], 0.6, P.hint); if (hint[1]) vote(found.reverse ? x : y, hint[1], 0.6, P.hint); } typed++; };
@@ -2986,15 +3298,82 @@ async function heuristicExtract(textDocs) {
         let chainAnd = false; for (let k = i + 1; k < kEnd; k++) if (hasAnd(gap(list[k].end, list[k + 1].start))) chainAnd = true;
         for (let k = i + 2; k < list.length && chainAnd; k++) {
           if (!isConj(gap(list[k - 1].end, list[k].start)) || relAhead(k)) break;
-          link(subj, S.ents.get(R(list[k].id))); objIdx.add(k);
+          const ck = S.ents.get(R(list[k].id));
+          if (/^(LOCATED_IN|OPERATES_IN|BASED_IN|HEADQUARTERED_IN)$/.test(found.type) && ck && typeOf(ck) !== 'Location' && typeOf(S.ents.get(R(list[k - 1].id))) === 'Location') { const pv = [...S.rels.values()].reverse().find(r => R(r.to) === subj.id && r.type !== found.type && r.type !== 'MENTIONS' && r.tier !== 'co_occurrence' && (r.evidence || []).some(x => x.text === s)); if (pv) { const pf = S.ents.get(R(pv.from)); if (pf && pf !== ck) { addRel(pf, ck, pv.type, d.name, s, null, P.rule); typed++; objIdx.add(k); } } break; }
+          link(subj, ck); objIdx.add(k);
         }
         const plural = /^\s*(report|are|were|work|serve|belong|sit|answer|manage|lead|oversee|run|own|share)\b/.test(lb);
         if (coordOk && !found.role && i > 0 && (hasAnd(gap(list[i - 1].end, a.start)) || plural) && !objIdx.has(i)) for (let k = i - 1; k >= 0; k--) {
           if (!isConj(gap(list[k].end, list[k + 1].start)) || objIdx.has(k)) break;
           link(S.ents.get(R(list[k].id)), eb);
         }
+      } else if (/^\s*into\s*$/i.test(lb)) {
       } else if (between.length <= 160 && !/[;]/.test(between)) {
         addRel(ea, eb, 'RELATED_TO', d.name, s, null, P.cooc); co++;
+      }
+    }
+    for (let k = 0; k < list.length - 1; k++) {
+      const pm = gap(list[k].end, list[k + 1].start).match(/^\s*,?\s*(?:in order\s+)?to\s+(?:jointly\s+|further\s+|help\s+)?([a-z]{3,})\s+(?:the\s+|a\s+|an\s+|its\s+|their\s+)?$/);
+      if (!pm || VERB_STOP.has(pm[1]) || /^(be|have|do|get|make|go|see|ensure)$/.test(pm[1])) continue;
+      const obj = S.ents.get(R(list[k + 1].id)), mid = S.ents.get(R(list[k].id)); if (!obj || !mid) continue;
+      const prior = [...S.rels.values()].filter(r => r.type !== 'MENTIONS' && r.tier !== 'co_occurrence' && (R(r.to) === mid.id || SYMMETRIC.has(r.type) && R(r.from) === mid.id) && (r.evidence || []).some(x => x.text === s));
+      const subjects = prior.map(r => S.ents.get(R(r.to) === mid.id ? R(r.from) : R(r.to)));
+      if (!subjects.length && k > 0) { const main = [...S.rels.values()].filter(r => r.type !== 'MENTIONS' && r.tier !== 'co_occurrence' && !/^(LOCATED_IN|SUPPLIES|PART_OF)$/.test(r.type) && (r.evidence || []).some(x => x.text === s) && R(r.from) === R(list[0].id) && list.slice(1, k + 1).some(m => R(m.id) === R(r.to)))[0]; if (main) subjects.push(S.ents.get(R(TRANSFER_REL.test(main.type) ? main.to : main.from))); } if (prior.some(r => /^(PARTNERS_WITH|PARTNERED_WITH|COLLABORATES_WITH|WORKS_WITH|TEAMS_WITH|TEAMED_WITH|JOINED|ALLIES_WITH)$/.test(r.type))) subjects.push(mid);
+      if (!subjects.length) continue;
+      const type = upperSnake(thirdPerson(pm[1])), pp = { as_written: 'to ' + pm[1] }; const pu = s.slice(list[k + 1].end).match(/^\s+for\s+((?:[a-z][\w-]*\s*){1,4})/); if (pu) pp.purpose = pu[1].trim();
+      const subs = [...new Set(subjects)].filter(sj => sj && sj !== obj);
+      const objs = [obj]; for (let q2 = k + 2; q2 < list.length && isConj(gap(list[q2 - 1].end, list[q2].start)); q2++) { const oe = S.ents.get(R(list[q2].id)); if (oe && !objs.includes(oe)) objs.push(oe); }
+      for (const sj of subs) for (const ob of objs) { if (sj === ob) continue; const q = { ...pp }; const others = subs.filter(o => o !== sj).map(o => o.name); if (others.length) q.jointly_with = others.length === 1 ? others[0] : others; addRel(sj, ob, type, d.name, s, q, P.rule); typed++; }
+    }
+    const sentRels = () => [...S.rels.values()].filter(r => r.type !== 'MENTIONS' && r.tier !== 'co_occurrence' && (r.evidence || []).some(x => x.text === s));
+    for (let k = 0; k < list.length - 1; k++) {
+      if (!/^\s*into\s*$/i.test(gap(list[k].end, list[k + 1].start))) continue;
+      const mid = S.ents.get(R(list[k].id)), out = S.ents.get(R(list[k + 1].id)); if (!mid || !out || mid === out) continue;
+      for (const r of sentRels().filter(r => R(r.to) === mid.id && !r.props?.negated && !/^(MERG|INTEGRAT|INCORPORAT|INVEST|PUT|MOV|PLAC|INSERT|SPLIT|DIVID|ORGANI|GROUP|FOLD|ABSORB|TRANSFER|INTRODUC|LOCATED|PART_OF|RELATED)/.test(r.type))) { const sj = S.ents.get(R(r.from)); if (sj && sj !== out) { addRel(sj, out, 'PRODUCES', d.name, s, { input: mid.name, as_written: r.type.toLowerCase().replace(/_/g, ' ') + ' … into' }, P.rule); typed++; } }
+    }
+    { const dm = s.match(/\b(due to|caused by|because of|owing to|as a result of|triggered by|following)\s+(?:a|an|the)?\s*([^,.;]{3,80})/i);
+      if (dm) { const at = s.indexOf(dm[0]); for (const r of sentRels()) { const mf = list.find(m => R(m.id) === R(r.from)), mt = list.find(m => R(m.id) === R(r.to)); if (mf && mt && mf.end <= at && mt.end <= at && !r.props.cause && r.type !== 'LOCATED_IN') r.props.cause = dm[2].trim(); } } }
+    { const hm = s.match(/,\s*(?:temporarily\s+|briefly\s+|partially\s+|fully\s+|thereby\s+|effectively\s+)?(halting|stopping|interrupting|disrupting|delaying|suspending|forcing|causing|reducing|increasing|damaging|shutting down|tripping|idling|curtailing|limiting|blocking)\s+(?:the\s+|a\s+|an\s+)?/i);
+      if (hm) { const at = s.indexOf(hm[0]) + hm[0].length, tm = list.find(m => m.start === at), main = sentRels().filter(r => { const mf = list.find(m => R(m.id) === R(r.from)); return mf && mf.end <= at; })[0];
+        const sj = main && S.ents.get(R(main.from)), te = tm && S.ents.get(R(tm.id));
+        if (sj && te && sj !== te) { addRel(sj, te, 'AFFECTS', d.name, s, { effect: s.slice(s.indexOf(hm[0])).replace(/^,\s*/, '').split(/[,.;]/)[0].trim() }, P.rule); typed++; } } }
+    for (let k = 0; k < list.length - 1; k++) {
+      if (!/^\s*(?:at|in|inside|within)\s+(?:the\s+)?$/i.test(gap(list[k].end, list[k + 1].start))) continue;
+      const pl = S.ents.get(R(list[k + 1].id)); if (!pl || !/^(Facility|Location|Site)$/.test(typeOf(pl)) && !isA(typeOf(pl), 'Facility')) continue;
+      const objs = []; let q = k; while (q >= 0) { objs.push(q); if (q > 0 && isConj(gap(list[q - 1].end, list[q].start))) q--; else break; }
+      for (const o of objs) { const oe = S.ents.get(R(list[o].id)); if (!oe || oe === pl || typeOf(oe) === 'Location') continue; if (sentRels().some(r => R(r.to) === oe.id && /^(OPERATES|MANAGES|RUNS|OWNS|MAINTAINS|LEADS|HOUSES|USES|INSTALLED|BUILT|DEPLOYS)$/.test(r.type))) { addRel(oe, pl, 'LOCATED_IN', d.name, s, { as_written: gap(list[k].end, list[k + 1].start).trim().replace(/\s+the$/i, '') }, P.rule); typed++; } }
+    }
+    { const lm = s.match(/\b(cannot|can ?not|can['’]t|does not|do not|did not|will not|won['’]t|doesn['’]t|is unable to|are unable to|is not able to|must not|may not|could not|is not rated to|is not designed to)\s+([a-z]{3,}\s+[^.;]{3,100})/i);
+      if (lm) { lm[2] = (s.slice(s.indexOf(lm[0]) + lm[0].length - lm[2].length).match(/^(?:[^.;]|\.(?=\d))+/) || [lm[2]])[0]; const at = s.indexOf(lm[0]); let sk = -1; for (let k = list.length - 1; k >= 0; k--) if (list[k].end <= at) { if (/^\s*(?:\([^()]*\)\s*)?$/.test(s.slice(list[k].end, at))) sk = k; break; }
+        const se = sk >= 0 && S.ents.get(R(list[sk].id)); if (se && !list.some(m => m.start > at)) setMulti(se.props, 'limitation', (lm[1].toLowerCase() + ' ' + lm[2]).replace(/\s+/g, ' ').trim()); } }
+    {
+      const tv = s.match(/\b(took over|takes over|has taken over|have taken over|took charge of|took the helm of|(?:assumed|assumes|took|takes|has assumed) (?:[a-z-]+\s+){0,2}?(?:leadership|control|management|ownership|responsibility|oversight|charge|command|stewardship) (?:of|for))\s+(?:(that|this|the|its|their|his|her)\s+)?((?:[a-z]{3,}\s+){0,2}[a-z]{3,})?/i);
+      if (tv) {
+        const vAt = s.indexOf(tv[0]), taker = [...list].reverse().find(m => m.end <= vAt && /^\s*(?:then\s+|later\s+|formally\s+)?$/.test(s.slice(m.end, vAt))), te = taker && S.ents.get(R(taker.id));
+        let target = null; const direct = list.find(m => m.start >= vAt + tv[1].length && /^\s*(?:the\s+)?$/.test(s.slice(vAt + tv[1].length, m.start)));
+        if (direct) target = S.ents.get(R(direct.id));
+        else if (tv[3]) { const ws3 = tv[3].toLowerCase().split(/\s+/).map(singular).filter(w => !/^(operation|duty|role|responsibility|function|team|work|job|position|post|activity|day|management|leadership|control|oversight)$/.test(w)); const cand = ws3.length && [...list].reverse().find(m => m.end <= vAt && m !== taker && norm(S.ents.get(R(m.id))?.name || '').split(' ').map(singular).some(x => ws3.includes(x))); target = cand && S.ents.get(R(cand.id)); }
+        if (!target && te) { const h = [...S.rels.values()].find(r => R(r.from) !== te.id && /^(MANAGES|LEADS|OPERATES|OWNS|RUNS|HEADS|OVERSEES|RESPONSIBLE_FOR)$/.test(r.type) && (r.props?.until || relAssertion(r) === 'historical') && (r.evidence || []).some(x => x.text === s)); if (h) target = S.ents.get(R(h.to)); }
+        if (te && target && te !== target) {
+          const held = [...S.rels.values()].filter(r => R(r.to) === target.id && R(r.from) !== te.id && /^(MANAGES|LEADS|OPERATES|OWNS|RUNS|HEADS|OVERSEES|WORKS_AT|RESPONSIBLE_FOR)$/.test(r.type) && (r.evidence || []).some(x => x.text === s));
+          const nw = (tv[1].match(/(leadership|control|management|ownership|responsibility|oversight|stewardship|command)/i) || [])[1]?.toLowerCase();
+          const type = nw ? { leadership: 'LEADS', control: 'CONTROLS', management: 'MANAGES', ownership: 'OWNS', responsibility: 'RESPONSIBLE_FOR', oversight: 'OVERSEES', stewardship: 'RESPONSIBLE_FOR', command: 'LEADS' }[nw] : held.find(r => r.type !== 'WORKS_AT')?.type || 'MANAGES', when = held.find(r => r.props?.until)?.props.until || date;
+          addRel(te, target, type, d.name, s, when ? { since: when, as_written: tv[1].toLowerCase() } : { as_written: tv[1].toLowerCase() }, P.rule); typed++;
+          held.forEach(r => { if (when && !r.props.until) r.props.until = when; r.props.succeeded_by = te.name; });
+        }
+      }
+    }
+    {
+      const nm = s.match(/,?\s*\b(though|although|but|while|whereas|yet|however)\s+(?:,\s*)?(it|they|this|that|these|he|she)\s+(?:does|do|did|is|was|are|were|has|have|had|will|would|can|could|may|might)(?:\s+not|n['’]t)\s+(?:yet\s+|always\s+|significantly\s+)?([a-z]{3,})\b((?:\s+(?!at\b|above\b|below\b|under\b|over\b|when\b|during\b|beyond\b|in\b|on\b|for\b|with\b)[a-z][\w-]*){0,3})(?:\s+((?:at|above|below|under|over|when|during|beyond)\b[^,.;]{0,60}))?/i);
+      if (nm) {
+        const at = s.indexOf(nm[0]), before = list.filter(m => m.end <= at);
+        const prior = [...S.rels.values()].filter(r => r.type !== 'MENTIONS' && r.tier !== 'co_occurrence' && !r.props?.negated && (r.evidence || []).some(x => x.text === s) && before.some(m => R(m.id) === R(r.from)) && before.some(m => R(m.id) === R(r.to)));
+        const pr = prior.find(r => r.props?.effect) || prior[prior.length - 1];
+        const verb = nm[3].toLowerCase();
+        if (pr && !VERB_STOP.has(verb) && !/^(be|have|do|get|make|go)$/.test(verb)) {
+          const sj = S.ents.get(R(pr.from)), ob = S.ents.get(R(pr.to)), type = upperSnake(thirdPerson(verb));
+          if (sj && ob && type !== pr.type) { const pp = { negated: true, effect: (thirdPerson(verb) + nm[4]).trim(), as_written: nm[0].replace(/^[,\s]+/, '').trim() }; if (nm[5]) pp.condition = nm[5].trim(); addRel(sj, ob, type, d.name, s, pp, P.rule); typed++; }
+        }
       }
     }
     for (const h of demonymsIn(s)) {
@@ -3068,12 +3447,48 @@ function demonymsIn(s) {
   }
   return out;
 }
+const STATUS_RX = /^(operational|online|on-line|running|in service|active|available|commissioned|armed|offline|off-line|shut ?down|down|tripped|out of service|under maintenance|in maintenance|idle|on standby|standby|unavailable|decommissioned|retired|inactive|mothballed|disarmed|pending|planned|under construction)$/i;
+const statusClass = v => { const x = String(v).toLowerCase().trim(); return /^(operational|online|on-line|running|in service|active|available|commissioned|armed)$/.test(x) ? 'up' : /^(pending|planned|under construction)$/.test(x) ? 'not yet' : /^(decommissioned|retired|mothballed)$/.test(x) ? 'retired' : STATUS_RX.test(x) ? 'down' : null; };
+function noteStatus(e, v, dn, when) { if (!e || !statusClass(v)) return; S.statusSeen ||= new Map(); const a = S.statusSeen.get(e.id) || []; if (!a.some(x => x.v.toLowerCase() === String(v).toLowerCase() && x.doc === dn)) a.push({ v: String(v).trim(), doc: dn, when }); S.statusSeen.set(e.id, a); }
+function flagSourceConflicts() {
+  let n = 0; const live = [...S.rels.values()].filter(r => r.type !== 'MENTIONS' && r.tier !== 'co_occurrence');
+  const lab = { asserted: 'fact', speculative: 'possible', negated: 'not true', historical: 'former' };
+  for (const r of live) {
+    const bd = r.byDoc; if (!bd || Object.keys(bd).length < 2) continue;
+    const per = Object.entries(bd).map(([dn, s]) => [dn, s.has('negated') ? 'negated' : s.has('speculative') && !s.has('asserted') ? 'speculative' : s.has('asserted') ? 'asserted' : [...s][0]]);
+    if (new Set(per.map(p => p[1])).size > 1) { r.props.sources_disagree = per.map(([dn, s]) => `${lab[s] || s} in ${dn}`).join('; '); n++; }
+  }
+  const byPair = new Map();
+  for (const r of live) { const k = R(r.from) + '|' + R(r.to); if (!byPair.has(k)) byPair.set(k, []); byPair.get(k).push(r); }
+  for (const rs of byPair.values()) {
+    if (rs.length < 2) continue;
+    const fam = t => /^(OPERATES|MANAGES|LEADS|RUNS|HEADS|OVERSEES|OWNS|SUPERVISES|DIRECTS|CONTROLS)$/.test(t) ? 'control' : null;
+    for (const r of rs) { const others = rs.filter(o => o !== r && o.type !== r.type && fam(o.type) && fam(o.type) === fam(r.type) && [...o.docs].some(dn => !r.docs.has(dn)) && ![...r.docs].some(dn => o.docs.has(dn))); if (others.length) { r.props.other_sources_say = others.map(o => `${o.type} in ${[...o.docs].join(', ')}`).join('; '); n++; } }
+  }
+  const NOT_LIVE = /\b(evaluat\w*|trial\w*|pilot\w*|planned|proposed|pending|testing|under test|qualification|candidate|prototype|on hold|draft|inactive|retired|decommission\w*)\b/i;
+  for (const r of live) {
+    if (!/^(USES|USES_\w+|OPERATES|RUNS|DEPLOYS|RUNS_ON|POWERED_BY|DEPENDS_ON)$/.test(r.type) || r.props.modality) continue;
+    for (const e of [S.ents.get(R(r.to)), S.ents.get(R(r.from))]) { const sk = e && Object.keys(e.props).find(k => /^(?:[a-z]+[ _])?(?:status|state|stage|phase)$/i.test(k)), st = sk && first(e.props[sk]); if (st && NOT_LIVE.test(String(st))) { r.props.disputed = `${e.name} has status "${st}"`; n++; break; } }
+  }
+  const stAgg = new Map(); for (const [id, a] of S.statusSeen || []) { const k = R(id); stAgg.set(k, [...(stAgg.get(k) || []), ...a]); }
+  for (const [id, a] of stAgg) { const e = S.ents.get(id), byDoc = new Map(); for (const x of a) byDoc.set(x.doc, [...(byDoc.get(x.doc) || []), x]); const latest = [...byDoc.values()].map(xs => xs[xs.length - 1]); if (!e || byDoc.size < 2 || new Set(latest.map(x => statusClass(x.v))).size < 2) continue; e.props.status_conflict = [...byDoc].map(([dn, xs]) => xs.map(x => `${x.v}${x.when ? ' (' + x.when + ')' : ''}`).join(' → ') + ` in ${dn}`).join('; '); n++; }
+  { const SINGLE = /\b(lead|head|chief|director|manager|superintendent|supervisor|principal|president|ceo|cto|cfo|coo|chair\w*)\b/i, grp = new Map(); for (const r of live) { const rl = first(r.props.role); if (!rl || !SINGLE.test(rl) || relAssertion(r) !== 'asserted' || r.props.until) continue; const k = R(r.to) + '|' + String(rl).toLowerCase(); grp.set(k, [...(grp.get(k) || []), r]); } for (const rs of grp.values()) { const who = new Set(rs.map(r => R(r.from))); if (who.size < 2) continue; for (const r of rs) r.props.role_contested = rs.filter(o => R(o.from) !== R(r.from)).map(o => `also ${S.ents.get(R(o.from))?.name} in ${[...o.docs].join(', ')}`).filter((x, i, arr) => arr.indexOf(x) === i).join('; '); n++; } }
+  const RESP = /^(RESPONSIBLE_FOR|MANAGES|OPERATES|LEADS|RUNS|HEADS|OVERSEES|SUPERVISES|DIRECTS|CONTROLS|OWNS|WORKS_AT|MAINTAINS)$/;
+  for (const r of live) {
+    if (!RESP.test(r.type) || relAssertion(r) !== 'asserted' || r.props.until) continue;
+    const old = live.filter(o => o !== r && RESP.test(o.type) && R(o.from) === R(r.from) && R(o.to) === R(r.to) && (relAssertion(o) === 'historical' || o.props.until) && [...o.docs].some(dn => !r.docs.has(dn)));
+    if (!old.length) continue; const o = old[0], nx = o.props.succeeded_by ? S.ents.get(R(first(o.props.succeeded_by)))?.name || first(o.props.succeeded_by) : live.filter(x => x !== r && RESP.test(x.type) && R(x.to) === R(r.to) && R(x.from) !== R(r.from) && relAssertion(x) === 'asserted').map(x => S.ents.get(R(x.from))?.name).find(Boolean);
+    r.props.other_sources_say = `former: ${o.type}${o.props.until ? ' until ' + first(o.props.until) : ''} in ${[...o.docs].join(', ')}${nx ? '; now ' + nx : ''}`; n++;
+  }
+  S.diag.sourceConflicts = n;
+  if (n) log(`  ${n} place(s) where sources disagree or a link is contradicted by a status — kept and marked, not merged silently`);
+}
 function dropPlaceMisfits() {
   let n = 0;
   for (const [k, r] of [...S.rels]) {
     if (r.tier !== 'explicit' || !/^(MANAGES|DEVELOPED|MANUFACTURES|USES|DEPENDS_ON|SUPPORTS|AUTHORED)$/.test(r.type)) continue;
     const a = S.ents.get(R(r.from)), b = S.ents.get(R(r.to)); if (!a || !b) continue;
-    if (typeOf(b) === 'Location' && typeOf(a) !== 'Location') { S.rels.delete(k); n++; }
+    if (typeOf(b) === 'Location' && typeOf(a) !== 'Location') { if (b.name.includes(' ') && THING_HEAD.test(b.name.toLowerCase().split(' ').pop()) && /^(MANAGES|USES|SUPPORTS)$/.test(r.type)) { vote(b, 'Facility', 3, P.typed); continue; } S.rels.delete(k); n++; }
   }
   if (n) log(`  ${n} link(s) dropped: a place used as a modifier ("the Mojave trials") is not what was managed, built or used`);
   let m = 0; const esc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -3332,6 +3747,8 @@ function extractSituations(docs = []) {
       while (++k < M.length && listSep.test(s.slice(mem[mem.length - 1].end, M[k].start))) mem.push(M[k]);
       if (mem.length < 2) continue;
       const head = gm[1].toLowerCase().replace(/\s+/g, ' ');
+      { const pre = s.slice(0, Math.max(0, M[i].start - 90) + gm.index), sm = M.filter(x => x.end <= pre.length && !mem.includes(x) && /^\s*(?:\([^()]*\)\s*)*(?:is|was|are|were|became|becomes|remains|,)\s*$/i.test(pre.slice(x.end))).pop();
+        if (sm && !/^(Person|Location)$/.test(typeOf(sm.e))) { const own = /venture|subsidiar|holding|joint/.test(head), rt = own ? 'OWNS' : /team|committee|panel|task ?force|working group|cohort|consortium|coalition|alliance|syndicate|partnership/.test(head) ? 'MEMBER_OF' : 'PART_OF'; if (!sm.e.props.kind) sm.e.props.kind = head; for (const x of mem) { if (own) { addRel(x.e, sm.e, rt, d.name, s0, { kind: head }, P.typed); if (typeOf(x.e) !== 'Person') vote(x.e, 'Organization', 1.5, P.hint); } else addRel(x.e, sm.e, rt, d.name, s0, null, P.typed); nLink++; } i = k - 1; continue; } }
       const cls = declaredClassFor(head, 'Group');
       const nm = mem.map(x => x.e.name), list = nm.length > 2 ? nm.slice(0, -1).join(', ') + ' and ' + nm[nm.length - 1] : nm.join(' and ');
       const g = getEnt(`${head} of ${list}`, cls, d.name, 3, P.typed); if (!g) continue;
@@ -3412,6 +3829,122 @@ function extractEquations(docs) {
   }
   if (n) log(`  ${n} equation(s) kept as nodes with their variables and ${nl} link(s) to what they govern`);
 }
+const ID_PREFIX_CLASS = { BESS: 'BatteryStorage', ESS: 'EnergyStorage', PV: 'SolarArray', GEN: 'Generator', DG: 'Generator', SUB: 'Substation', XFMR: 'Transformer', TX: 'Transformer', CB: 'CircuitBreaker', BRK: 'Breaker', SW: 'Switch', REC: 'Recloser', RCL: 'Recloser', LOAD: 'Load', LD: 'Load', FDR: 'Feeder', BUS: 'Bus', PMP: 'Pump', VLV: 'Valve', TK: 'Tank', MTR: 'Meter', HX: 'HeatExchanger', CMP: 'Compressor', AHU: 'AirHandlingUnit', UPS: 'UPS', PLC: 'Controller', RTU: 'RemoteTerminalUnit', SRV: 'Server', SVR: 'Server', DB: 'Database', RTR: 'Router', FW: 'Firewall', VM: 'VirtualMachine', POL: 'Policy', SOP: 'Procedure', REQ: 'Requirement', INC: 'Incident', WO: 'WorkOrder', PO: 'PurchaseOrder', INV: 'Invoice', TKT: 'Ticket' };
+function entsInText(text, docName, skip) {
+  const cand = [];
+  for (const e of S.ents.values()) {
+    if (e.merged || e.isDoc || (skip && skip.has(e.id)) || !e.docs.has(docName)) continue;
+    for (const n of [e.name, ...(e.aliases || [])]) { if (!n || n.length < 3) continue; const rx = new RegExp('(?<![\\w-])' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\w-])'); const m = text.match(rx); if (m) cand.push({ e, at: m.index, end: m.index + n.length }); }
+  }
+  cand.sort((a, b) => (b.end - b.at) - (a.end - a.at));
+  const out = []; for (const c of cand) if (!out.some(o => c.at < o.end && c.end > o.at) && !out.some(o => o.e === c.e)) out.push(c);
+  return out.sort((a, b) => a.at - b.at);
+}
+function structureFromText(docs) {
+  let nT = 0, nP = 0, nL = 0, nE = 0;
+  const weakCls = e => /^(Concept|Thing|Organization|Product|Document|Publication)$/.test(typeOf(e)) && !Object.values(e.typeSrc || {}).some(v => v.tier === 'explicit');
+  for (const e of S.ents.values()) {
+    if (e.merged || e.isDoc || e.generated) continue;
+    const names = [e.name, ...(e.aliases || [])];
+    const pol = names.map(n => n.match(/^(Policy|Procedure|Rule|Directive|Regulation|Protocol|Guideline|Requirement|Constraint|Standard Operating Procedure)\s+[A-Z0-9][\w.-]*\d/)).find(Boolean);
+    if (pol && !/^(Policy|Procedure|Rule|Directive|Regulation|Protocol|Guideline|Requirement|Constraint)$/.test(typeOf(e))) { vote(e, pascal(pol[1]), 4, P.typed); nT++; continue; }
+    if (weakCls(e) || typeOf(e) === 'Concept') {
+      const initials = n => n.replace(/\s+\S*\d\S*$/, '').split(/[\s-]+/).filter(w => /^[A-Za-z]/.test(w) && !/^(of|the|and|for|&)$/i.test(w)).map(w => w[0].toUpperCase()).join(''), abbr = names.some(n => { const m = n.match(/^(.+?)\s+([A-Z]{2,5})-?\d{1,4}[A-Z]?$/); return m && initials(m[1]).endsWith(m[2]); });
+      const pref = abbr ? null : names.map(n => (n.match(/(?:^|\s)([A-Z]{2,5})-?\d{1,4}[A-Z]?$/) || [])[1]).find(p => p && (ID_PREFIX_CLASS[p] || (p.length >= 4 && classForWord(p.toLowerCase()))));
+      if (pref) { const c = ID_PREFIX_CLASS[pref] || classForWord(pref.toLowerCase()); if (c && c !== typeOf(e)) { if (typeOf(e) === 'Organization' && !/\b(Inc|Ltd|LLC|Corp|GmbH|Company|Co)\b\.?$/.test(e.name)) { delete e.types.Organization; delete e.typeSrc.Organization; } vote(e, c, 2.6, P.typed); setMulti(e.props, 'kind_from_id', pref); nT++; continue; } }
+    }
+    if (typeOf(e) === 'Concept' && /\b(District|Sector|Zone|Region|Ward|Borough|Precinct|Campus|Quarter|Township|County|Province|Territory|Neighbou?rhood|Municipality|Prefecture|Canton|Parish)\b/.test(e.name) && /^\p{Lu}/u.test(e.name) && e.name.split(' ').length <= 5) { vote(e, 'Location', 1.2, P.typed); nT++; }
+  }
+  for (const d of docs) {
+    const text = String(d.text || ''); if (!text || text.length > 300000) continue;
+    const lines = text.split('\n');
+    const secOf = i => { for (let k = i; k >= 0; k--) if (/^#{1,6}\s/.test(lines[k])) return k; return -1; };
+    const secBody = h => { const out = []; for (let k = h + 1; k < lines.length && !/^#{1,6}\s/.test(lines[k]); k++) out.push(lines[k]); return out.join(' ').replace(/\s+/g, ' '); };
+    const genIn = (body, test) => [...S.ents.values()].filter(e => !e.merged && e.generated && e.docs.has(d.name) && test(e) && (e.evidence || []).some(ev => ev.doc === d.name && body.includes(String(ev.text).replace(/\s+/g, ' ').slice(0, 50))));
+    const isEvt = e => /(Event|Incident)$/.test(typeOf(e)) || (isA(typeOf(e), 'Occurrence') && typeOf(e) !== 'Activity');
+    const evOfSec = new Map();
+    lines.forEach((l, i) => {
+      if (!/^#{1,6}\s/.test(l)) return;
+      const h = l.replace(/^#+\s*/, '').replace(/^\d+(?:\.\d+)*[.)]?\s*/, '').trim();
+      const evs = genIn(secBody(i), isEvt); if (evs.length !== 1) return;
+      evOfSec.set(i, evs[0]);
+      const id = (h.match(/\b([A-Z]{2,}(?:-[A-Z0-9]+)*-\d[\w-]*)\b/) || [])[1];
+      if (id && /\b(event|incident|log|outage|disturbance|fault|failure|accident|alarm|trip|occurrence|report)\b/i.test(h)) { addAlias(evs[0], id, d.name, 'section heading'); evs[0].props.log_id ||= id; evs[0].props.reported_in ||= h.replace(/\s*\([^()]*\)\s*$/, '').replace(/\b([A-Z])([A-Z]+)\b/g, (x, a, b) => a + b.toLowerCase()); nE++; }
+    });
+    const dateOf = i => { for (let k = i; k >= 0; k--) { const m = lines[k].match(DATE_RX); if (m) return m[0]; } return d.meta && d.meta.date || null; };
+    let steps = [];
+    const flush = () => {
+      if (steps.length >= 2) {
+        let prev = null;
+        steps.forEach((st, n) => {
+          const clean = st.text.replace(/\s*\([^()]*\)/g, '').replace(/\s+/g, ' ').trim();
+          const cl = clean.split(/,\s+|;\s+|(?<!\b(?:St|Dr|Mr|Mrs|Ms|No|Co|Inc|Ltd|Jr|Sr|vs|etc|Mt|Ft|approx))\.\s|\s+which\s+|\s+because\s+/);
+          const clause = (/^(Following|After|Before|During|Upon|Once|When|While|At|Within|Prior to|Due to|Because of|In response to)\b/.test(cl[0]) && cl[1] ? cl[1] : cl[0]).replace(/[.:]$/, '');
+          const w = clause.split(' '), short = w.slice(0, 8).join(' ') + (w.length > 8 ? '…' : '');
+          const a = getEnt(`${st.time} ${short}`, 'Activity', d.name, 2, P.rule); if (!a) return;
+          a.generated = true; a.structured = true; addEvidence(a.evidence, d.name, st.text);
+          Object.assign(a.props, { kind: 'log entry', time: st.time, sequence: n + 1, statement: trunc(st.text, 400) });
+          if (st.tz) a.props.timezone = st.tz;
+          const dt = dateOf(st.line); if (dt && !a.props.date) a.props.date = dt;
+          const q = quantities(st.text); for (const [k, v] of Object.entries(q)) setMulti(a.props, k, v);
+          const ments = entsInText(st.text, d.name, new Set([a.id]));
+          ments.forEach((m, k) => addRel(a, m.e, 'INVOLVES', d.name, st.text, k === 0 && m.at < 40 ? { role: 'actor' } : null, P.rule));
+          if (prev) addRel(prev, a, 'PRECEDES', d.name, `${prev.props.time} then ${st.time}`, null, P.rule);
+          let hk = secOf(st.line), ev = evOfSec.get(hk);
+          if (!ev && hk >= 0) { let lv = lines[hk].match(/^#+/)[0].length; for (let k = hk - 1; k >= 0 && lv > 1; k--) { const hm = lines[k].match(/^(#+)\s/); if (!hm || hm[1].length >= lv) continue; if (evOfSec.has(k)) { ev = evOfSec.get(k); break; } lv = hm[1].length; } }
+          if (ev && ev !== a) addRel(a, ev, 'PART_OF', d.name, st.text, { qualifier: 'response timeline' }, P.typed);
+          prev = a; nL++;
+        });
+      }
+      steps = [];
+    };
+    lines.forEach((l, i) => {
+      const m = l.match(/^\s*(?:[-*•]\s*)?(?:\[)?((?:\d{4}-\d{2}-\d{2}[ T])?\d{1,2}:\d{2}(?::\d{2})?)(?:\])?\s*([A-Z]{1,4}\b)?\s*[:\-–—|]\s*(\S.{5,})$/);
+      if (m) steps.push({ time: m[1], tz: m[2] && /^(UTC|GMT|Z|[ECMP][SD]T|CET|CEST|BST|IST|JST)$/.test(m[2]) ? m[2] : null, text: m[3].trim(), line: i });
+      else if (steps.length && /^\s{2,}\S/.test(l)) steps[steps.length - 1].text += ' ' + l.trim();
+      else if (l.trim() || /^#/.test(l)) flush();
+    });
+    flush();
+    const MODAL = /\b(must|shall|should|may only|may not|must not|cannot|can only|is required to|are required to|never|only (?:after|when|if|once|while))\b/i;
+    lines.forEach((l, i) => {
+      const m = l.match(/^\s*[-*•]\s+([^:]{3,80}?)(?:\s*\(([^()]{3,80})\))?:\s+(.{12,})$/); if (!m || !MODAL.test(m[3])) return;
+      const label = m[1].trim(), title = m[2] ? m[2].trim() : null, stmt = m[3].trim();
+      if (/^\d/.test(label) || /^(note|example|e\.g|tip|warning|caution)$/i.test(label)) return;
+      let pe = S.ents.get(R(S.alias.get(keyFor(label, d.name)) || '')) || (title && S.ents.get(R(S.alias.get(keyFor(title, d.name)) || '')));
+      const kw = (label.match(/\b(Policy|Rule|Constraint|Limit|Requirement|Procedure|Directive|Guideline|Protocol|Regulation)\b/i) || [])[1];
+      if (!pe && !kw) return;
+      if (!pe) { pe = getEnt(label, pascal(kw.toLowerCase() === 'limit' ? 'Constraint' : kw.toLowerCase()), d.name, 2, P.rule); if (!pe) return; }
+      else if (kw && !/^(Policy|Rule|Constraint|Requirement|Procedure|Directive|Guideline|Protocol|Regulation)$/.test(typeOf(pe))) vote(pe, pascal(kw.toLowerCase() === 'limit' ? 'Constraint' : kw.toLowerCase()), 4, P.typed);
+      pe.structured = true; addEvidence(pe.evidence, d.name, l.replace(/^\s*[-*•]\s+/, ''));
+      pe.props.statement = trunc(stmt, 400); if (title && !pe.props.title && title !== pe.name) pe.props.title = title;
+      if (title && ID_END.test(label) && !ID_END.test(title) && !isCodeLike(title) && /^\p{Lu}/u.test(title)) { addAlias(pe, title, d.name, 'title given with the identifier'); addAlias(pe, label, d.name, 'identifier'); pe.preferredName = title; pe.surface[title] = (pe.surface[title] || 0) + 1; }
+      const cond = stmt.match(/\b(whenever|only after|only when|only if|only once|after|once|when|if|until|unless|provided that|as long as|during)\s+(.+?)(?:[.;]\s*$|$)/i);
+      if (cond) pe.props.condition = (cond[1] + ' ' + cond[2]).replace(/[.;]\s*$/, '');
+      const act = stmt.match(/\b(?:must|shall|should|may only|may|can only|is required to|are required to)\s+(?:not\s+)?(?:be\s+)?(.+?)(?=\s+(?:whenever|when|if|once|after|before|until|unless|provided|during|only)\b|[.;](?=\s|$)|$)/i);
+      if (act) pe.props.action = (/[=<>≤≥]/.test(act[1]) ? act[1] : act[1].replace(/\s*\([^()]*\)/g, '')).trim();
+      const fm = stmt.match(/([A-Za-z][\w]*(?:_[\w]+)?(?:\([^()]*\))?\s*(?:=|≤|≥|<=|>=|<|>)\s*(?:[^.;]|\.\d)+?)(?=\s+(?:during|when|while|whenever|for|at|if|unless|until|across|in order)\b|[.;]?\s*$)/);
+      if (fm && /[_(^√]|sqrt/.test(fm[1])) {
+        const ex = fm[1].trim(); pe.props.expression = ex;
+        const vars = [...new Set([...ex.matchAll(/\b([A-Za-z]+_[A-Za-z0-9]+|[A-Z])\s*(?=\()/g)].map(x => x[1]))]; if (vars.length) pe.props.variables = vars;
+        const b = ex.match(/(<=|≤|<|>=|≥|>)\s*(-?\d+(?:\.\d+)?)\s*([A-Za-z%°µ][\w/%°²³·^-]*)?\s*$/); if (b) { pe.props[/[<≤]/.test(b[1]) ? 'max_value' : 'min_value'] = +b[2]; if (b[3]) pe.props.unit = b[3]; }
+        const tail = stmt.slice(stmt.indexOf(ex) + ex.length).match(/^\s+(during|when|while|whenever|for|at|across|in)\s+(.+?)[.;]?\s*$/i); if (tail) pe.props.applies_during = tail[2];
+      }
+      for (const [k, v] of Object.entries(quantities(stmt))) if (pe.props[k] == null && !(pe.props.expression && pe.props.expression.includes(String(v)))) setMulti(pe.props, k, v);
+      const condAt = cond ? stmt.indexOf(cond[0]) : Infinity;
+      for (const c of entsInText(stmt, d.name, new Set([pe.id]))) { if (c.e.generated) continue; addRel(pe, c.e, 'APPLIES_TO', d.name, `${label}: ${stmt}`, { role: c.at >= condAt ? 'condition' : 'subject' }, P.rule); }
+      const key = stmt.replace(/\s+/g, ' ').slice(0, 60);
+      for (const r of [...S.ents.values()]) if (!r.merged && r.generated && r !== pe && /(Rule|Policy|Constraint)$/.test(typeOf(r)) && (r.evidence || []).some(ev => String(ev.text).replace(/\s+/g, ' ').includes(key))) mergeEnt(r.id, pe.id, 'same rule as the named policy');
+      for (const [k, r] of [...S.rels]) if ((r.extractors || new Set()).has('text_verb_guess') && (r.evidence || []).some(ev => String(ev.text).replace(/\s+/g, ' ').includes(key))) S.rels.delete(k);
+      nP++;
+    });
+  }
+  for (const ev of S.ents.values()) {
+    if (ev.merged || !ev.generated || !/^(upstream|downstream) of (.+)$/.test(ev.props.position || '')) continue;
+    const s0 = (ev.evidence || [])[0]?.text; if (!s0) continue;
+    for (const r of S.rels.values()) if (/^(UPSTREAM_OF|DOWNSTREAM_OF)$/.test(r.type) && R(r.from) !== ev.id && (r.evidence || []).every(x => x.text === s0)) (r.props ||= {}).scope = `the part where "${ev.name}" happened`;
+  }
+  if (nT + nP + nL + nE) log(`  ${nT} type(s) from ID prefixes / names, ${nP} named polic(ies) with statements, ${nL} timestamped log step(s), ${nE} event ID(s) from headings`);
+}
 function linkSectionScenarios(docs) {
   let n = 0; const flat = x => String(x || '').replace(/[*_]{2}/g, '').replace(/\s+/g, ' ').trim();
   const isEv = e => /(Event|Incident)$/.test(typeOf(e)) || isA(typeOf(e), 'Occurrence') && typeOf(e) !== 'Activity';
@@ -3442,8 +3975,9 @@ function mergeScopedIds(docs) {
   const nsOf = e => S.nsOf?.get([...e.docs].sort()[0]) || '';
   const byNs = new Map();
   for (const e of S.ents.values()) {
-    if (e.merged || e.isDoc || e.generated || e.docs.size !== 1) continue;
-    const codes = new Set([e.name, ...e.aliases].map(x => (String(x).match(codeRx) || [])[1]).filter(Boolean)); if (!codes.size) continue;
+    if (e.merged || e.isDoc || e.generated || e.docs.size !== 1 || isA(typeOf(e), 'Occurrence') || /Event$/.test(typeOf(e))) continue;
+    const described = x => /(?:^|\s)(?!(?:of|and|the|for|de|la|von|van|der|du|del|da)\s)[a-z][a-z]{2,}\s/.test(String(x).replace(codeRx, ''));
+    const codes = new Set([e.name, ...e.aliases].filter(x => !described(x)).map(x => (String(x).match(codeRx) || [])[1]).filter(Boolean)); if (!codes.size) continue;
     const ns = nsOf(e); if (!byNs.has(ns)) byNs.set(ns, new Map());
     for (const c of codes) { const m = byNs.get(ns); if (!m.has(c)) m.set(c, []); m.get(c).push(e); }
   }
@@ -3461,8 +3995,14 @@ function mergeScopedIds(docs) {
     for (const c of shared) {
       const ea = a.get(c)[0], eb = b.get(c)[0]; if (ea.merged || eb.merged || R(ea.id) === R(eb.id)) continue;
       const ta = typeOf(ea), tb = typeOf(eb);
-      if (!(ta === tb || ta === 'Concept' || tb === 'Concept' || isA(ta, tb) || isA(tb, ta))) continue;
-      mergeEnt(eb.id, ea.id, 'same identifier in another source'); n++;
+      const ancs = c => { const out = []; let g = 0, x = c; while (x && g++ < 8) { out.push(x); x = S.declared?.classes?.[x]?.parent || PARENT[x] || S.alignParents?.[x] || headParent(x) || null; } return out; };
+      const GEN = /^(Concept|Thing|Agent|Artifact|Product|Place|Occurrence|Entity)$/;
+      const sib = ancs(ta).some(x => !GEN.test(x) && ancs(tb).includes(x));
+      const camelHead = (x, y) => x.length > y.length && x.endsWith(y) && /^[A-Z]/.test(y);
+      const sameName = norm(ea.name) === norm(eb.name) && kindOf(ta) === kindOf(tb);
+      if (!(ta === tb || ta === 'Concept' || tb === 'Concept' || isA(ta, tb) || isA(tb, ta) || sib || sameName || camelHead(ta, tb) || camelHead(tb, ta))) continue;
+      noteClassPair(ta, tb, ea.id); mergeEnt(eb.id, ea.id, 'same identifier in another source'); n++;
+      if (ta !== tb && ta !== 'Concept' && tb !== 'Concept') { const rich = c => ancs(c).length * 100 + (S.declared?.classes?.[c] ? 10 : 0); const m = S.ents.get(R(ea.id)), cur = m && typeOf(m), oth = cur === ta ? tb : ta, win = m && rich(oth) > rich(cur) ? oth : cur; if (m && cur !== win) vote(m, win, Math.abs((m.types[typeOf(m)] || 0) - (m.types[win] || 0)) + 0.5, P.imported); }
     }
   }
   if (n) log(`  ${n} identifier(s) linked across sources (the same IDs appear together in both, or the source names the other's document code)`);
@@ -3499,7 +4039,7 @@ function scopeTables(docs) {
     const scope = cands[0]; if (!scope) continue;
     for (const e of tr.ents) { if (e.merged) continue; addRel(e, scope, 'PART_OF', tr.doc, trunc(sm.s, 300), tr.table ? { qualifier: tr.table } : null, P.typed); n++; }
     if (tr.table) scope.props.listed_in ||= tr.table;
-    if (/^(Concept|Thing)$/.test(typeOf(scope))) { const cue = (sm.s.match(/\b(testbed|test bed|site|district|plant|facility|campus|estate|microgrid|installation|park|farm|depot|warehouse|region|zone|branch|store)\b/i) || [])[1]; if (cue) { vote(scope, 'Site', 2, P.typed); scope.props.kind ||= cue.toLowerCase(); } }
+    if (/^(Concept|Thing)$/.test(typeOf(scope)) || typeOf(scope) === 'Location' && !Object.values(scope.typeSrc || {}).some(v => v.tier === 'explicit')) { const cue = (sm.s.match(/\b(testbed|test bed|site|district|plant|facility|campus|estate|microgrid|installation|park|farm|depot|warehouse|region|zone|branch|store)\b/i) || [])[1]; if (cue) { vote(scope, 'Site', 2, P.typed); scope.props.kind ||= cue.toLowerCase(); } }
   }
   if (n) log(`  ${n} table row(s) placed under what the table's caption says they belong to`);
 }
@@ -3612,7 +4152,8 @@ function inferPlaces() {
         for (const g of gp) {
           if (seen.has(g)) continue; seen.add(g);
           const eg = S.ents.get(g), chain = [ea, ...path.map(x => S.ents.get(x)), eg].map(x => x.name);
-          addRel(ea, eg, 'LOCATED_IN', [...ea.docs][0], chain.slice(0, -1).map((n, k) => `${n} is in ${chain[k + 1]}`).join('; '), { derived_from: 'place chain' }, P_PLACE);
+          const ids = [a, ...path, g], cd = new Set(); for (let q = 0; q < ids.length - 1; q++) { const lr = S.rels.get(ids[q] + '|LOCATED_IN|' + ids[q + 1]); if (lr) lr.docs.forEach(x => cd.add(x)); }
+          const dr = addRel(ea, eg, 'LOCATED_IN', [...cd][0] || [...ea.docs][0], chain.slice(0, -1).map((n, k) => `${n} is in ${chain[k + 1]}`).join('; '), { derived_from: 'place chain' }, P_PLACE); if (dr) cd.forEach(x => dr.docs.add(x));
           nChain++; next.push([g, [...path, g]]);
         }
       }
@@ -3644,29 +4185,34 @@ function vote(e, t, w, prov = UNKNOWN_PROV) {
 function matchRel(between, lb, ea, eb, a) {
   const tA = typeOf(ea), tB = typeOf(eb);
   if (lb.trim().split(/\s+/).length <= 8 && ROLE_RX.test(lb) && /\b(of|at|for|in)(?:\s+the)?\s*$/.test(lb) && tA !== 'Organization') {
-    const role = between.replace(/^[\s,]*(?:(?:is|was|serves as|served as|as|became|becomes)\s+)?(?:(?:the|a|an|our|its)\s+)?/i, '').replace(/\s+(of|at|for|in)(?:\s+the)?\s*$/i, '').trim();
+    const role = between.replace(/^[\s,]*(?:(?:is|was|are|were)\s+)?(?:(?:listed|named|shown|recorded|identified|designated|described|serves|served)\s+)?(?:(?:as|became|becomes)\s+)?(?:(?:the|a|an|our|its)\s+)?/i, '').replace(/\s+(of|at|for|in)(?:\s+the)?\s*$/i, '').trim();
     if (tB === 'Person' || (tB === 'Concept' && looksLikePersonName(eb.name))) { vote(eb, 'Person', 1, P.hint); return /(manager|head|supervisor|lead|director|vp|chief|boss|mentor)/i.test(role) ? { type: 'MANAGES', prov: P.role } : { type: 'WORKS_WITH', prov: P.role }; }
+    if (/^(Facility|Site|Product|Project)$/.test(tB)) { const lw = role.split(/\s+/).pop().toLowerCase(); return { type: /^(lead|leader|captain)$/.test(lw) ? 'LEADS' : /^(manager|head|director|chief|superintendent|supervisor|foreman|owner|administrator|controller)$/.test(lw) ? 'MANAGES' : 'WORKS_AT', role, prov: P.role }; }
     if (tB !== 'Organization' && tB !== 'Location' && !/founder/i.test(role)) { vote(eb, 'Department', 1.2, P.hint); return { type: 'MEMBER_OF', role, prov: P.role }; }
     return { type: ROLE_TO_REL(role.toLowerCase()), role, prov: P.role };
   }
   if (/^[\s,'’s]*$/.test(lb) && a.role) return null;
   if (/^\s*['’]s?\s*$/.test(lb)) return { type: tA === 'Organization' && tB === 'Person' ? 'EMPLOYS' : 'HAS', prov: P.typed };
-  if (/\b(between|among|amongst)\s*(?:the\s+)?$/.test(lb)) return { type: 'INVOLVES', prov: P.rule };
+  if (/\b(between|among|amongst)\s*(?:the\s+)?$/.test(lb)) return { type: tA && tA !== 'Concept' && tA !== 'Thing' && !/(Agreement|Contract|Deal|Treaty|Accord|Settlement|Dispute|Partnership|Alliance|Merger|Meeting|Talks|Negotiation|Policy|Rule|Document|Publication)$/.test(tA) && !isA(tA, 'Occurrence') && !isA(tA, 'Agent') && !isA(tA, 'Publication') && /\b(between)\s*(?:the\s+)?$/.test(lb) && !/\b(agreement|contract|deal|signed|entered|dispute|talks|meeting|war|match|game|partnership)\b/.test(lb) ? 'CONNECTS' : 'INVOLVES', prov: P.rule };
   { const ap = lb.match(/^\s*,\s*(?:a|an|the|one of the)\s+((?:[a-z][a-z-]*\s+){0,4}?)([a-z][a-z-]*)\s+(?:in|near|outside|just outside)\s+(?:the\s+)?$/);
     if (ap && tB !== 'Person' && tB !== 'Organization' && !HEAD_GENERIC.has(singular(ap[2]))) { const h = HEAD_MAP.find(([rx]) => rx.test(singular(ap[2]))); if (h && (h[1] === 'Organization' || h[1] === 'Person')) return { type: 'LOCATED_IN', prov: P.rule }; } }
   const passiveBy = /\b(is|are|was|were|been|being|be|gets?|got)\s+(?:\w+ly\s+)?\w+(ed|en|wn|lt|ought|ght)(?:\s+(?:in|on|at|during|since|around|back in)\s+[\w$.,]+(?:\s+\d{4})?)?\s+by(\s+(the|a|an))?\s*$/.test(lb);
   const lbNoBy = lb.replace(/\s+by(\s+(the|a|an))?\s*$/, ' ');
+  { const rg = lb.match(/^\s*(?:,?\s*(?:and|but)\s+)?(recommended|recommends|proposed|proposes|suggested|suggests|advised|advises|requested|requests|approved|approves|ordered|orders|authori[sz]ed|authori[sz]es|scheduled|schedules|began|begins|started|starts|completed|completes|finished|finishes)\s+([a-z]{3,}ing)\s+(?:the\s+|a\s+|an\s+|its\s+|their\s+)?$/);
+    if (rg) return { type: upperSnake(rg[1]), prov: P.rule, action: rg[2] }; }
   for (const [rx, type, rev] of RULES) {
     if (!rx.test(lb)) continue;
     if (type === 'AUTHORED' && /\b(to|into|onto)\s*$/.test(lb)) continue;
     if (!rev && passiveBy && rx.test(lbNoBy)) return { type, reverse: true, prov: P.rule };
     return { type, reverse: !!rev, prov: P.rule };
   }
-  if (/^\s*,?\s*(in|at|near)( the)?\s*$/.test(lb) && tB === 'Location') return { type: 'LOCATED_IN', prov: P.typed };
+  if (/^\s*,?\s*(in|at|near)( the)?\s*$/.test(lb) && tB === 'Location') return { type: 'LOCATED_IN', prov: tA === 'Person' || tA === 'Concept' || /near/.test(lb) ? P.typed : P.rule };
   if (/^\s*,?\s*(at|during)( the)?\s*$/.test(lb) && tB === 'Event') return { type: 'FEATURED_AT', prov: P.typed };
   if (/^\s*,\s*$/.test(lb) && tA !== 'Location' && tB === 'Location') return { type: 'LOCATED_IN', prov: P.typed };
   if (/^\s*,\s*$/.test(lb) && AFF_UNIT.test(ea.name) && AFF_ORG.test(ea.name) && /\b(universit\w*|college|institute|hospital|corporation|company|academy)\b/i.test(eb.name) && !AFF_UNIT.test(eb.name)) return { type: 'PART_OF', prov: P.typed };
   if (/^\s*(from|of)( the)?\s*$/.test(lb) && tA === 'Person' && tB === 'Organization') return { type: 'WORKS_FOR', prov: P.typed };
+  { const nx = lb.match(/^\s*(?:,?\s*(?:and|but)\s+)?(?:did|does|do|has|have|had|will|would|could|can|should|shall|must|may|might)(?:\s+not|n['’]t)\s+(?:yet\s+|ever\s+|directly\s+|significantly\s+|actually\s+)?([a-z]{3,})(?:\s+(down|up|off|out|over|back))?(?:\s+(?:the|a|an|its|their))?\s*$/) || lb.match(/^\s*(?:,?\s*(?:and|but)\s+)?cannot\s+([a-z]{3,})(?:\s+(down|up|off|out|over|back))?(?:\s+(?:the|a|an|its|their))?\s*$/);
+    if (nx && !/^(be|have|been|get|make|take|do|go|seem|appear|need|want)$/.test(nx[1]) && !/(ed|ing)$/.test(nx[1])) return { type: upperSnake(thirdPerson(nx[1]) + (nx[2] ? ' ' + nx[2] : '')), prov: P.rule }; }
   const mv = lb.match(/^\s*(?:,?\s*(?:and|but)\s+)?(will|would|shall|should|can|could|may|might|must|plans? to|planned to|intends? to|aims? to|wants? to|agreed to|agrees to|has agreed to|have agreed to|is going to|are going to|is expected to|are expected to|is set to|are set to|hopes? to|expects? to|decided to)\s+(?:also\s+|soon\s+|now\s+|still\s+|not\s+)?([a-z]{3,})(?:\s+(?:the|a|an|its|their))?(?:\s+(?:[a-z0-9-]+\s+){0,3}?(with|to|from|into|for|on|in|at|over|by))?\s*$/);
   if (mv && !/^(be|have|been|not|also|get|make|take|do)$/.test(mv[2])) {
     const v3 = /(s|sh|ch|x|z|o)$/.test(mv[2]) ? mv[2] + 'es' : /[^aeiou]y$/.test(mv[2]) ? mv[2].slice(0, -1) + 'ies' : mv[2] + 's';
@@ -3689,7 +4235,8 @@ function matchRel(between, lb, ea, eb, a) {
   let k = ws.length - 1, prep = null;
   if (k >= 0 && PREPS.has(ws[k])) { prep = ws[k]; k--; }
   const vw = ws[k], before = ws[k - 1] || '';
-  if (vw && vw.length > 3 && /ed$/.test(vw) && !VERB_STOP.has(vw) && !DET.test(before)) {
+  if (vw && vw.length > 3 && /ed$/.test(vw) && !VERB_STOP.has(vw) && !DET.test(before) && (!/^(remain|remains|remained|stay|stays|stayed|was|were|is|are|be|been|being|became|becomes|seemed|seems|appeared|appears|kept|keeps|got|gets|un\w+)$/.test(before) || prep === 'by' && /^(was|were|is|are|be|been|being)$/.test(before)) && !/^un[a-z]+ed$/.test(vw)) {
+    if (/ed$/.test(before) && before.length > 3 && !VERB_STOP.has(before) && !/^(was|were|is|are|be|been|being)$/.test(ws[k - 2] || '') && !prep) return { type: upperSnake(before), prov: P.guess, qualifier: vw };
     if (prep === 'by') return { type: upperSnake(vw), reverse: true, prov: P.guess };
     return { type: upperSnake(vw + (prep ? '_' + prep : '')), prov: P.guess };
   }
@@ -3733,6 +4280,7 @@ function assertionOf(pre, whole = pre) {
 }
 function relAssertion(r) {
   const a = r && r.assert; if (!a) return 'asserted';
+  if (a.yes && a.syes === a.yes && (a.spec || a.neg)) return a.neg ? 'negated' : 'speculative';
   if (a.yes) return a.past && a.past === a.yes ? 'historical' : 'asserted';
   return a.neg ? 'negated' : a.spec ? 'speculative' : 'asserted';
 }
@@ -3990,6 +4538,7 @@ async function rebuildNow(opt = {}) {
   extractActivities();
   extractSituations(docs);
   extractEquations(docs);
+  structureFromText(docs);
   linkSectionScenarios(docs);
   linkLanguages();
   linkSectionEvents(docs);
@@ -4005,6 +4554,17 @@ async function rebuildNow(opt = {}) {
     de.isDoc = true; de.props.path = d.path; de.props.size_kb = Math.round(d.size / 1024); de.props.format = d.ext; de.mentions = 0;
     if (d.title) de.props.title = d.title;
     if (d.meta) for (const [k, v] of Object.entries(d.meta)) if (de.props[k] == null) de.props[k] = v;
+    { const t1 = d.title || (String(d.text || '').match(/^#\s+(.+)$/m) || [])[1]; if (t1) for (const c of entsInText(t1, d.name, new Set([de.id])).slice(0, 3)) if (!c.e.generated) { addRel(de, c.e, 'ABOUT', d.name, `Title: ${t1}`, null, P.front); setMulti(c.e.props, 'subject_of', d.path); } }
+    if (d.meta && typeof d.meta.prepared_by === 'string') for (const part of d.meta.prepared_by.split(/\s*(?:;|,(?![^()]*\))|\band\b(?![^()]*\)))\s*/)) {
+      const acr = (part.match(/\(([A-Z][A-Za-z&.]{1,11})\)/) || [])[1], nm = part.replace(/\([^()]*\)/g, '').replace(/^(dr|mr|mrs|ms|mx|prof|professor|sir|dame)\.?\s+/i, '').trim();
+      if (!nm || nm.length > 90) continue;
+      const known = S.alias.get(keyFor(nm, d.name)) || (acr && S.alias.get(keyFor(acr, d.name)));
+      const t = known ? null : looksLikePersonName(nm) && !acr ? 'Person' : (classify(nm) || 'Organization');
+      const pe = known ? S.ents.get(R(known)) : getEnt(nm, t, d.name, 2, P.front); if (!pe || pe.isDoc) continue;
+      pe.structured = true; if (acr) addAlias(pe, acr, d.name, 'acronym in parentheses');
+      addEvidence(pe.evidence, d.name, `Prepared by: ${d.meta.prepared_by}`);
+      addRel(pe, de, typeOf(pe) === 'Person' ? 'AUTHORED' : 'PREPARED', d.name, `Prepared by: ${d.meta.prepared_by}`, null, P.front); setMulti(pe.props, 'prepared', d.path);
+    }
     for (const [k, v] of headerMeta(d.text)) {
       const key = k.toLowerCase().replace(/[^a-z0-9]+/g, '_'); if (de.props[key] == null) de.props[key] = v;
       if (/^(author|authors|owner|prepared by|written by|reviewed by|approved by)$/i.test(k)) for (const part of v.split(/\s*(?:;|,(?![^()]*\))|\band\b)\s*/)) {
@@ -4022,6 +4582,7 @@ async function rebuildNow(opt = {}) {
   }
   applyKnownAliases();
   applyDupDecisions();
+  flagSourceConflicts();
   finalizeIdentity();
   assignCommunities();
   S._presentClasses = new Set([...S.ents.values()].filter(e => !e.merged && !e.isDoc).map(typeOf)); extraSlot = {};
@@ -4162,7 +4723,7 @@ function computeView() {
   const ontoEnts = o.hideIso ? ents.filter(e => e.isDoc || e.structured || typedIds.has(e.id) || (deg.get(e.id) && e.mentions >= 2)) : ents;
   return { full: { ents, rels }, onto: { ents: ontoEnts, rels }, kg: { ents: kE, rels: kR }, deg, truncated: Math.max(0, preCap - kE.length), isoHidden };
 }
-const PARENT = { Person: 'Agent', Organization: 'Agent', Department: 'Agent', Location: 'Place', Product: 'Artifact', Software: 'Product', Component: 'Product', ProgrammingLanguage: 'Concept', SoftwareLibrary: 'Artifact', Activity: 'Occurrence', Project: 'Activity', Standard: 'Publication', Rule: 'Concept', Group: 'Concept', Site: 'Place', Equation: 'Concept', Document: 'Artifact', Event: 'Occurrence', Category: 'Concept' };
+const PARENT = { Person: 'Agent', Organization: 'Agent', Department: 'Agent', Location: 'Place', Product: 'Artifact', Software: 'Product', Component: 'Product', ProgrammingLanguage: 'Concept', SoftwareLibrary: 'Artifact', Activity: 'Occurrence', Project: 'Activity', Standard: 'Publication', Rule: 'Concept', Policy: 'Rule', Constraint: 'Rule', Requirement: 'Rule', Directive: 'Rule', Guideline: 'Rule', Protocol: 'Rule', Group: 'Concept', Site: 'Place', Facility: 'Site', Equation: 'Concept', Document: 'Artifact', Event: 'Occurrence', Incident: 'Event', Contaminant: 'Concept', Category: 'Concept' };
 function buildOntology(full) {
   const classes = new Map();
   const DC = S.declared?.classes || {};
@@ -4227,8 +4788,8 @@ function termEditor(kind, n, x) {
     <div style="display:flex;gap:8px;align-items:center"><span class="tier ${cert ? 'explicit' : 'inferred'}">${cert ? 'certified' : 'draft'}</span><button class="btn sm" data-certify="${cert ? '0' : '1'}">${cert ? 'Back to draft' : 'Certify ✓'}</button></div></div>`;
 }
 const DEFAULT_DESC = {
-  Person: 'An individual human being.', Organization: 'A company, institution, agency or other formal group.', Location: 'A geographic place: city, country, site or address.',
-  Product: 'A product, technology, tool or system.', Project: 'A planned initiative, program or project.', Event: 'Something that happens at a time and place.',
+  Person: 'An individual human being.', Organization: 'A company, institution, agency or other formal group.', Location: 'A geographic place: city, country, site or address.', Facility: 'A built installation that is operated or managed: a plant, production line, reactor train, cell, bay or terminal.',
+  Contaminant: 'An unwanted substance found in a material or stream: an impurity, trace, poison or pollutant.', Product: 'A product, technology, tool or system.', Project: 'A planned initiative, program or project.', Event: 'Something that happens at a time and place.',
   Document: 'A written work: report, law, policy, paper or standard.', Concept: 'A recurring idea, topic or unclassified named thing.', SourceFile: 'An ingested input file (provenance).',
   Department: 'A unit within an organization.', Category: 'A classification value (category, tag, industry, skill).'
 };
@@ -4921,6 +5482,7 @@ const lbl = s => '`' + String(s).replace(/`/g, '``') + '`';
 const cyVal = v => typeof v === 'number' || typeof v === 'boolean' ? String(v) : Array.isArray(v) ? '[' + v.map(cyVal).join(', ') + ']' : JSON.stringify(String(v));
 const neoVal = v => Array.isArray(v) ? (v.every(x => typeof x === 'number') ? v : v.map(x => typeof x === 'object' ? JSON.stringify(x) : String(x))) : (v && typeof v === 'object') ? JSON.stringify(v) : v;
 const TOOL_TAG = 'graphloom', OLD_TAGS = ['graphloom', 'auto-ontology'];
+const propKey = k => { k = String(k); if (/^\w+$/.test(k)) return k; const s = k.normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '').toLowerCase(); return s ? (/^\d/.test(s) ? '_' + s : s) : '_'; };
 function nodeProps(e) {
   const t = typeOf(e), ts = e.typeSrc?.[t];
   const p = { uid: uidOf(e), name: e.name, class: t, mentions: e.mentions, sources: [...e.docs].sort(), _source: TOOL_TAG };
@@ -4930,12 +5492,19 @@ function nodeProps(e) {
   if (e.mergedFrom?.length) p.merged_from = e.mergedFrom.map(m => `${m.name} (${m.reason})`);
   if (e.homonymOf) p.homonym = true;
   if (e.community) p.community = e.community;
-  for (const [k, v] of Object.entries(e.props)) if (v != null && v !== '') { const kk = k.replace(/[^\w]/g, '_'); if (!(kk in p)) p[kk] = neoVal(v); }
+  if (!e.isDoc) { const lids = localIdsOf(e); if (lids.length) p.local_id = lids[0]; if (lids.length > 1) p.local_ids = lids; const sc = /^(.+?)__/.exec(p.uid); if (sc && sc[1] !== 'file') p.id_scope = sc[1]; }
+  for (const [k, v] of Object.entries(e.props)) if (v != null && v !== '') { const kk = propKey(k); if (!(kk in p)) p[kk] = neoVal(v); }
   return p;
 }
 function relProps(r) {
   const p = { weight: r.weight, tier: r.tier || 'inferred', evidence_status: r.tier || 'inferred', assertion: relAssertion(r), label_confidence: r.labelConf || 'inferred', extractors: [...(r.extractors || [])].sort(), sources: [...(r.docs || [])].sort(), _source: TOOL_TAG };
-  for (const [k, v] of Object.entries(r.props || {})) if (v != null && v !== '' && !(k in p)) p[k.replace(/[^\w]/g, '_')] = neoVal(v);
+  for (const [k, v] of Object.entries(r.props || {})) { const kk = propKey(k); if (v != null && v !== '' && !(kk in p)) p[kk] = neoVal(v); }
+  for (const k of ['recipient', 'jointly_with', 'succeeded_by', 'under', 'input', 'topic']) {
+    if (p[k] == null) continue;
+    const arr = (Array.isArray(p[k]) ? p[k] : [p[k]]).map(n => { const e = entByName(String(n)); return e ? { name: e.name, uid: uidOf(e) } : { name: String(n), uid: null }; });
+    p[k] = arr.length === 1 ? arr[0].name : arr.map(x => x.name);
+    if (arr.every(x => x.uid)) p[k + '_uid'] = arr.length === 1 ? arr[0].uid : arr.map(x => x.uid);
+  }
   if (r.evidence?.length) p.evidence = r.evidence.map(ev => ev.text);
   return p;
 }
@@ -4990,14 +5559,35 @@ function toTurtle() {
   for (const [k, cls] of dp) L.push(`:${camel(k)} a owl:DatatypeProperty ; rdfs:label ${JSON.stringify(k)} ; rdfs:domain ${set(cls)} .`);
   return L.join('\n');
 }
+function classMapping(ents) {
+  const out = new Map(), inN = new Set(ents);
+  const add = (from, to, e) => { if (!from || !to || from === to || from === 'Concept' || to === 'Concept' || isA(to, from) || kindOf(from) !== kindOf(to)) return; const k = from + '|' + to; const x = out.get(k) || { class: from, maps_to: to, entities: [] }; if (!x.entities.includes(e.name)) x.entities.push(e.name); out.set(k, x); };
+  for (const x of (S.classPairs || new Map()).values()) for (const id of x.ex) { const e = S.ents.get(R(id)); if (!e || !inN.has(e)) continue; const w = typeOf(e); add(x.a, w, e); add(x.b, w, e); }
+  for (const e of ents) {
+    if (e.isDoc || e.docs.size < 2) continue; const w = typeOf(e);
+    for (const [c, n] of Object.entries(e.types)) if (n >= 2 && c !== w && !isA(w, c) && e.typeSrc?.[c] && ![...e.typeSrc[c].x].every(k => CTX_X.has(k))) add(c, w, e);
+  }
+  return [...out.values()].map(x => ({ ...x, relation: isA(x.class, x.maps_to) ? 'subclass_of' : 'same_as', count: x.entities.length })).sort((a, b) => b.count - a.count || (a.class < b.class ? -1 : 1));
+}
 function toJSON() {
-  const { ents, rels } = exportGraph(); const onto = buildOntology({ ents, rels });
+  const { ents, rels } = exportGraph(); const inOut = new Set(rels);
+  { const have = new Set(ents); for (const r of S.rels.values()) if (r.type !== 'MENTIONS' && !inOut.has(r) && r.tier !== 'co_occurrence' && relAssertion(r) === 'negated') for (const id of [r.from, r.to]) { const e = S.ents.get(R(id)); if (e && !e.merged && !e.isDoc && !have.has(e)) { have.add(e); ents.push(e); } } }
+  const onto = buildOntology({ ents, rels });
+  const diag = computeDiagnostics();
+  const left = [...S.rels.values()].filter(r => r.type !== 'MENTIONS' && !inOut.has(r)), why = {};
+  left.forEach(r => { const k = r.tier === 'co_occurrence' ? 'co_occurrence' : relAssertion(r) === 'negated' ? 'negated' : relAssertion(r) === 'speculative' ? 'speculative' : 'filtered_by_view'; why[k] = (why[k] || 0) + 1; });
+  const inN = new Set(ents), leftN = [...S.ents.values()].filter(e => !e.merged && !e.isDoc && !inN.has(e));
+  const cmap = classMapping(ents), scoped = ents.filter(e => !e.isDoc && /^(.+?)__/.test(uidOf(e)) && !/^file__/.test(uidOf(e)));
+  diag.identifiers = { scoped_uids: scoped.length, scopes: [...new Set(scoped.map(e => uidOf(e).split('__')[0]))].sort(), note: 'a node named by an identifier (F-101, N-104) gets its source document code in front of its uid, so the same code in two unrelated files never merges by accident; plain names are not scoped. Every such node also has local_id (the bare code) and id_scope, so separate exports can be joined on local_id; when two files share several codes and are loaded together, they become one node and the scope is dropped' };
+  diag.exported = { nodes: ents.length, nodes_not_exported: leftN.map(e => ({ name: e.name, class: typeOf(e), reason: ![...S.rels.values()].some(r => r.type !== 'MENTIONS' && (R(r.from) === e.id || R(r.to) === e.id) && inOut.has(r)) ? 'no exported links (hidden by the current view filters)' : 'hidden by the current view filters' })), relationships: rels.length, relationships_not_exported: left.length, not_exported_by_reason: why, note: left.length ? 'diagnostics count every link found; links hidden by the "Links shown" setting are left out of this file — choose All there to export them' : 'every link found is in this file' };
   return JSON.stringify({
-    generated: new Date().toISOString(), engine: S.engineUsed, diagnostics: computeDiagnostics(),
-    ontology: { classes: [...onto.classes.values()].map(c => ({ name: c.name, parent: c.parent, description: c.desc, synonyms: c.synonyms, term_status: c.status, instances: c.count, declared: !!c.declared, properties: [...c.props.keys()] })), relationshipTypes: onto.rels.map(r => ({ type: r.type, domain: r.domain, range: r.range, count: r.count, ...(r.viaSub ? { count_including_subclasses: r.count + r.viaSub } : {}), declared: !!r.declared, ...(r.declaredAs ? { declared_as: r.declaredAs } : {}), description: r.desc || '', synonyms: r.synonyms, term_status: r.status })),
+    generated: new Date().toISOString(), engine: S.engineUsed, diagnostics: diag,
+    ontology: { classes: [...onto.classes.values()].map(c => ({ name: c.name, parent: c.parent, description: c.desc, synonyms: c.synonyms, term_status: c.status, instances: c.count, declared: !!c.declared, properties: [...new Set([...c.props.keys()].map(propKey))] })), relationshipTypes: onto.rels.map(r => ({ type: r.type, domain: r.domain, range: r.range, count: r.count, ...(r.viaSub ? { count_including_subclasses: r.count + r.viaSub } : {}), declared: !!r.declared, ...(r.declaredAs ? { declared_as: r.declaredAs } : {}), description: r.desc || '', synonyms: r.synonyms, term_status: r.status })),
+      class_mapping: cmap,
       predicates: [...onto.rels.reduce((m, r) => { const p = m.get(r.type) || { type: r.type, count: 0, pairs: [] }; p.count += r.count; p.pairs.push({ domain: r.domain, range: r.range, count: r.count }); return m.set(r.type, p); }, new Map()).values()].sort((a, b) => b.count - a.count) },
     nodes: ents.map(e => ({ uid: uidOf(e), labels: ['Entity', typeOf(e)], properties: nodeProps(e) })),
-    relationships: rels.map(r => ({ from: uidOf(S.ents.get(r.from)), to: uidOf(S.ents.get(r.to)), type: r.type, tier: r.tier, extractors: [...(r.extractors || [])], properties: relProps(r) }))
+    relationships: rels.map(r => ({ from: uidOf(S.ents.get(r.from)), to: uidOf(S.ents.get(r.to)), type: r.type, tier: r.tier, extractors: [...(r.extractors || [])], properties: relProps(r) })),
+    negated_relationships: left.filter(r => relAssertion(r) === 'negated' && inN.has(S.ents.get(R(r.from))) && inN.has(S.ents.get(R(r.to)))).map(r => ({ from: uidOf(S.ents.get(R(r.from))), to: uidOf(S.ents.get(R(r.to))), type: r.type, tier: r.tier, extractors: [...(r.extractors || [])], properties: relProps(r) }))
   }, null, 2);
 }
 function toCSV() {
@@ -5358,7 +5948,7 @@ function computeDiagnostics() {
     context_classes: live.filter(isContextClass).length, schema: S.schema ? { consistency_pct: S.schema.consistency_pct, checked: S.schema.checked, not_checked: S.schema.unchecked || 0, outliers: S.schema.violations.length, types: S.schema.types } : null,
     class_alignment: S.alignParents ? { ...S.alignParents } : null,
     declared: D ? { classes: Object.keys(D.classes).length, relations: D.relations.length, instances_in_declared_classes_pct: pct(live.filter(e => D.classes[typeOf(e)]).length, live.length), relationships_using_declared_names_pct: pct(rels.filter(r => dn.has(r.type)).length, nonCo) } : null,
-    merges: { ...S.diag.merges }, homonyms: S.diag.homonyms, uid_collisions: S.diag.uidCollisions, scoped_identifiers: S.diag.scopedIds,
+    merges: { ...S.diag.merges }, source_conflicts: S.diag.sourceConflicts || 0, homonyms: S.diag.homonyms, uid_collisions: S.diag.uidCollisions, scoped_identifiers: S.diag.scopedIds,
     unknown_provenance: S.diag.unknownProv, tables: S.diag.tables, records: S.diag.records,
     assertions: rels.reduce((acc, r) => { const a = relAssertion(r); if (a !== 'asserted') acc[a]++; return acc; }, { negated: 0, speculative: 0, historical: 0 }),
     images: { ...S.diag.images }, chart: { ...S.diag.chart }, llm: S.diag.llm ? { ...S.diag.llm, nearby_support: S.diag.nearbyLLM || 0, no_predicate_cue: S.diag.noCueLLM || 0, negated: S.diag.negatedLLM || 0, speculative: S.diag.speculativeLLM || 0, unsupported_excluded: S.diag.unverifiedLLM || 0 } : null,
@@ -6051,6 +6641,84 @@ async function runSelfTest() {
     await load({ 'drill/a.md': '## Outage drill\n\nA power outage hit Ward C on May 2, 2026. A task force comprising Mira Holt and Omar Haddad led the response. Staff must not restart Pump P-12 until the pressure test is complete.\n\n## Unrelated\n\nNurses should check Ward B before discharging patients from Ward C.\n\n## Log\n\nA fire broke out at the Kessel plant. A flood hit Basin B-2. Crews must not drain Basin B-2 until the survey is complete.' });
     const sl = RELS().filter(r => /^(FORMED_DURING|RESPONDS_TO|APPLIES_DURING)$/.test(r.type)).map(r => S.ents.get(R(r.from)).name + '>' + S.ents.get(R(r.to)).name);
     ok('a group or rule described after the one event in its section is linked to it; other sections and two-event sections are left alone', sl.length === 2 && sl.every(x => /power outage/.test(x)), sl.join(' | '));
+
+    group = 'Plain-text bulletins, logs and policies';
+    await load({ 'ops/plant report.txt': ['==========================================', 'PLANT STATUS REPORT: EASTGATE WATER DISTRICT (EWD)', 'Report No: WTR-RPT-0042', 'Date: March 3, 2026', 'Prepared by: Regional Water Operations Office (RWOO)', '==========================================', '', '1. SUMMARY', 'Crews inspected every station in the district during the spring outage window.', 'In addition to existing assets—including Basin Inlet Header (HDR-01), Clearwell', 'Tank (TK-04), and Valve V-12 (VLV-12)—one new pump was integrated into the', 'Supervisory Control and Data Acquisition (SCADA) system for remote operation.', '', '2. NEW ASSETS', 'Asset ID: PMP-07', 'Equipment Name: Eastgate Booster Pump P-7', 'Ontology Class: BoosterPump', 'Connection: Header H-2 via Main M-11', 'Specifications: 400 kW rated motor; normally stopped; started by the operator', 'during high demand periods.', '', '3. INCIDENT LOG (INC-2026-0303-B)', 'At 09:10 UTC on March 3, 2026, a pipe burst on Main M-11 upstream of Valve', 'V-12 (VLV-12).', '', 'Sequence of Field Actions:', '- 09:10:05 UTC: VLV-12 closed automatically, isolating Clearwell Tank (TK-04) from', '  the damaged section of Main M-11.', '- 09:12:40 UTC: Operators started PMP-07 to keep pressure in the eastern zone.', '', '4. POLICIES', '- Policy POL-11 (Pump Restart): Eastgate Booster Pump P-7 may only restart after', '  Valve V-12 (VLV-12) reports closed.', '- Pressure Limit Constraint: Flow across Main M-11 must satisfy Q_main(t) <= 1.8 m3', '  during repairs.', '', '5. NORMATIVE REFERENCES', '- ISO 24510: Activities relating to drinking water services (International', '  Organization for Standardization).'].join('\n'), 'notes/short.txt': 'Buy milk\nCall Dana\nShip parcel', 'design/spec.md': '# Design register\n\n| Asset | Name | Kind |\n| --- | --- | --- |\n| VLV-12 | Valve V-12 | IsolationValve |\n| TK-04 | Tank T-4 | StorageTank |\n| MN-11 | Main M-11 | Pipe |' });
+    const v12 = E('Valve V-12');
+    ok('the same equipment in two files with differently named but related classes becomes one node with an unscoped ID; a list lead-in line is not an entity; a policy is a kind of rule', !!v12 && v12.docs.size === 2 && !/__/.test(v12.uid || '') && !E('Sequence of Field Actions') && isA('Policy', 'Rule') && !isA('Policy', 'Document'), v12 && JSON.stringify({ docs: [...v12.docs], uid: v12.uid, cls: typeOf(v12) }));
+    const pump = E('Eastgate Booster Pump P-7'), tank = E('Clearwell Tank'), docPR = S.docs.find(d => /plant report/.test(d.name));
+    ok('a plain-text header block becomes document metadata (code, date, author organisation), headings are not names, and a short list is left as is', docPR?.meta?.document_code === 'WTR-RPT-0042' && !E('WTR-RPT-0042') && !!E('Regional Water Operations Office') && ![...S.ents.values()].some(e => !e.merged && [e.name, ...e.aliases].some(n => /NEW ASSETS|SUMMARY/.test(n))) && S.docs.find(d => /short/.test(d.name)).text === 'Buy milk\nCall Dana\nShip parcel', JSON.stringify(docPR?.meta));
+    ok('"Key: value" records: the name field names the row, wrapped values are joined, "via" gives CONNECTED_VIA', !!pump && typeOf(pump) === 'BoosterPump' && [...pump.aliases].includes('PMP-07') && /high demand periods/.test(String(pump.props.specifications)) && RELS().some(r => r.type === 'CONNECTED_VIA' && R(r.from) === pump.id && [S.ents.get(R(r.to)).name, ...S.ents.get(R(r.to)).aliases].some(n => /M-11$/.test(n))), pump && JSON.stringify({ t: typeOf(pump), al: [...pump.aliases], p: pump.props, rels: RELS().filter(r => R(r.from) === pump.id).map(r => r.type + '>' + S.ents.get(R(r.to)).name) }));
+    ok('a name before an acronym is one entity; things in an "In addition to …—including …—" lead-in are not the subject of the main verb', !!E('Supervisory Control and Data Acquisition') && !RELS().some(r => /INTEGRATED/.test(r.type)) && /Tank$/.test(typeOf(tank)), tank && typeOf(tank));
+    const burst = [...S.ents.values()].find(e => !e.merged && /^pipe burst/.test(e.name)), stepsPR = [...S.ents.values()].filter(e => !e.merged && e.props.kind === 'log entry');
+    ok('timestamped log lines become ordered steps in the event their heading names (heading ID becomes the event ID); a time zone is not an entity', !!burst && [...burst.aliases].includes('INC-2026-0303-B') && stepsPR.length === 2 && RELS().some(r => r.type === 'PRECEDES') && stepsPR.every(s => has(s.name, 'PART_OF', burst.name)) && !E('UTC'), stepsPR.map(s => s.name).join(' | '));
+    const pol = E('Policy POL-11'), lim = E('Pressure Limit Constraint');
+    ok('policy bullets keep their statement, condition and what they apply to; an inline formula gives expression, variables and limit', !!pol && /Policy/.test(typeOf(pol)) && /^after/.test(pol.props.condition || '') && has('Policy POL-11', 'APPLIES_TO', 'Valve V-12') && !!lim && lim.props.max_value === 1.8 && (lim.props.variables || []).includes('Q_main') && !RELS().some(r => (r.extractors || new Set()).has('text_verb_guess') && (r.evidence || []).some(x => /may only restart/.test(x.text))), JSON.stringify({ p: pol?.props, l: lim?.props }));
+    ok('a bulleted "CODE: Title (Publisher)" reference gives a standard published by the organisation', typeOf(E('ISO 24510')) === 'Standard' && has('ISO 24510', 'PUBLISHED_BY', 'International Organization for Standardization'));
+    await load({ 'plans/plan-a.json': JSON.stringify({ nodes: [{ uid: 'plan_a__valve_v_12', labels: ['Entity', 'IsolationValve'], properties: { name: 'Valve V-12', class: 'IsolationValve', aliases: ['VLV-12'], rating: 'DN300' } }, { uid: 'plan_a__main_m_11', labels: ['Entity', 'Pipe'], properties: { name: 'Main M-11', class: 'Pipe' } }, { uid: 'pipe_burst_on_main_m_11', labels: ['Entity', 'FaultEvent'], properties: { name: 'pipe burst on Main M-11', class: 'FaultEvent' } }], relationships: [{ from: 'plan_a__valve_v_12', to: 'plan_a__main_m_11', type: 'ISOLATES', tier: 'explicit', properties: { evidence: ['V-12 isolates M-11.'] } }], ontology: { classes: [{ name: 'IsolationValve', parent: 'Valve' }, { name: 'Valve' }, { name: 'Pipe' }], relationshipTypes: [] } }), 'field/crew log.txt': 'Crews closed Valve V-12 near the clearwell.\nPump P-7 feeds Main M-11 after Valve V-12 opened.', 'g/other.json': JSON.stringify({ nodes: [{ id: 1, label: 'Alpha Corp', type: 'Organization' }, { id: 2, label: 'Beta Ltd', type: 'Organization' }], edges: [{ source: 1, target: 2, label: 'acquired' }] }) });
+    S.viewData = computeView(); const gj = JSON.parse(toJSON()), gv = E('Valve V-12'), gn = gj.nodes.find(n => n.properties.name === 'Valve V-12');
+    ok('exported property names made from headers are snake_case; plain names and units are kept', propKey('Rated Capacity & Role') === 'rated_capacity_role' && propKey('Asset ID') === 'asset_id' && propKey('asset id') === 'asset_id' && propKey('MW') === 'MW' && propKey('kV') === 'kV' && propKey('normal_state') === 'normal_state' && propKey('2nd Feed') === '_2nd_feed');
+    ok('an earlier graph export loads back as a graph: its nodes, classes, aliases and links are kept, it merges with new text on shared identifiers, nodes carry local_id, and a class mapping is listed', !!gv && gv.docs.size === 2 && typeOf(gv) === 'IsolationValve' && !!gn && gn.uid === 'valve_v_12' && gn.properties.local_id === 'V-12' && gn.properties.rating === 'DN300' && has('Valve V-12', 'ISOLATES', 'Main M-11') && has('Alpha Corp', 'ACQUIRED', 'Beta Ltd') && Array.isArray(gj.ontology.class_mapping) && !!gj.diagnostics.identifiers && !E('nodes') && !E('relationships') && gj.nodes.some(n => n.uid === 'pipe_burst_on_main_m_11' && !n.properties.local_id), JSON.stringify({ gv: gv && { docs: [...gv.docs], cls: typeOf(gv) }, gn: gn && { uid: gn.uid, lid: gn.properties.local_id }, cmap: gj.ontology.class_mapping, rels: RELS().filter(r => r.type !== 'MENTIONS').map(r => S.ents.get(R(r.from)).name + ' ' + r.type + ' ' + S.ents.get(R(r.to)).name) }));
+
+    group = 'Clauses: places, "led by", aliases, handovers, purposes';
+    await load({ 'org/brief.txt': 'Northwind Robotics (NWR) operates the Kestrel Assembly Cell in Denver, CO, led by Dr. Amara Osei as Plant Engineer. Dr. Amara Osei (also known as A. Osei) previously managed Falcon Test Bay until June 2024, when Liam Ortiz took over that bay.\n\nNWR partnered with Helix Materials to test Coating HX-4 for corrosion resistance. Coating HX-4 reduces wear in Kestrel Assembly Cell, though it does not lower cost at loads above 50°C. Helix Materials may supply Coating HX-4 to NWR under a long-term supply agreement in Q3 2026, pending field trials.' });
+    const osei = E('Amara Osei'), supX = relOf('Helix Materials', 'SUPPLIES', 'Coating HX-4'), hand = relOf('Liam Ortiz', 'MANAGES', 'Falcon Test Bay'), prevM = relOf('Amara Osei', 'MANAGES', 'Falcon Test Bay');
+    ok('a unit like "50°C." ends a sentence (no "C. Helix" entity; the negation before it does not reach the next sentence)', !E('C. Helix Materials') && !!supX && relAssertion(supX) === 'speculative', supX && JSON.stringify(supX.props));
+    ok('"City, ST" gives a state and LOCATED_IN; "X in City, ST, led by P" links P to X, not to the place', typeOf(E('CO')) === 'Location' && has('Denver', 'LOCATED_IN', 'CO') && has('Amara Osei', 'MANAGES', 'Kestrel Assembly Cell') && !RELS().some(r => r.type === 'MANAGES' && S.ents.get(R(r.to)).name === 'CO'));
+    ok('"(also known as …)" is an alias; honorific and "as <role>" are kept', !!osei && [...osei.aliases].includes('A. Osei') && E('A. Osei') === osei && osei.props.honorific === 'Dr.' && osei.props.role === 'Plant Engineer', osei && JSON.stringify({ al: [...osei.aliases], p: osei.props }));
+    ok('"until DATE, when Y took over that <noun>" ends the old link and starts Y\'s', !!hand && hand.props.since === 'June 2024' && !!prevM && prevM.props.until === 'June 2024' && prevM.props.succeeded_by === 'Liam Ortiz', JSON.stringify({ hand: hand?.props, prev: prevM?.props }));
+    ok('"partnered with B to <verb> C for P" gives both partners <VERB>S C with the purpose; a named coating is a Product; "reduces wear in" is AFFECTS with the effect; a supply link keeps recipient, quarter, condition and agreement', has('Northwind Robotics', 'TESTS', 'Coating HX-4') && has('Helix Materials', 'TESTS', 'Coating HX-4') && relOf('Northwind Robotics', 'TESTS', 'Coating HX-4').props.purpose === 'corrosion resistance' && typeOf(E('Coating HX-4')) === 'Product' && relOf('Coating HX-4', 'AFFECTS', 'Kestrel Assembly Cell')?.props.effect === 'reduces wear' && supX.props.date === 'Q3 2026' && /^(NWR|Northwind Robotics)$/.test(supX.props.recipient) && supX.props.condition === 'pending field trials' && supX.props.under === 'long-term supply agreement', JSON.stringify({ sup: supX?.props, rels: RELS().filter(r => r.type !== 'MENTIONS' && r.tier !== 'co_occurrence').map(r => S.ents.get(R(r.from)).name + ' ' + r.type + ' ' + S.ents.get(R(r.to)).name) }));
+
+    await load({ 'ops/note.txt': 'Northern Lights Energy (NLE) operates the Aurora Cracker Unit 3 in Calgary, AB. Ravi Menon runs Packaging Line C. NLE partnered with Borealis Chemicals to trial Additive QK-2 for coke suppression. Additive QK-2 lowers emissions in Aurora Cracker Unit 3, but it does not extend run length at feed rates above 40 t/h. Borealis Chemicals may ship Additive QK-2 to NLE in H1 2027.' });
+    const nle = E('Northern Lights Energy'), neg = RELS().find(r => r.props?.negated && S.ents.get(R(r.from)) === E('Additive QK-2') && S.ents.get(R(r.to)) === E('Aurora Cracker Unit 3'));
+    ok('a contrast clause "but it does not <verb> X at …" is kept as a negated link with its effect and condition', !!neg && neg.type === 'EXTENDS' && neg.props.effect === 'extends run length' && /above 40 t\/h/.test(neg.props.condition || '') && relAssertion(neg) === 'negated' && relOf('Additive QK-2', 'AFFECTS', 'Aurora Cracker Unit 3')?.props.effect === 'lowers emissions', neg && JSON.stringify(neg.props));
+    ok('names ending in a plant word (Unit 3, Line C) are Facilities; "operates" and "runs" are stated links, "City, ST" and "X in City" are stated', typeOf(E('Aurora Cracker Unit 3')) === 'Facility' && typeOf(E('Packaging Line C')) === 'Facility' && relOf('Northern Lights Energy', 'OPERATES', 'Aurora Cracker Unit 3')?.tier === 'explicit' && [...relOf('Northern Lights Energy', 'OPERATES', 'Aurora Cracker Unit 3').extractors].includes('text_rule') && has('Ravi Menon', 'MANAGES', 'Packaging Line C') && relOf('Calgary', 'LOCATED_IN', 'AB')?.tier === 'explicit' && relOf('Aurora Cracker Unit 3', 'LOCATED_IN', 'Calgary')?.tier === 'explicit', JSON.stringify(RELS().filter(r => r.type !== 'MENTIONS').map(r => S.ents.get(R(r.from)).name + ' ' + r.type + ' ' + S.ents.get(R(r.to)).name + ' ' + r.tier + ' ' + typeOf(S.ents.get(R(r.to))))));
+    { const rp = relOf('Northern Lights Energy', 'TRIALS', 'Additive QK-2'), sp = relOf('Borealis Chemicals', 'SUPPLIES', 'Additive QK-2'), x = rp && relProps(rp), y = sp && relProps(sp);
+      ok('the full name wins over its acronym; joint partners name each other; recipient and partner carry the other node\'s uid', !!nle && nle.name === 'Northern Lights Energy' && [...nle.aliases].includes('NLE') && x?.jointly_with === 'Borealis Chemicals' && x?.jointly_with_uid === uidOf(E('Borealis Chemicals')) && y?.recipient === 'Northern Lights Energy' && y?.recipient_uid === uidOf(nle) && y?.date === 'H1 2027', JSON.stringify({ n: nle?.name, x, y })); }
+    { S.viewData = computeView(); const jj = JSON.parse(toJSON()), cal = jj.relationships.find(r => r.type === 'LOCATED_IN' && r.to === uidOf(E('AB')) && r.from === uidOf(E('Calgary')));
+      ok('negated links go to negated_relationships (never mixed into the facts); "City, ST" is counted once, by one rule', jj.negated_relationships.some(r => r.type === 'EXTENDS' && r.properties.assertion === 'negated') && !jj.relationships.some(r => r.properties.assertion === 'negated') && cal?.properties.weight === 1 && cal.extractors.join() === 'text_rule', JSON.stringify({ neg: jj.negated_relationships.map(r => r.type), cal })); }
+
+    group = 'Text + table + diagram together';
+    await load({ 'mix/notes.txt': 'Harbor Energy Partners (HEP) runs the Cedar Boiler 4 in Mobile, AL, led by Tomas Ruiz. Kestrel Additives may supply Additive ZN-5 to HEP in Q1 2028, pending field trials.', 'mix/assets.csv': 'asset_id,asset_name,asset_class,location,operator,status\nHX-301,Cedar Boiler 4,Boiler,Mobile AL,Tomas Ruiz,Active\nHX-302,Additive ZN-5,Additive,Dothan AL,Kestrel Additives,Trial\n', 'mix/flow.mmd': 'flowchart LR\n  T["Tomas Ruiz"] -->|OPERATES| B["Cedar Boiler 4"]\n  B -->|USES_ADDITIVE| Z["Additive ZN-5"]\n  K["Kestrel Additives"] -->|SUPPLIES| Z\n' });
+    { const boiler = E('Cedar Boiler 4'), zn = E('Additive ZN-5'), sup = relOf('Kestrel Additives', 'SUPPLIES', 'Additive ZN-5'), use = relOf('Cedar Boiler 4', 'USES_ADDITIVE', 'Additive ZN-5'), op = relOf('Tomas Ruiz', 'OPERATES', 'Cedar Boiler 4'), mg = relOf('Tomas Ruiz', 'MANAGES', 'Cedar Boiler 4');
+      ok('a bare Mermaid file is read as a diagram: its labelled arrows become links and no arrow label becomes a node', !!use && !!op && !E('OPERATES') && !E('SUPPLIES') && !E('USES_ADDITIVE'));
+      ok('sources that disagree are kept and marked: a diagram\'s bare fact yields to the text\'s "may … pending", a use link is disputed by a "Trial" status, OPERATES vs MANAGES is noted on both', !!sup && relAssertion(sup) === 'speculative' && /possible in notes\.txt/.test(sup.props.sources_disagree || '') && /status "Trial"/.test(use?.props.disputed || '') && /MANAGES/.test(op?.props.other_sources_say || '') && /OPERATES/.test(mg?.props.other_sources_say || ''), JSON.stringify({ sup: sup?.props, use: use?.props, op: op?.props, mg: mg?.props }));
+      ok('a "City ST" cell joins the text\'s "City, ST"; the operator column is a link; table classes get a parent; the ID column is the local_id', !E('Mobile AL') && has('Cedar Boiler 4', 'LOCATED_IN', 'Mobile') && has('Mobile', 'LOCATED_IN', 'AL') && has('Dothan', 'LOCATED_IN', 'AL') && relOf('Kestrel Additives', 'RESPONSIBLE_FOR', 'Additive ZN-5')?.props.column === 'operator' && !relOf('Kestrel Additives', 'OPERATES', 'Additive ZN-5') && relOf('Tomas Ruiz', 'OPERATES', 'Cedar Boiler 4')?.props.column === 'operator' && isA('Boiler', 'Facility') && isA('Additive', 'Product') && localIdOf(zn) === 'HX-302' && localIdOf(boiler) === 'HX-301', JSON.stringify({ zn: zn && localIdsOf(zn), b: boiler && localIdsOf(boiler) })); }
+    { const ch = relOf('Cedar Boiler 4', 'LOCATED_IN', 'AL'); ok('a link derived along a place chain cites every file the chain came from', !!ch && ch.docs.has('notes.txt') && ch.docs.has('assets.csv'), ch && JSON.stringify([...ch.docs])); }
+
+    group = 'Quoted rows, role titles, codes and outcomes';
+    await load({ 'plant/assets.csv': '"tag,unit_name,unit_class,site,owner_or_lead,lifecycle_state"\n"EQ-7,Reformer Unit R-3,ReformerUnit,Baton Rouge LA,Ana Silva,Active"\n"S-9,Reformate Stream S-9,ProductStream,Baton Rouge LA,Ana Silva,Trial"\n', 'plant/notes.txt': 'Bluewater Refining (vendor code BW-12) supplies Reformate Stream S-9 to Gulfline Chemicals under Contract GL-2027-03. Reformer Unit R-3 converts Heavy Naphtha HN-2 into Reformate Stream S-9. Ana Silva serves as Site Manager at Riverbend Complex and reports to Omar Haddad. Event EV-4 was investigated by Ana Silva and Ravi Menon, and Ravi Menon recommended replacing Reformer Unit R-3 before spring. Event EV-4 did not damage Riverbend Complex. Reformer Unit R-3 cannot process feed above 2.5 wt% sulfur.' });
+    { const ru = E('Reformer Unit R-3'), s9 = E('Reformate Stream S-9'), sup = relOf('Bluewater Refining', 'SUPPLIES', 'Reformate Stream S-9'), mg = relOf('Ana Silva', 'MANAGES', 'Riverbend Complex'), dmg = RELS().find(r => r.type === 'DAMAGES' && S.ents.get(R(r.to)) === E('Riverbend Complex'));
+      ok('a CSV whose every row is wrapped in quotes is still read as columns; "<x>_class" is the class column and "owner_or_lead" a responsibility link', !!ru && typeOf(ru) === 'ReformerUnit' && isA('ReformerUnit', 'Facility') && isA('ProductStream', 'Product') && ![...S.ents.values()].some(e => /,/.test(e.name)) && relOf('Ana Silva', 'RESPONSIBLE_FOR', 'Reformer Unit R-3')?.props.column === 'owner_or_lead' && first(s9?.props.lifecycle_state) === 'Trial', JSON.stringify({ t: ru && typeOf(ru), s9: s9?.props }));
+      ok('"(vendor code X)" names the entity before it; a year inside a code is not a date; "under Contract X" is kept', !!sup && sup.props.under === 'Contract GL-2027-03' && !sup.props.date && first(E('Bluewater Refining')?.props.vendor_code) === 'BW-12' && E('BW-12') === E('Bluewater Refining'), sup && JSON.stringify(sup.props));
+      ok('"A converts X into Y" gives A PRODUCES Y from X; "serves as <Title> at X" is a role link, not a node named after the title', relOf('Reformer Unit R-3', 'PRODUCES', 'Reformate Stream S-9')?.props.input === 'Heavy Naphtha HN-2' && mg?.props.role === 'Site Manager' && has('Ana Silva', 'REPORTS_TO', 'Omar Haddad') && !E('Site'), mg && JSON.stringify(mg.props));
+      ok('"was investigated by A and B", "recommended <doing> X", "did not damage X" and "cannot <do> …" are all kept', has('Ana Silva', 'INVESTIGATED', 'Event EV-4') && has('Ravi Menon', 'INVESTIGATED', 'Event EV-4') && relOf('Ravi Menon', 'RECOMMENDED', 'Reformer Unit R-3')?.props.action === 'replacing' && !!dmg?.props.negated && /2\.5 wt% sulfur/.test(first(ru?.props.limitation) || ''), JSON.stringify({ lim: ru?.props.limitation, d: dmg?.props })); }
+
+    group = 'Diagram arrows, clause subjects, quantities and handovers';
+    await load({ 'site/flow.txt': 'flowchart LR\n  Gulf_Gas[Gulf Gas Co] --SUPPLIES Fuel_Gas_FG_2[Fuel Gas FG-2]\n  Fuel_Gas_FG_2 --FUELS Steam_Boiler_SB_1[Steam Boiler SB-1]\n', 'site/notes.txt': 'Coastal Utility Services (CUS) operates Steam Boiler SB-1 at Marsh Point Park in Lake Charles, LA, reporting operationally to Bayline Refining (BLR). Bayline Analytics (BAL) (LAB-7) in Lafayette, LA tests Fuel Gas FG-2 under Spec SP-2027-01. Steam Boiler SB-1 burns Fuel Gas FG-2 to generate 40 MW Power and 300 psig Steam. Tomas Reyes previously served as Lead Engineer for Steam Boiler SB-1 until May 2025, when Nora Quinn assumed maintenance oversight for Steam Boiler SB-1. Bayline Analytics flagged elevated Sulfur Trace ST-1 in Fuel Gas FG-2 on March 2, 2026, requiring a scrubber at Steam Boiler SB-1 before Fuel Gas FG-2 feeds Steam Boiler SB-1. Kelso Media proposed Sorbent SX-4 to Bayline Refining to remove Sulfur Trace ST-1. Sorbent SX-4 does not remove mercaptans above 20 ppm.' });
+    { const sup = relOf('Gulf Gas Co', 'SUPPLIES', 'Fuel Gas FG-2'), ov = relOf('Nora Quinn', 'OVERSEES', 'Steam Boiler SB-1'), old = relOf('Tomas Reyes', 'WORKS_AT', 'Steam Boiler SB-1'), fl = relOf('Bayline Analytics', 'FLAGGED', 'Sulfur Trace ST-1'), fd = relOf('Fuel Gas FG-2', 'FEEDS', 'Steam Boiler SB-1');
+      ok('a diagram written as "A[..] --LABEL B[..]" in a .txt file is read as links; "Gas FG-2" and "Sorbent SX-4" are Products', !!sup && sup.extractors.has('diagram') && has('Fuel Gas FG-2', 'FUELS', 'Steam Boiler SB-1') && typeOf(E('Fuel Gas FG-2')) === 'Product' && typeOf(E('Sorbent SX-4')) === 'Product', JSON.stringify({ t: E('Fuel Gas FG-2') && typeOf(E('Fuel Gas FG-2')) }));
+      ok('", reporting to X" after a place belongs to the clause subject; "A (AB) (LAB-7) in City, ST tests X" is said by A, and LAB-7 is A', has('Coastal Utility Services', 'REPORTS_TO', 'Bayline Refining') && !RELS().some(r => r.type === 'REPORTS_TO' && typeOf(S.ents.get(R(r.from))) === 'Location') && has('Bayline Analytics', 'TESTS', 'Fuel Gas FG-2') && E('LAB-7') === E('Bayline Analytics'));
+      ok('"to generate 40 MW Power and 300 psig Steam" makes two quantity Products, not a node called "Steam"', has('Steam Boiler SB-1', 'GENERATES', '40 MW Power') && has('Steam Boiler SB-1', 'GENERATES', '300 psig Steam') && typeOf(E('40 MW Power')) === 'Product' && !E('Steam'));
+      ok('"assumed <x> oversight for" is a handover; a date in the main clause stays out of a "before …" clause; "flagged elevated X" is FLAGGED; the purpose of a proposed thing is that thing\'s; "does not <do> …" is a limitation', ov?.props.since === 'May 2025' && old?.props.succeeded_by === 'Nora Quinn' && fl?.props.qualifier === 'elevated' && !!fd && !fd.props.date && has('Sorbent SX-4', 'REMOVES', 'Sulfur Trace ST-1') && !has('Kelso Media', 'REMOVES', 'Sulfur Trace ST-1') && /mercaptans above 20 ppm/.test(first(E('Sorbent SX-4')?.props.limitation) || ''), JSON.stringify({ ov: ov?.props, old: old?.props, fl: fl?.props, fd: fd?.props })); }
+
+    group = 'Old-Mac CSV, ventures, means clauses, handovers and status';
+    await load({ 'yard/assets.csv': '"asset_code,asset_name,category,owner,status"\r"AST-1,Dock Terminal D-4,Facility,Owen Hart,Active"\r"AST-2,Rinse Solvent RS-3,Product,Keel Petroleum,Active"\r', 'yard/notes.txt': 'Harbor Fuels & Storage (HFS) is a joint venture of Delta Holdings and Keel Petroleum. Harbor Fuels & Storage operates Dock Terminal D-4 in Mobile, AL and Transfer Pipeline TP-2 linking Dock Terminal D-4 to Bay Plant. Guard Interlock GI-9 protects Heater Unit HU-3 by isolating Feed Gas FG-5. Guard Interlock GI-9 does not shut down Bay Plant. Owen Hart previously managed Dock Terminal D-4 until March 2024, when Lina Ruiz took over dock operations. Lina Ruiz may coordinate Q4 2027 berth dredging with Omar Fadel, pending permit approval. Coastline Testing audited Feed Gas FG-5 under Audit Report AR-77. Heater Unit HU-3 is Operational.', 'yard/log.txt': 'Inspection Log IL-5 reports that Heater Unit HU-3 is Offline for repairs as of May 2, 2026.' });
+    { const own = relOf('Owen Hart', 'RESPONSIBLE_FOR', 'Dock Terminal D-4'), old = relOf('Owen Hart', 'MANAGES', 'Dock Terminal D-4'), nw = relOf('Lina Ruiz', 'MANAGES', 'Dock Terminal D-4'), co = relOf('Lina Ruiz', 'COORDINATES_WITH', 'Omar Fadel'), sd = relOf('Guard Interlock GI-9', 'SHUTS_DOWN', 'Bay Plant'), j = JSON.parse(toJSON());
+      ok('rows quoted whole and ended by a lone carriage return are separate rows; a "category" column of class names sets the class; a person in "owner" is responsible, a company owns', typeOf(E('Dock Terminal D-4')) === 'Facility' && typeOf(E('Rinse Solvent RS-3')) === 'Product' && !E('Facility') && ![...S.ents.values()].some(e => /,.*,/.test(e.name)) && !!own && has('Rinse Solvent RS-3', 'OWNED_BY', 'Keel Petroleum') && typeOf(E('Keel Petroleum')) === 'Organization', JSON.stringify({ d4: E('Dock Terminal D-4') && typeOf(E('Dock Terminal D-4')), own: !!own }));
+      ok('"X is a joint venture of A and B" makes A and B owners of X, an Organization, with no group node; "operates P in City, ST and Q" gives Q to the operator, not a place', has('Delta Holdings', 'OWNS', 'Harbor Fuels & Storage') && has('Keel Petroleum', 'OWNS', 'Harbor Fuels & Storage') && typeOf(E('Harbor Fuels & Storage')) === 'Organization' && ![...S.ents.values()].some(e => /^joint venture/i.test(e.name)) && !has('Harbor Fuels & Storage', 'PARTNERS_WITH', 'Delta Holdings') && has('Harbor Fuels & Storage', 'OPERATES', 'Transfer Pipeline TP-2') && !has('Dock Terminal D-4', 'LOCATED_IN', 'Transfer Pipeline TP-2') && typeOf(E('Transfer Pipeline TP-2')) === 'Facility');
+      ok('"A protects B by isolating C" is said by A; "does not shut down X" is a negated SHUTS_DOWN that is exported with both ends; "audited" is AUDITS', has('Guard Interlock GI-9', 'ISOLATES', 'Feed Gas FG-5') && !has('Heater Unit HU-3', 'ISOLATES', 'Feed Gas FG-5') && !!sd?.props.negated && j.negated_relationships.some(r => r.type === 'SHUTS_DOWN') && j.nodes.some(n => n.properties.name === 'Bay Plant') && has('Coastline Testing', 'AUDITS', 'Feed Gas FG-5') && !has('Coastline Testing', 'REGULATES', 'Feed Gas FG-5'), JSON.stringify(sd?.props));
+      ok('"took over dock operations" hands Dock Terminal D-4 to Lina Ruiz; the table that still lists Owen Hart is flagged; "may coordinate <topic> with" keeps the topic; statuses that disagree across files are flagged and are not nodes', nw?.props.since === 'March 2024' && old?.props.succeeded_by === 'Lina Ruiz' && /until March 2024/.test(own?.props.other_sources_say || '') && co?.props.modality === 'may' && /berth dredging/.test(co?.props.on || '') && /Operational in notes/.test(E('Heater Unit HU-3')?.props.status_conflict || '') && /Offline \(May 2, 2026\) in log/.test(E('Heater Unit HU-3')?.props.status_conflict || '') && !E('Offline') && !E('Operational'), JSON.stringify({ nw: nw?.props, old: old?.props, own: own?.props, co: co?.props, hu: E('Heater Unit HU-3')?.props })); }
+
+    group = 'Status over a shift, quantities and contested roles';
+    await load({ 'mill/a.txt': 'Mill Line M-3 is Running. Mill Line M-3 has a design throughput of 40 t/h. Later in the day, Mill Line M-3 is reported Tripped after a bearing alarm.', 'mill/b.txt': 'Day Log DL-9 states that Mill Line M-3 is Running. Day Log DL-9 lists Ava Stone as Shift Supervisor for Mill Line M-3, whereas Ben Ross is listed as Shift Supervisor for Mill Line M-3.' });
+    { const m3 = E('Mill Line M-3'), av = relOf('Ava Stone', 'MANAGES', 'Mill Line M-3'), bn = relOf('Ben Ross', 'MANAGES', 'Mill Line M-3');
+      ok('a status that changes later in one file is a timeline, and only its last value is compared with other files; "is reported Tripped after X" keeps the reason; status and time words are not nodes', /Running → Tripped \(later in the day\) in a\.txt/.test(m3?.props.status_conflict || '') && first(m3?.props.status_reason) === 'a bearing alarm' && !E('Tripped') && !E('Later'), JSON.stringify(m3?.props));
+      ok('"has a design throughput of 40 t/h" is a property; a "Log" is a Document; "lists A as <Title> for X" and "B is listed as <Title> for X" give the bare title, and two holders of one lead title are flagged', first(m3?.props.design_throughput) === '40 t/h' && typeOf(E('Day Log DL-9')) === 'Document' && av?.props.role === 'Shift Supervisor' && bn?.props.role === 'Shift Supervisor' && /Ben Ross/.test(av?.props.role_contested || ''), JSON.stringify({ av: av?.props, bn: bn?.props, rels: RELS().filter(r => /Ava|Ben/.test(S.ents.get(R(r.from))?.name || '')).map(r => r.type) })); }
+
+    group = 'Contaminants and excursions';
+    await load({ 'lab/report.txt': 'Delta Labs detected Mercury Trace Hg-4 in Feed Oil FO-2 on May 3, 2026. Feed Oil FO-2 caused Pressure Spike PS-7 at Unit U-8.', 'lab/flow.mmd': 'flowchart LR\n  A[Sulfur Impurity SI-3] --CONTAMINATES B[Feed Oil FO-2]\n' });
+    ok('"<Substance> Trace|Impurity CODE" is a Contaminant and "<Thing> Spike|Leak|Trip CODE" an Incident, from text or a diagram', typeOf(E('Mercury Trace Hg-4')) === 'Contaminant' && typeOf(E('Sulfur Impurity SI-3')) === 'Contaminant' && typeOf(E('Pressure Spike PS-7')) === 'Incident', JSON.stringify(['Mercury Trace Hg-4', 'Sulfur Impurity SI-3', 'Pressure Spike PS-7'].map(n => E(n) && typeOf(E(n)))));
 
     group = 'Org chart cleanup';
     await load({ 'cards/staff.csv': 'name,title,company,badge_no,phone,email,reports_to\nRhea Vance,CEO,ORBITRA,0020101,000-555-1001,vance@orbitra.com,\nTom Hale,VP Sales,ORBITRA,0020102,000-555-1002,hale@orbitra.com,Rhea Vance\nAna Ruiz,Director of Sales,ORBITRA,0020103,000-555-1003,ruiz@orbitra.com,Tom Hale\nBen Ito,Sales Associate,ORBITRA,00201040,000-555-1004,ito@orbitra.com,Ana Ruiz\nCara Moss,Warehouse Supervisor,ORBITRA,0020105,1000:555-1005,moss@orbitra.com,Tom Hale\nDev Rao,Account Manager,ORBITRA,0020106,000-555-1006,rao@orbitra.com,Ana Ruiz' });
